@@ -91,7 +91,7 @@ Prefer no plugin? Copy `skills/generic-deep-thinking/` into `~/.claude/skills/`.
 
 ### Claude apps (web, desktop, mobile)
 
-1. Download `generic-deep-thinking.zip` from the [latest release](https://github.com/CodeWithJuber/mizan-mind/releases/latest).
+1. Download `generic-deep-thinking.zip` from the [latest release](https://github.com/CodeWithJuber/mizan-mind/releases/latest). No ZIP there yet? Build it yourself with `python3 scripts/build.py zip`, which writes `dist/generic-deep-thinking.zip`.
 2. In Claude, open **Customize > Skills**, choose **+**, then **Create skill > Upload a skill**, and pick the ZIP.
 3. Skills need code execution turned on. If you do not see the option, see [Anthropic's help article](https://support.claude.com/en/articles/12512180).
 
