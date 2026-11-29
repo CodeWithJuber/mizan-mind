@@ -1,0 +1,26 @@
+name: Rule proposal
+description: Add, change, merge or remove one of the 40 rules.
+title: "[Rule] "
+labels: ["rule proposal"]
+body:
+  - type: textarea
+    id: rule
+    attributes:
+      label: The rule, in plain words
+      description: One bold title and one to three sentences, religion-neutral.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Which mistake does it catch?
+      description: A real case where an answer goes wrong without it.
+    validations:
+      required: true
+  - type: textarea
+    id: basis
+    attributes:
+      label: Basis
+      description: Links to the tafsir or hadith pages you opened, with the meaning in your own words and the original context. Label analogy as analogy.
+    validations:
+      required: true

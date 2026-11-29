@@ -1,0 +1,42 @@
+name: Source correction
+description: A Qur'an, tafsir or hadith reference is wrong, weak, misgraded or overstated.
+title: "[Source] "
+labels: ["source correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Source accuracy is the most important part of this project.
+        Please link the page you read, and paraphrase rather than paste long passages.
+  - type: input
+    id: reference
+    attributes:
+      label: Which reference?
+      description: As written in the Basis section, for example "4:83" or "Abu Dawud 3582".
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What is wrong?
+      options:
+        - The link does not say what the file claims
+        - The hadith grade is wrong or graders disagree
+        - The original context is described wrongly
+        - It is analogy, but presented as a strong or literal fit
+        - The link is broken or moved
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details and evidence
+      description: What the source says, in your own words, and the link to the page that shows it.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Suggested fix
+      description: The corrected row, or "drop it" with the reason.

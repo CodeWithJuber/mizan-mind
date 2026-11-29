@@ -1,0 +1,32 @@
+name: Output problem
+description: The method gave a poor, wrong or unsafe answer.
+title: "[Output] "
+labels: ["output problem"]
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: Which AI and how was the method loaded?
+      description: For example "Claude Code plugin", "Claude app skill", "ChatGPT project with SKILL.md", "Ollama with the lite prompt".
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: Your input
+      description: Remove anything private before pasting.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: The answer you got
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What a good answer would have done
+      description: Name the step or rule that was missed if you can, for example "skipped Verify" or "ignored R35".
+    validations:
+      required: true
