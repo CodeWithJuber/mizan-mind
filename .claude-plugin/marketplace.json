@@ -1,6 +1,6 @@
 {
   "name": "mizan-mind",
-  "description": "mizan-mind: weigh before you answer. A plain-language thinking method for Claude.",
+  "description": "mizan-mind: weigh before you answer. A plain-language thinking method for any AI.",
   "owner": {
     "name": "Juber Shaikh",
     "url": "https://github.com/CodeWithJuber"
@@ -9,9 +9,14 @@
     {
       "name": "mizan-mind",
       "source": ".",
-      "description": "A 7-step, 40-rule thinking method for any input: essence, principles, steps, checks and limits.",
+      "description": "A 7-step, 40-rule thinking method: essence, principles, steps, checks and limits for any question.",
       "category": "productivity",
-      "tags": ["thinking", "reasoning", "decision-making"]
+      "tags": [
+        "thinking",
+        "reasoning",
+        "decision-making",
+        "problem-solving"
+      ]
     }
   ]
 }

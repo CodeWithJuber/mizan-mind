@@ -9,6 +9,7 @@ Thank you for helping. This project stands or falls on the accuracy of its sourc
 | A source is wrong, weak, or overstated | Open a [source correction](https://github.com/CodeWithJuber/mizan-mind/issues/new?template=source-correction.yml) |
 | The method gave a poor answer | Open an [output problem](https://github.com/CodeWithJuber/mizan-mind/issues/new?template=output-problem.yml) with the input and the answer |
 | A rule is missing, unclear, or should be merged | Open a [rule proposal](https://github.com/CodeWithJuber/mizan-mind/issues/new?template=rule-proposal.yml) |
+| A setup guide for another AI tool | Send a pull request that adds a row to the README table, with a link to that tool's docs |
 | A typo, a broken link, clearer wording | Send a pull request directly |
 
 For anything larger than a small fix, open an issue first so we can agree on the change before you spend time on it.
@@ -36,7 +37,7 @@ These come from the method's own Source discipline section.
 ## Making a change
 
 1. Fork the repository and create a branch.
-2. Edit `skills/generic-deep-thinking/SKILL.md`. Do not edit `prompts/mizan-mind-lite.md` by hand.
+2. Edit `skills/generic-deep-thinking/SKILL.md`. Do not edit the generated files by hand: `prompts/mizan-mind-lite.md`, `integrations/AGENTS.md`, `integrations/cursor/mizan-mind.mdc` and `integrations/ollama/Modelfile`. If a rule changes, update `prompts/mizan-mind-mini.md` by hand and keep it under 1,500 characters.
 3. Rebuild the lite copy and run the checks. They need only Python 3:
 
    ```bash

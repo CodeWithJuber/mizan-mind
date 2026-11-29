@@ -5,7 +5,7 @@
 ## Checklist
 
 - [ ] I ran `python3 scripts/build.py lite` and `python3 scripts/build.py check`, and the checks pass.
-- [ ] I did not edit `prompts/mizan-mind-lite.md` by hand.
+- [ ] I did not edit generated files by hand (lite prompt, `integrations/`), and the mini prompt is still under 1,500 characters.
 - [ ] Every new or changed source links to the exact page I opened.
 - [ ] Meanings are paraphrased, not pasted, and the original context is stated.
 - [ ] Hadith grades are as shown on the page, with who graded them.

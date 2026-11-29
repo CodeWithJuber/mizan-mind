@@ -2,7 +2,7 @@
 """Checks and builds for mizan-mind. Standard library only.
 
     python3 scripts/build.py check   # run every check (CI runs this)
-    python3 scripts/build.py lite    # rewrite prompts/mizan-mind-lite.md from SKILL.md
+    python3 scripts/build.py lite    # regenerate the lite prompt and the integration files from SKILL.md
     python3 scripts/build.py zip     # build dist/generic-deep-thinking.zip for Claude apps
 """
 
@@ -18,6 +18,11 @@ SKILL_NAME = "generic-deep-thinking"
 SKILL_DIR = ROOT / "skills" / SKILL_NAME
 SKILL = SKILL_DIR / "SKILL.md"
 LITE = ROOT / "prompts" / "mizan-mind-lite.md"
+MINI = ROOT / "prompts" / "mizan-mind-mini.md"
+MINI_LIMIT = 1500
+AGENTS = ROOT / "integrations" / "AGENTS.md"
+CURSOR = ROOT / "integrations" / "cursor" / "mizan-mind.mdc"
+MODELFILE = ROOT / "integrations" / "ollama" / "Modelfile"
 PLUGIN = ROOT / ".claude-plugin" / "plugin.json"
 MARKET = ROOT / ".claude-plugin" / "marketplace.json"
 CITATION = ROOT / "CITATION.cff"
@@ -51,10 +56,68 @@ def frontmatter(text):
     return fields
 
 
-def make_lite(skill_text):
+WHEN_TO_USE = (
+    "Use this method when the user asks you to think something through, solve a problem, "
+    "weigh a decision, plan, review, or find the generic version of something. "
+    "For routine edits and simple questions, just do the task."
+)
+
+
+def lite_body(skill_text):
     start = skill_text.index("## What to produce")
     end = skill_text.index("## The method as an algorithm")
-    return LITE_HEADER + skill_text[start:end].rstrip() + "\n"
+    return skill_text[start:end].rstrip() + "\n"
+
+
+def make_lite(skill_text):
+    return LITE_HEADER + lite_body(skill_text)
+
+
+def make_agents(skill_text):
+    return (
+        "# Thinking method: mizan-mind\n\n"
+        f"<!-- Generated from skills/{SKILL_NAME}/SKILL.md by scripts/build.py. -->\n\n"
+        f"{WHEN_TO_USE} Do not cite scripture or any other source unless you opened the page "
+        f"in this session. Full version with sources: {REPO_URL}\n\n"
+        + lite_body(skill_text)
+    )
+
+
+def make_cursor(skill_text):
+    return (
+        "---\n"
+        "description: Thinking method for problems, decisions, plans, reviews and generic versions. "
+        "Gives essence, principles, steps, checks and limits.\n"
+        "globs:\n"
+        "alwaysApply: false\n"
+        "---\n\n"
+        + make_agents(skill_text)
+    )
+
+
+def make_modelfile(skill_text):
+    system = make_lite(skill_text)
+    if '"""' in system:
+        raise ValueError("the lite prompt contains triple quotes, which a Modelfile cannot hold")
+    return (
+        f"# mizan-mind for Ollama. Generated from skills/{SKILL_NAME}/SKILL.md by scripts/build.py.\n"
+        "# Change FROM to any model you have pulled, then run:\n"
+        "#   ollama create mizan-mind -f Modelfile\n"
+        "#   ollama run mizan-mind\n"
+        "FROM llama3.2\n"
+        "# The method is about 3,000 tokens, so the context window must be larger than the default.\n"
+        "PARAMETER num_ctx 8192\n"
+        f'SYSTEM """{system}"""\n'
+    )
+
+
+def generated(skill_text):
+    return {
+        LITE: make_lite(skill_text),
+        AGENTS: make_agents(skill_text),
+        CURSOR: make_cursor(skill_text),
+        MODELFILE: make_modelfile(skill_text),
+    }
 
 
 def check():
@@ -111,10 +174,17 @@ def check():
     if insecure:
         errors.append(f"links must use https: {insecure}")
 
-    if not LITE.exists():
-        errors.append("prompts/mizan-mind-lite.md missing: run python3 scripts/build.py lite")
-    elif read(LITE) != make_lite(text):
-        errors.append("prompts/mizan-mind-lite.md is out of date: run python3 scripts/build.py lite")
+    for path, content in generated(text).items():
+        name = path.relative_to(ROOT)
+        if not path.exists():
+            errors.append(f"{name} missing: run python3 scripts/build.py lite")
+        elif read(path) != content:
+            errors.append(f"{name} is out of date: run python3 scripts/build.py lite")
+
+    if not MINI.exists():
+        errors.append("prompts/mizan-mind-mini.md missing")
+    elif len(read(MINI).strip()) > MINI_LIMIT:
+        errors.append(f"prompts/mizan-mind-mini.md must stay within {MINI_LIMIT} characters")
 
     try:
         plugin = json.loads(read(PLUGIN))
@@ -133,14 +203,16 @@ def check():
         for error in errors:
             print(f"  - {error}")
         return 1
-    print(f"All checks passed: {RULE_COUNT} rules, {len(urls)} links, lite copy in sync.")
+    print(f"All checks passed: {RULE_COUNT} rules, {len(urls)} links, generated files in sync, "
+          f"mini prompt {len(read(MINI).strip())} characters.")
     return 0
 
 
 def lite():
-    LITE.parent.mkdir(exist_ok=True)
-    LITE.write_text(make_lite(read(SKILL)), encoding="utf-8")
-    print(f"Wrote {LITE.relative_to(ROOT)}")
+    for path, content in generated(read(SKILL)).items():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8")
+        print(f"Wrote {path.relative_to(ROOT)}")
     return 0
 
 
