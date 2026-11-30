@@ -38,18 +38,18 @@ Conclude with the range where each account works, the observation that changed t
 
 ## Change perspective when two answers still fit
 
-Choose a feature of the problem to reconsider and a way to test it. For a requested full turn, use the six rows and six moves below in row-major order. Label the 36 pairs from 0° through 350° at 10° intervals. At 360° the view repeats. These are prompts for different questions. An angular label carries no statistical weight.
+Use the same 36 angle IDs as Universal Frontier Research so the two methods can share an experiment record. Choose an angle that could change an observable prediction. Each angle is a prompt and carries no statistical weight.
 
-| Reconsider | Question to anchor the change |
+| Perspective | Ten-degree prompts |
 | --- | --- |
-| Input representation | Which differences disappear when two inputs receive the same label? |
-| Observation | What could an independent observer actually record? |
-| Hidden state | Which prior event could change the answer for the same visible input? |
-| Order or time | What happens if a delay or a pair of events changes? |
-| Population or scale | Which people, ranges or conditions were absent from the original evidence? |
-| Desired outcome | Which result matters to the user and which convenient measurement might miss it? |
+| Frame | 10° remove names · 20° change the unit of analysis · 30° ask the inverse question · 40° distinguish existence from construction · 50° separate one answer from a set of answers · 60° change the cost of an error |
+| Evidence | 70° change the observer · 80° hide one recorded fact · 90° measure an intermediate step · 100° perturb the instrument · 110° compare independent evidence · 120° revisit a negative or missing case |
+| Assumptions | 130° remove a constraint · 140° strengthen a premise · 150° swap role positions · 160° repeat an input or label · 170° vary two correlated factors independently · 180° construct indistinguishable cases |
+| Regimes | 190° test the smallest instance · 200° push to a limiting case · 210° enlarge the population · 220° reverse event order · 230° change the timescale · 240° introduce an exception or fault |
+| Explanations | 250° test a simple lookup · 260° vary the proposed cause · 270° hold that cause fixed · 280° test a rival mechanism · 290° remove a component · 300° reproduce an established success |
+| Transfer and decision | 310° borrow a verified historical operation · 320° check where the analogy breaks · 330° change the outcome measure · 340° test a fresh case · 350° ask for one distinguishing observation · 360° return to the original problem and identify what now follows |
 
-For each row the six moves are **remove one element**, **add one observation**, **swap two cases**, **push a boundary**, **reason backward from a proposed answer**, and **construct a pair that looks identical under the current measurement**. Record the changed condition, each prediction and the cheapest observation that could distinguish them. Mark repeated or infeasible cases with a reason. For a full turn account for each pair, then test the most informative feasible cases. For an ordinary request stop once a decisive result or a concrete evidence limit emerges.
+For a requested full turn, account for every ID from 10° to 360°. Record the changed condition, each account's prediction and the cheapest observation that could distinguish them. Mark each ID tested, screened, duplicated or inapplicable, with a reason. Reserve “tested” for work actually performed. For a smaller inquiry stop once a decisive result or concrete evidence limit emerges.
 
 For example, two ordering systems can show the same final “paid” status. Changing the order of a refund and a duplicate charge may reveal different balances. A single independently reconciled balance can decide which account describes that sequence.
 
