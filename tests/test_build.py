@@ -1,4 +1,5 @@
 import contextlib
+import hashlib
 import importlib.util
 import io
 import json
@@ -66,6 +67,18 @@ class BuildContractTests(unittest.TestCase):
         self.assertEqual(by_angle[170], "vary two correlated factors independently")
         self.assertEqual(by_angle[340], "test a fresh case")
         self.assertEqual(by_angle[360], "return to the original problem and identify what now follows")
+
+    def test_original_investigation_uses_complete_scientific_prompt(self):
+        name = "scientific-research-agent-prompts.md"
+        source = (build.REFS / name).read_bytes()
+        self.assertEqual(hashlib.sha256(source).hexdigest(),
+                         "8c13e6eeca665729545c1da55d7ea95235f9835f0e289f8c6e29305904d42b1a")
+        self.assertEqual((build.CODEX_SKILL_DIR / "references" / name).read_bytes(), source)
+        self.assertIn(name, self.portable)
+        self.assertIn(f"](references/{name})", self.skill_text)
+        self.assertIn(f"{name}#master-system-prompt", build.read(build.REFS / "research.md"))
+        for extension in ("md", "toml"):
+            self.assertIn(name, build.read(ROOT / "commands" / f"mizan-research.{extension}"))
 
     def test_mini_is_generated_compact_and_safety_aware(self):
         mini = build.read(build.MINI)
@@ -138,6 +151,10 @@ class BuildContractTests(unittest.TestCase):
                     names = archive.namelist()
                     self.assertIsNone(archive.testzip())
                     self.assertEqual(len(names), len(set(names)))
+                    prefix = "" if kind == "skill" else "skills/"
+                    prompt = "references/scientific-research-agent-prompts.md"
+                    self.assertEqual(archive.read(f"{prefix}generic-deep-thinking/{prompt}"),
+                                     (build.SKILL_DIR / prompt).read_bytes())
                     for name in names:
                         path = Path(name)
                         self.assertFalse(path.is_absolute())
