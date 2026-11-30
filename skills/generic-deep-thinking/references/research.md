@@ -21,6 +21,12 @@ Start with a simple baseline and one case that could defeat the proposed explana
 
 For learned routines, measure final results on independent tasks. Repeating a teacher’s step, or saving input tokens on solved cases, leaves open the cost and correctness of retries, clarification and fallback.
 
+## Identify the deciding context
+
+Write down what the observer can actually see and what answer the task needs. Try two situations with identical visible records. If the answers differ, retain both possibilities and name an observation that would separate them. Where several explanations predict the same present answer, preserve the link between each explanation and its possible next state before reasoning about another step.
+
+When two candidate facts have always occurred together, test a feasible case where they disagree. Report the explanations consistent with the observations and the scope of any guarantee. If the user asks to reason from scratch, record the proposed test before looking at earlier solutions.
+
 ## Evidence fit
 
 No source type wins automatically. Match the source to the claim:
