@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
-"""Checks and builds for mizan-mind. Standard library only.
+"""Generate and validate mizan-mind packages.
 
-    python3 scripts/build.py check   # run every check (CI runs this)
-    python3 scripts/build.py lite    # regenerate the lite prompt and the integration files from SKILL.md
-    python3 scripts/build.py zip     # build dist/generic-deep-thinking.zip for Claude apps
+    python3 scripts/build.py generate  # regenerate every derived adapter (or use legacy "lite")
+    python3 scripts/build.py check     # run deterministic offline checks
+    python3 scripts/build.py zip       # build the skill and Agent Plugins ZIPs
+    python3 scripts/build.py schema    # validate plugin.json against the official online schema
+
+The offline commands use only the Python standard library. The schema command also
+requires jsonschema and network access to the pinned Agent Plugins 1.0.0 schema.
 """
 
+import hashlib
 import json
 import re
 import sys
@@ -17,27 +22,53 @@ ROOT = Path(__file__).resolve().parent.parent
 SKILL_NAME = "generic-deep-thinking"
 SKILL_DIR = ROOT / "skills" / SKILL_NAME
 SKILL = SKILL_DIR / "SKILL.md"
+REFS = SKILL_DIR / "references"
+REFERENCE_NAMES = (
+    "rules-40.md",
+    "routing.md",
+    "situations.md",
+    "workflows.md",
+    "research.md",
+    "examples.md",
+    "basis.md",
+)
 LITE = ROOT / "prompts" / "mizan-mind-lite.md"
 MINI = ROOT / "prompts" / "mizan-mind-mini.md"
 MINI_LIMIT = 1500
 AGENTS = ROOT / "integrations" / "AGENTS.md"
+GEMINI = ROOT / "GEMINI.md"
 CURSOR = ROOT / "integrations" / "cursor" / "mizan-mind.mdc"
+CURSOR_RULE = ROOT / "rules" / "mizan-mind.mdc"
 MODELFILE = ROOT / "integrations" / "ollama" / "Modelfile"
-PLUGIN = ROOT / ".claude-plugin" / "plugin.json"
-MARKET = ROOT / ".claude-plugin" / "marketplace.json"
+CODEX_SKILL_DIR = ROOT / ".agents" / "skills" / SKILL_NAME
+PLUGIN = ROOT / "plugin.json"
+CLAUDE_PLUGIN = ROOT / ".claude-plugin" / "plugin.json"
+CLAUDE_MARKET = ROOT / ".claude-plugin" / "marketplace.json"
+CURSOR_PLUGIN = ROOT / ".cursor-plugin" / "plugin.json"
+CURSOR_MARKET = ROOT / ".cursor-plugin" / "marketplace.json"
+COPILOT_MARKET = ROOT / ".github" / "plugin" / "marketplace.json"
+GEMINI_MANIFEST = ROOT / "gemini-extension.json"
 CITATION = ROOT / "CITATION.cff"
+EVALS = ROOT / "evals" / "scenarios.json"
 RULE_COUNT = 40
 REPO_URL = "https://github.com/CodeWithJuber/mizan-mind"
+AGENT_PLUGIN_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
+AGENT_PLUGIN_FIELDS = {
+    "$schema", "name", "version", "description", "author", "homepage",
+    "repository", "license", "keywords", "extensions",
+}
+RULES_SHA256 = "7a76227164121054ead1f7c598705fd03d1153a84db4d949b3f43bfad8b7a166"
+BASIS_SHA256 = "bd2d135c1efee5317fe8408e4221eeff395e9c6018e78057ed57ed1ab35d9c9b"
 
-LITE_HEADER = f"""# mizan-mind (lite)
-
-<!-- Generated from skills/{SKILL_NAME}/SKILL.md by scripts/build.py. Do not edit by hand. -->
-
-A thinking method for any input: a problem, a decision, a plan, a post, a dispute, an idea. Answer in plain language with the essence in one line, the principles that decide the case, numbered steps, checks and limits.
-
-This is the short version, for small instruction boxes and local models. It leaves out the Basis section (the sources behind each rule), so do not cite scripture or any other source unless you opened the page in this conversation. The full version with sources is at {REPO_URL}
-
-"""
+GENERATED_NOTE = (
+    f"<!-- Generated from skills/{SKILL_NAME}/SKILL.md by scripts/build.py. "
+    "Do not edit by hand. -->"
+)
+WHEN_TO_USE = (
+    "Use this method for consequential questions, decisions, plans, debugging, research, "
+    "reliable tool execution, or generalising a method. For routine edits, translations, "
+    "simple lookups, and casual chat, do the task directly."
+)
 
 
 def read(path):
@@ -56,38 +87,64 @@ def frontmatter(text):
     return fields
 
 
-WHEN_TO_USE = (
-    "Use this method when the user asks you to think something through, solve a problem, "
-    "weigh a decision, plan, review, or find the generic version of something. "
-    "For routine edits and simple questions, just do the task."
-)
+def marked_body(skill_text, name, closing_marker):
+    start = f"<!-- {name}:START"
+    if skill_text.count(start) != 1 or skill_text.count(closing_marker) != 1:
+        raise ValueError(f"SKILL.md must contain exactly one {name} block")
+    return skill_text.split(start, 1)[1].split(closing_marker, 1)[0].strip(" -\n") + "\n"
 
 
-def lite_body(skill_text):
-    start = skill_text.index("## What to produce")
-    end = skill_text.index("## The method as an algorithm")
-    return skill_text[start:end].rstrip() + "\n"
+def portable_body(skill_text):
+    start = "<!-- PORTABLE:START -->"
+    end = "<!-- PORTABLE:END -->"
+    if skill_text.count(start) != 1 or skill_text.count(end) != 1:
+        raise ValueError("SKILL.md must contain exactly one PORTABLE block")
+    return skill_text.split(start, 1)[1].split(end, 1)[0].strip() + "\n"
+
+
+def mini_body(skill_text):
+    return marked_body(skill_text, "MINI", "MINI:END -->")
 
 
 def make_lite(skill_text):
-    return LITE_HEADER + lite_body(skill_text)
+    return (
+        "# mizan-mind (lite)\n\n"
+        f"{GENERATED_NOTE}\n\n"
+        f"{WHEN_TO_USE} This self-contained core omits the numbered rules and Basis. "
+        f"Use the full skill for progressive references: {REPO_URL}\n\n"
+        + portable_body(skill_text)
+    )
+
+
+def make_mini(skill_text):
+    return (
+        "# mizan-mind (mini)\n\n"
+        f"{GENERATED_NOTE}\n\n"
+        + mini_body(skill_text)
+    )
 
 
 def make_agents(skill_text):
     return (
-        "# Thinking method: mizan-mind\n\n"
-        f"<!-- Generated from skills/{SKILL_NAME}/SKILL.md by scripts/build.py. -->\n\n"
-        f"{WHEN_TO_USE} Do not cite scripture or any other source unless you opened the page "
-        f"in this session. Full version with sources: {REPO_URL}\n\n"
-        + lite_body(skill_text)
+        "# Mizan Mind — portable operating method\n\n"
+        f"{GENERATED_NOTE}\n\n"
+        f"{WHEN_TO_USE} Full skill and sourced Basis: {REPO_URL}\n\n"
+        + portable_body(skill_text)
+    )
+
+
+def make_gemini(skill_text):
+    return make_agents(skill_text).replace(
+        "# Mizan Mind — portable operating method",
+        "# Mizan Mind — Gemini CLI context",
+        1,
     )
 
 
 def make_cursor(skill_text):
     return (
         "---\n"
-        "description: Thinking method for problems, decisions, plans, reviews and generic versions. "
-        "Gives essence, principles, steps, checks and limits.\n"
+        "description: Adaptive thinking and verification for decisions, research, debugging, plans, and agent workflows.\n"
         "globs:\n"
         "alwaysApply: false\n"
         "---\n\n"
@@ -97,33 +154,146 @@ def make_cursor(skill_text):
 
 def make_modelfile(skill_text):
     system = make_lite(skill_text)
-    if '"""' in system:
+    if '\"\"\"' in system:
         raise ValueError("the lite prompt contains triple quotes, which a Modelfile cannot hold")
     return (
         f"# mizan-mind for Ollama. Generated from skills/{SKILL_NAME}/SKILL.md by scripts/build.py.\n"
-        "# Change FROM to any model you have pulled, then run:\n"
+        "# Replace the FROM placeholder with a model already available on your machine.\n"
+        "# No model is downloaded or selected by this repository.\n"
         "#   ollama create mizan-mind -f Modelfile\n"
         "#   ollama run mizan-mind\n"
-        "FROM llama3.2\n"
-        "# The method is about 3,000 tokens, so the context window must be larger than the default.\n"
+        "FROM your-local-model\n"
+        "# Increase the context if your chosen model truncates the operating method.\n"
         "PARAMETER num_ctx 8192\n"
-        f'SYSTEM """{system}"""\n'
+        f'SYSTEM \"\"\"{system}\"\"\"\n'
     )
 
 
 def generated(skill_text):
-    return {
+    outputs = {
         LITE: make_lite(skill_text),
+        MINI: make_mini(skill_text),
         AGENTS: make_agents(skill_text),
+        GEMINI: make_gemini(skill_text),
         CURSOR: make_cursor(skill_text),
+        CURSOR_RULE: make_cursor(skill_text),
         MODELFILE: make_modelfile(skill_text),
+        CODEX_SKILL_DIR / "SKILL.md": skill_text,
     }
+    for name in REFERENCE_NAMES:
+        source = REFS / name
+        if source.exists():
+            outputs[CODEX_SKILL_DIR / "references" / name] = read(source)
+    return outputs
+
+
+def check_tables(path, text):
+    errors = []
+    width = None
+    for number, line in enumerate(text.splitlines(), 1):
+        if line.startswith("|"):
+            cells = line.count("|")
+            if width is None:
+                width = cells
+            elif cells != width:
+                errors.append(f"{path.relative_to(ROOT)} line {number}: inconsistent table columns")
+        else:
+            width = None
+    return errors
+
+
+def check_local_links(path, text):
+    errors = []
+    for target in re.findall(r"\]\(([^)]+)\)", text):
+        if target.startswith(("https://", "http://", "#", "mailto:")):
+            continue
+        clean = target.split("#", 1)[0]
+        if clean and not (path.parent / clean).resolve().exists():
+            errors.append(f"{path.relative_to(ROOT)}: broken local link {target}")
+    return errors
+
+
+def load_json(path, errors):
+    try:
+        return json.loads(read(path))
+    except (OSError, ValueError) as exc:
+        errors.append(f"{path.relative_to(ROOT)}: {exc}")
+        return {}
+
+
+def check_manifests(errors):
+    agent = load_json(PLUGIN, errors)
+    claude = load_json(CLAUDE_PLUGIN, errors)
+    cursor = load_json(CURSOR_PLUGIN, errors)
+    gemini = load_json(GEMINI_MANIFEST, errors)
+    citation = read(CITATION) if CITATION.exists() else ""
+    if not agent:
+        return
+    unknown = sorted(set(agent) - AGENT_PLUGIN_FIELDS)
+    if unknown:
+        errors.append(f"plugin.json: nonstandard top-level fields {unknown}")
+    if "skills" in agent:
+        errors.append("plugin.json: skills are discovered by convention; remove the top-level skills field")
+    if agent.get("$schema") != AGENT_PLUGIN_SCHEMA:
+        errors.append("plugin.json: $schema must identify Agent Plugins 1.0.0")
+    version = agent.get("version", "")
+    for label, manifest in (("Claude", claude), ("Cursor", cursor), ("Gemini", gemini)):
+        if manifest.get("name") != agent.get("name"):
+            errors.append(f"{label} manifest name must match plugin.json")
+        if manifest.get("version") != version:
+            errors.append(f"{label} manifest version must match plugin.json {version}")
+    for label, path in (
+        ("Claude", CLAUDE_MARKET),
+        ("Cursor", CURSOR_MARKET),
+        ("Copilot", COPILOT_MARKET),
+    ):
+        market = load_json(path, errors)
+        entries = market.get("plugins", [])
+        if len(entries) != 1 or entries[0].get("name") != agent.get("name"):
+            errors.append(f"{label} marketplace must contain one matching plugin entry")
+            continue
+        entry = entries[0]
+        if label in {"Cursor", "Copilot"}:
+            extra_owner_fields = set(market.get("owner", {})) - {"name", "email"}
+            if extra_owner_fields:
+                errors.append(f"{label} marketplace owner has unsupported fields {sorted(extra_owner_fields)}")
+        if label == "Copilot" and entry.get("version") != version:
+            errors.append(f"Copilot marketplace entry version must match plugin.json {version}")
+    if set(cursor.get("author", {})) - {"name", "email"}:
+        errors.append("Cursor plugin author supports only name and email")
+    if f"version: {version}" not in citation:
+        errors.append(f"CITATION.cff version must match plugin.json {version}")
+    readme = read(ROOT / "README.md") if (ROOT / "README.md").exists() else ""
+    if f"version-{version}-teal.svg" not in readme:
+        errors.append("README.md version badge must match plugin.json")
+
+
+def check_evals(errors):
+    data = load_json(EVALS, errors)
+    if not data:
+        return
+    if data.get("behavioral_status") != "not_run":
+        errors.append("evals/scenarios.json must not imply behavioral tests were run")
+    scenarios = data.get("scenarios")
+    if not isinstance(scenarios, list) or not scenarios:
+        errors.append("evals/scenarios.json: scenarios must be a non-empty list")
+        return
+    ids = []
+    for index, scenario in enumerate(scenarios):
+        for field in ("id", "category", "activation", "mode", "prompt", "expected", "forbidden"):
+            if field not in scenario:
+                errors.append(f"eval scenario {index}: missing {field}")
+        if not isinstance(scenario.get("expected"), list) or not isinstance(scenario.get("forbidden"), list):
+            errors.append(f"eval scenario {index}: expected and forbidden must be lists")
+        ids.append(scenario.get("id"))
+    duplicates = [item for item, count in Counter(ids).items() if count > 1]
+    if duplicates:
+        errors.append(f"eval scenario IDs must be unique: {duplicates}")
 
 
 def check():
     errors = []
     text = read(SKILL)
-
     fields = frontmatter(text)
     if fields is None:
         errors.append("SKILL.md: frontmatter missing")
@@ -137,78 +307,90 @@ def check():
         errors.append("SKILL.md: description longer than 1024 characters")
     if "<" in description or ">" in description:
         errors.append("SKILL.md: description must not contain angle brackets")
+    if len(text.splitlines()) > 500:
+        errors.append("SKILL.md: main skill exceeds 500 lines")
 
-    defined = [int(n) for n in re.findall(r"^- R(\d+)\. \*\*", text, flags=re.M)]
+    for name in REFERENCE_NAMES:
+        if not (REFS / name).is_file():
+            errors.append(f"missing reference: references/{name}")
+    try:
+        portable_body(text)
+        mini_body(text)
+    except ValueError as exc:
+        errors.append(str(exc))
+
+    rules_path = REFS / "rules-40.md"
+    basis_path = REFS / "basis.md"
+    rules_text = read(rules_path) if rules_path.exists() else ""
+    basis_text = read(basis_path) if basis_path.exists() else ""
+    defined = [int(n) for n in re.findall(r"^- R(\d+)\. \*\*", rules_text, flags=re.M)]
     if defined != list(range(1, RULE_COUNT + 1)):
-        dupes = [n for n, c in Counter(defined).items() if c > 1]
+        duplicates = [n for n, count in Counter(defined).items() if count > 1]
         missing = sorted(set(range(1, RULE_COUNT + 1)) - set(defined))
-        errors.append(f"rules must be R1 to R{RULE_COUNT} in order; missing {missing}, repeated {dupes}")
+        errors.append(f"rules must be R1 to R{RULE_COUNT} in order; missing {missing}, repeated {duplicates}")
+    backed = {int(n) for n in re.findall(r"\bR(\d+)\b", basis_text)}
+    unbacked = [n for n in range(1, RULE_COUNT + 1) if n not in backed]
+    if unbacked:
+        errors.append(f"rules with no Basis coverage: {unbacked}")
+    for path, marker, expected in (
+        (rules_path, "## How to think: seven steps", RULES_SHA256),
+        (basis_path, "## Basis", BASIS_SHA256),
+    ):
+        if path.exists():
+            content = read(path)
+            if marker not in content:
+                errors.append(f"{path.name}: preserved section marker missing")
+            else:
+                digest = hashlib.sha256(content[content.index(marker):].encode()).hexdigest()
+                if digest != expected:
+                    errors.append(f"{path.name}: authored text differs from the preservation hash; review deliberately")
 
-    cited = {int(n) for n in re.findall(r"\bR(\d+)\b", text)}
+    all_skill_text = "\n".join(read(path) for path in [SKILL] + [REFS / n for n in REFERENCE_NAMES if (REFS / n).exists()])
+    cited = {int(n) for n in re.findall(r"\bR(\d+)\b", all_skill_text)}
     out_of_range = sorted(n for n in cited if not 1 <= n <= RULE_COUNT)
     if out_of_range:
         errors.append(f"references to rules that do not exist: {out_of_range}")
 
-    if "## Basis" not in text:
-        errors.append("SKILL.md: Basis section missing")
-    else:
-        basis = text[text.index("## Basis"):]
-        backed = {int(n) for n in re.findall(r"\bR(\d+)\b", basis)}
-        unbacked = [n for n in range(1, RULE_COUNT + 1) if n not in backed]
-        if unbacked:
-            errors.append(f"rules with no row in the Basis section: {unbacked}")
-
-    width = None
-    for number, line in enumerate(text.splitlines(), 1):
-        if line.startswith("|"):
-            cells = line.count("|")
-            if width is None:
-                width = cells
-            elif cells != width:
-                errors.append(f"SKILL.md line {number}: table row has a different number of columns")
-        else:
-            width = None
-
-    urls = re.findall(r"\]\((\S+?)\)", text)
-    insecure = [u for u in urls if not u.startswith("https://")]
+    markdown_paths = [SKILL] + [REFS / n for n in REFERENCE_NAMES if (REFS / n).exists()]
+    urls = []
+    for path in markdown_paths:
+        content = read(path)
+        errors.extend(check_tables(path, content))
+        errors.extend(check_local_links(path, content))
+        urls.extend(re.findall(r"\]\((\S+?)\)", content))
+    insecure = [url for url in urls if not url.startswith(("https://", "references/"))]
     if insecure:
-        errors.append(f"links must use https: {insecure}")
-
-    for path, content in generated(text).items():
-        name = path.relative_to(ROOT)
-        if not path.exists():
-            errors.append(f"{name} missing: run python3 scripts/build.py lite")
-        elif read(path) != content:
-            errors.append(f"{name} is out of date: run python3 scripts/build.py lite")
-
-    if not MINI.exists():
-        errors.append("prompts/mizan-mind-mini.md missing")
-    elif len(read(MINI).strip()) > MINI_LIMIT:
-        errors.append(f"prompts/mizan-mind-mini.md must stay within {MINI_LIMIT} characters")
+        errors.append(f"external links must use HTTPS and local links must resolve: {insecure}")
 
     try:
-        plugin = json.loads(read(PLUGIN))
-        market = json.loads(read(MARKET))
-        entries = market.get("plugins", [])
-        if not entries or entries[0].get("name") != plugin.get("name"):
-            errors.append("marketplace.json plugin name must match plugin.json name")
-        version = plugin.get("version", "")
-        if f"version: {version}" not in read(CITATION):
-            errors.append(f"CITATION.cff version must match plugin.json version {version}")
-    except (OSError, ValueError) as exc:
-        errors.append(f"plugin files: {exc}")
+        outputs = generated(text)
+    except ValueError as exc:
+        errors.append(str(exc))
+        outputs = {}
+    for path, content in outputs.items():
+        name = path.relative_to(ROOT)
+        if not path.exists():
+            errors.append(f"{name} missing: run python3 scripts/build.py generate")
+        elif read(path) != content:
+            errors.append(f"{name} is out of date: run python3 scripts/build.py generate")
+    if MINI.exists() and len(read(MINI).strip()) > MINI_LIMIT:
+        errors.append(f"mini prompt must stay within {MINI_LIMIT} characters")
 
+    check_manifests(errors)
+    check_evals(errors)
     if errors:
         print("Checks failed:")
         for error in errors:
             print(f"  - {error}")
         return 1
-    print(f"All checks passed: {RULE_COUNT} rules, {len(urls)} links, generated files in sync, "
-          f"mini prompt {len(read(MINI).strip())} characters.")
+    print(
+        f"All offline checks passed: {RULE_COUNT} preserved rules, {len(REFERENCE_NAMES)} references, "
+        f"{len(outputs)} generated files in sync, mini prompt {len(read(MINI).strip())}/{MINI_LIMIT} characters."
+    )
     return 0
 
 
-def lite():
+def generate():
     for path, content in generated(read(SKILL)).items():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding="utf-8")
@@ -216,20 +398,70 @@ def lite():
     return 0
 
 
+def package_files(kind):
+    if kind == "skill":
+        return [
+            (path, Path(SKILL_NAME) / path.relative_to(SKILL_DIR))
+            for path in sorted(SKILL_DIR.rglob("*")) if path.is_file()
+        ]
+    files = [ROOT / "plugin.json", ROOT / "LICENSE", ROOT / "README.md", ROOT / "CHANGELOG.md"]
+    files += [path for path in sorted(SKILL_DIR.rglob("*")) if path.is_file()]
+    files += [path for path in sorted((ROOT / "commands").glob("*.md")) if path.is_file()]
+    return [(path, path.relative_to(ROOT)) for path in files]
+
+
+def build_one_zip(kind, target):
+    with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as archive:
+        for path, member in package_files(kind):
+            member_text = member.as_posix()
+            if member.is_absolute() or ".." in member.parts or member_text.startswith("/"):
+                raise ValueError(f"unsafe ZIP member: {member}")
+            archive.write(path, member_text)
+    with zipfile.ZipFile(target) as archive:
+        if archive.testzip() is not None:
+            raise ValueError(f"corrupt ZIP member in {target}")
+        names = archive.namelist()
+        required = f"{SKILL_NAME}/SKILL.md" if kind == "skill" else "plugin.json"
+        skill_entry = f"{SKILL_NAME}/SKILL.md" if kind == "skill" else f"skills/{SKILL_NAME}/SKILL.md"
+        if required not in names or skill_entry not in names:
+            raise ValueError(f"required entry missing from {target}: {skill_entry}")
+    try:
+        display = target.relative_to(ROOT)
+    except ValueError:
+        display = target
+    print(f"Wrote {display} ({target.stat().st_size} bytes)")
+
+
 def build_zip():
     dist = ROOT / "dist"
     dist.mkdir(exist_ok=True)
-    target = dist / f"{SKILL_NAME}.zip"
-    with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as archive:
-        for path in sorted(SKILL_DIR.rglob("*")):
-            if path.is_file():
-                archive.write(path, Path(SKILL_NAME) / path.relative_to(SKILL_DIR))
-    print(f"Wrote {target.relative_to(ROOT)}")
+    build_one_zip("skill", dist / f"{SKILL_NAME}.zip")
+    build_one_zip("plugin", dist / "mizan-mind-agent-plugin.zip")
+    return 0
+
+
+def schema():
+    try:
+        import jsonschema
+        from urllib.request import urlopen
+    except ImportError:
+        print("The schema command requires jsonschema; offline checks do not.")
+        return 2
+    try:
+        with urlopen(AGENT_PLUGIN_SCHEMA, timeout=30) as response:
+            specification = json.load(response)
+        validator_class = jsonschema.validators.validator_for(specification)
+        validator_class.check_schema(specification)
+        validator_class(specification).validate(json.loads(read(PLUGIN)))
+    except Exception as exc:
+        print(f"Official Agent Plugins schema validation failed: {exc}")
+        return 1
+    print(f"Official Agent Plugins schema validation passed: {AGENT_PLUGIN_SCHEMA}")
     return 0
 
 
 def main():
-    commands = {"check": check, "lite": lite, "zip": build_zip}
+    commands = {"check": check, "generate": generate, "lite": generate, "zip": build_zip, "schema": schema}
     if len(sys.argv) != 2 or sys.argv[1] not in commands:
         print(__doc__)
         return 2

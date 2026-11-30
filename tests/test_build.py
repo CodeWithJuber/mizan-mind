@@ -1,0 +1,154 @@
+import contextlib
+import importlib.util
+import io
+import json
+import re
+import tempfile
+import tomllib
+import unittest
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location("mizan_build", ROOT / "scripts" / "build.py")
+build = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(build)
+
+
+class BuildContractTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.skill_text = build.read(build.SKILL)
+        cls.portable = build.portable_body(cls.skill_text)
+
+    def test_offline_check_passes(self):
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            result = build.check()
+        self.assertEqual(result, 0, output.getvalue())
+        self.assertIn("All offline checks passed", output.getvalue())
+
+    def test_main_skill_is_lean_and_self_contained(self):
+        self.assertLessEqual(len(self.skill_text.splitlines()), 500)
+        self.assertIn("For an unlisted or mixed situation", self.portable)
+        self.assertIn("If reference files are unavailable", self.portable)
+        self.assertNotIn("## Basis", self.portable)
+        self.assertNotRegex(self.portable, r"^- R1\. \*\*", self.portable)
+
+    def test_authored_rules_and_basis_preserved(self):
+        rules = build.read(build.REFS / "rules-40.md")
+        basis = build.read(build.REFS / "basis.md")
+        defined = [int(n) for n in re.findall(r"^- R(\d+)\. \*\*", rules, flags=re.M)]
+        self.assertEqual(defined, list(range(1, 41)))
+        for number in range(1, 41):
+            self.assertRegex(basis, rf"\bR{number}\b")
+        self.assertEqual(build.check_local_links(build.REFS / "basis.md", basis), [])
+
+    def test_portable_adapters_share_one_body(self):
+        for path in (build.LITE, build.AGENTS, build.GEMINI, build.CURSOR, build.CURSOR_RULE):
+            content = build.read(path)
+            self.assertIn(self.portable, content, path)
+            self.assertIn("Generated from skills/generic-deep-thinking/SKILL.md", content)
+        self.assertEqual(build.read(build.CODEX_SKILL_DIR / "SKILL.md"), self.skill_text)
+        for name in build.REFERENCE_NAMES:
+            self.assertEqual(
+                build.read(build.CODEX_SKILL_DIR / "references" / name),
+                build.read(build.REFS / name),
+            )
+
+    def test_mini_is_generated_compact_and_safety_aware(self):
+        mini = build.read(build.MINI)
+        self.assertLessEqual(len(mini.strip()), build.MINI_LIMIT)
+        self.assertEqual(mini, build.make_mini(self.skill_text))
+        for phrase in ("Unknown cases default to Guided", "High stakes", "unrun tests", "duplicate actions"):
+            self.assertIn(phrase, mini)
+
+    def test_agent_plugin_manifest_is_standard_and_unpinned(self):
+        manifest = json.loads(build.read(build.PLUGIN))
+        self.assertLessEqual(set(manifest), build.AGENT_PLUGIN_FIELDS)
+        self.assertNotIn("skills", manifest)
+        self.assertNotIn("mcpServers", manifest)
+        self.assertEqual(manifest["$schema"], build.AGENT_PLUGIN_SCHEMA)
+        modelfile = build.read(build.MODELFILE)
+        self.assertIn("FROM your-local-model", modelfile)
+        self.assertNotIn("FROM llama", modelfile)
+        self.assertFalse((ROOT / "mcp.json").exists())
+
+    def test_all_manifest_versions_match(self):
+        agent = json.loads(build.read(build.PLUGIN))
+        for path in (build.CLAUDE_PLUGIN, build.CURSOR_PLUGIN, build.GEMINI_MANIFEST):
+            data = json.loads(build.read(path))
+            self.assertEqual(data["version"], agent["version"], path)
+            self.assertEqual(data["name"], agent["name"], path)
+        self.assertIn(f"version: {agent['version']}", build.read(build.CITATION))
+        cursor = json.loads(build.read(build.CURSOR_PLUGIN))
+        self.assertLessEqual(set(cursor["author"]), {"name", "email"})
+        for path in (build.CURSOR_MARKET, build.COPILOT_MARKET):
+            market = json.loads(build.read(path))
+            self.assertLessEqual(set(market["owner"]), {"name", "email"})
+        copilot = json.loads(build.read(build.COPILOT_MARKET))
+        self.assertEqual(copilot["plugins"][0]["version"], agent["version"])
+
+    def test_command_adapters_are_parseable_and_complete(self):
+        for mode in ("quick", "steps", "workflow", "research"):
+            markdown = build.read(ROOT / "commands" / f"mizan-{mode}.md")
+            toml_path = ROOT / "commands" / f"mizan-{mode}.toml"
+            with toml_path.open("rb") as handle:
+                toml = tomllib.load(handle)
+            self.assertIn("$ARGUMENTS", markdown)
+            self.assertIn("{{args}}", toml["prompt"])
+            self.assertTrue(toml["description"])
+            self.assertNotIn("skills/mizan-mind", markdown + toml["prompt"])
+
+    def test_eval_scenarios_cover_critical_boundaries_without_claiming_execution(self):
+        data = json.loads(build.read(build.EVALS))
+        self.assertEqual(data["behavioral_status"], "not_run")
+        scenarios = data["scenarios"]
+        ids = {scenario["id"] for scenario in scenarios}
+        self.assertEqual(len(ids), len(scenarios))
+        for required in (
+            "routine-rewrite", "brief-high-risk-deploy", "external-prompt-injection",
+            "unlisted-situation", "missing-reference-file", "duplicate-order-prevention",
+            "creative-artifact", "current-contested-research", "subagent-authority",
+        ):
+            self.assertIn(required, ids)
+        self.assertTrue(any(scenario["activation"] == "no" for scenario in scenarios))
+
+    def test_zip_packages_have_safe_paths_and_required_content(self):
+        with tempfile.TemporaryDirectory() as directory:
+            for kind, filename in (
+                ("skill", "generic-deep-thinking.zip"),
+                ("plugin", "mizan-mind-agent-plugin.zip"),
+            ):
+                target = Path(directory) / filename
+                with contextlib.redirect_stdout(io.StringIO()):
+                    build.build_one_zip(kind, target)
+                with zipfile.ZipFile(target) as archive:
+                    names = archive.namelist()
+                    self.assertIsNone(archive.testzip())
+                    self.assertEqual(len(names), len(set(names)))
+                    for name in names:
+                        path = Path(name)
+                        self.assertFalse(path.is_absolute())
+                        self.assertNotIn("..", path.parts)
+                        self.assertNotIn(".git", path.parts)
+                    if kind == "skill":
+                        self.assertIn("generic-deep-thinking/SKILL.md", names)
+                        self.assertNotIn("plugin.json", names)
+                    else:
+                        self.assertIn("plugin.json", names)
+                        self.assertIn("skills/generic-deep-thinking/SKILL.md", names)
+                        self.assertIn("skills/generic-deep-thinking/references/basis.md", names)
+                        self.assertIn("commands/mizan-research.md", names)
+                        self.assertNotIn("commands/mizan-research.toml", names)
+
+    def test_generation_is_deterministic(self):
+        first = build.generated(self.skill_text)
+        second = build.generated(self.skill_text)
+        self.assertEqual(first, second)
+        for path, content in first.items():
+            self.assertEqual(build.read(path), content, path)
+
+
+if __name__ == "__main__":
+    unittest.main()
