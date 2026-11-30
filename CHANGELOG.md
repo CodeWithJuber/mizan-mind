@@ -17,7 +17,7 @@ All notable changes are recorded here. The format follows [Keep a Changelog](htt
 - Reduced the main `SKILL.md` to a self-contained operating core with progressive disclosure instead of one monolithic document.
 - Regenerated lite and mini prompts, generic agent instructions, Cursor rules, and Ollama Modelfile from canonical markers.
 - Replaced the Ollama default model with an explicit local-model placeholder; the repository does not select or download a model.
-- Updated contribution, security, CI, release, source-preservation, version-consistency, and validation documentation.
+- Updated contribution, security, source-preservation, version-consistency, and validation documentation.
 
 ### Preserved
 

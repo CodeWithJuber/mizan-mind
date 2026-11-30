@@ -64,7 +64,7 @@ uvx --from "git+https://github.com/agentskills/agentskills@83021e2be457a9b667914
 uvx --from "git+https://github.com/agentskills/agentskills@83021e2be457a9b6679148719c1f6074f0ad975e#subdirectory=skills-ref" skills-ref validate .agents/skills/generic-deep-thinking
 ```
 
-The schema command requires `jsonschema`; the reference-library commands require `uv`. CI pins both runner versions and the reference-library commit. The reference library is for format demonstration and does not test model behavior.
+The schema command requires `jsonschema`; the reference-library commands require `uv`. The commands above pin the reference-library commit. The reference library is for format demonstration and does not test model behavior.
 
 If you have a relevant official host validator or CLI, run it and record the exact command and observed result. If it is unavailable, write “not run” rather than implying compatibility was exercised.
 
