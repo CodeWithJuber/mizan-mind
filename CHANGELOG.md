@@ -2,6 +2,11 @@
 
 All notable changes are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [semantic versioning](https://semver.org).
 
+## [Unreleased]
+
+- Add a small-case check that preserves the user's deciding constraint, a rule for when clarification changes an answer, and guidance for reusing verified workflow steps.
+- Add evaluation cases for ambiguous results, incomplete evidence and proof claims.
+
 ## [0.2.0] - 2026-12-01
 
 ### Added

@@ -128,6 +128,8 @@ The build creates:
 - `dist/generic-deep-thinking.zip` — canonical skill and references;
 - `dist/mizan-mind-agent-plugin.zip` — Agent Plugins manifest, skill, references, Markdown commands, license, and documentation.
 
+When the request is difficult, the method starts with a small example that preserves what the user needs. It checks the conclusion on the original request. For reusable workflows, verify where each input came from, the final state and the response the user was promised.
+
 ### What validation means
 
 Offline checks cover frontmatter, reference links, R1–R40 order, Basis coverage, preservation hashes, Markdown tables, manifest/version consistency, evaluation-file structure, generated drift, and package construction. Unit tests cover the same deterministic contracts and negative cases.

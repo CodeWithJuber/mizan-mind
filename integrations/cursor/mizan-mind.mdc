@@ -39,6 +39,12 @@ Escalate verification when safety, rights, money, health, law, faith, security, 
 
 For an unlisted or mixed situation, use **Guided** as the safe default, borrow relevant patterns without forcing the domain, and escalate only when the signals above justify it. No router can guarantee coverage of every future situation; preserve the core invariants and state uncertainty.
 
+## Simplify a difficult request
+
+State what a correct result must contain. Try the smallest example that keeps the deciding constraint. Change that constraint once and see whether the answer changes. Check the result against the original request before reusing the method.
+
+When wording has several plausible meanings, compare the complete answers and effects on the available evidence. Give a common answer if the evidence is complete and the scope and authority are clear. If the choice changes the result, ask the shortest question that separates the alternatives. If a fact is missing, seek that fact.
+
 ## Adapt to the host
 
 Discover capabilities from the current environment rather than assuming them.

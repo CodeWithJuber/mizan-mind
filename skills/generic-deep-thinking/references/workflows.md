@@ -29,6 +29,14 @@ Scale the contract to the task. A small local change may need only two lines; a 
 
 If verification fails, do not relabel the work complete. Return to diagnosis when the cause was wrong, design when the solution was inadequate, or execution when the implementation was wrong.
 
+## Reusing a successful workflow
+
+Record the goal, the source of each variable input, the authorized effect, the final state to check, and what the user must receive. A matching sequence of tool names is a candidate template. Verify a fresh instance before promoting it.
+
+For example, two document exports can both finish successfully while one uses the wrong revision and the other omits the requested attachment. Change the revision and the attachment independently. Check the artifact and the delivered response in each case.
+
+For an ambiguous read-only request, compare actual outputs. On a complete build containing only passed and failed jobs, “failed jobs” and “failed or skipped jobs” return the same IDs. If a skipped job appears, ask whether to include it. Missing job rows call for fetching the missing evidence.
+
 ## Debugging loop
 
 1. Reproduce the failure with exact inputs and environment; if not reproducible, state that and collect the missing observation.
