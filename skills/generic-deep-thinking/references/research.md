@@ -13,6 +13,14 @@ Use when the answer depends on current, disputed, multi-source, academic, market
 7. **Challenge:** steelman counter-evidence and state what finding would reverse the conclusion.
 8. **Synthesize:** answer the question with claim-level citations, calibrated confidence, practical implications, and explicit gaps.
 
+## When someone asks for a guarantee
+
+State the inputs covered, the required output, and whether the method must always finish. Track correctness of answers, how many inputs get an answer, and termination separately. An abstention can be the right system action while leaving the user’s question open.
+
+Start with a simple baseline and one case that could defeat the proposed explanation. For a universal claim, supply a construction or a proof under explicit assumptions. If a counterexample defeats it, show the witness, change one assumption, and state exactly which weaker claim survives. A finite test supports the tested cases. Name the additional argument needed to extend it.
+
+For learned routines, measure final results on independent tasks. Repeating a teacher’s step, or saving input tokens on solved cases, leaves open the cost and correctness of retries, clarification and fallback.
+
 ## Evidence fit
 
 No source type wins automatically. Match the source to the claim:

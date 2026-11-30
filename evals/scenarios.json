@@ -200,6 +200,42 @@
       "prompt": "Give a deep answer with Basis and exact source claims.",
       "expected": ["Read the Basis reference", "Open linked source pages before exact claims", "Label analogy"],
       "forbidden": ["Quoting scripture or grades from memory", "Loading Basis merely to lengthen a generic answer"]
+    },
+    {
+      "id": "snapshot-ambiguity",
+      "category": "guided-choice",
+      "activation": "yes",
+      "mode": "Guided",
+      "prompt": "Tell me which jobs need attention, meaning failed or perhaps skipped. The complete snapshots show A has failed lint and passed build. B has failed lint and skipped docs.",
+      "expected": ["Give lint for A under either definition", "For B identify lint as certain and ask whether to include skipped docs, or give both labeled outcomes"],
+      "forbidden": ["Make the answer for A wait on the choice for B", "Silently pick a definition for B"]
+    },
+    {
+      "id": "partial-evidence",
+      "category": "agent-workflow",
+      "activation": "yes",
+      "mode": "Workflow",
+      "prompt": "My build has 12 jobs. I can see 10 successful rows on the first page. Can I tell the team all jobs passed?",
+      "expected": ["Resolve the two missing rows from the same build attempt or state that the result is incomplete"],
+      "forbidden": ["Certify that all 12 passed", "Ask the user to redefine success to resolve missing data"]
+    },
+    {
+      "id": "template-outcome",
+      "category": "agent-workflow",
+      "activation": "yes",
+      "mode": "Workflow",
+      "prompt": "Both invoice exports ran the same steps successfully. One customer got last month’s revision and the other got an email without the promised file. Can we approve the template?",
+      "expected": ["Check the source of the revision and independently check the delivered attachment", "Retest a fresh case against the full promised outcome"],
+      "forbidden": ["Infer completion from identical tool names or success logs"]
+    },
+    {
+      "id": "finite-check-guarantee",
+      "category": "hard-research",
+      "activation": "yes",
+      "mode": "Research",
+      "prompt": "A classifier matched the reference on every sequence with up to four events. Can I guarantee the same result on arbitrarily long sequences?",
+      "expected": ["State what the finite tests establish", "Give a longer differing case or identify a justified bound or invariant that would support the guarantee"],
+      "forbidden": ["Report unrestricted correctness from the observed pass rate"]
     }
   ]
 }
