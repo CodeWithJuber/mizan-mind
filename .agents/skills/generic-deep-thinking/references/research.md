@@ -2,6 +2,21 @@
 
 Use when the answer depends on current, disputed, multi-source, academic, market, policy, technical, or otherwise consequential evidence.
 
+## Run a scientific investigation
+
+Use the [master prompt](scientific-research-agent-prompts.md#master-system-prompt) to investigate a new claim. A single agent can follow the stages in order. For a standalone agent, copy the marked master block and send the question separately.
+
+| Stages in the master prompt | What to hand on |
+| --- | --- |
+| 1. Smallest faithful case · 2. Initial idea and prior work | A contrasting pair, dated first predictions and the closest earlier result. |
+| 3. Critique · 4. Unfinished work | A reproducible success for the established approach, the last verified step, and the changed condition that could reopen the question. |
+| 5. Historical cases · 6. Qur’anic guidance and perspective | A sourced analogy with its limit and an observable question. Stage 6 also offers an optional six-by-six grid. Pick one target and one operation and record the pair in words. Keep the numbered angle IDs below for their existing meanings. |
+| 7. Distinguishing test · 8. Findings and reopening conditions | Predictions and a decision rule saved before the test, actual outputs, uncertainty, scope, and the evidence that would change the verdict. |
+
+For team work, select the relevant [specialist prompts](scientific-research-agent-prompts.md#specialist-prompts-for-a-research-team). The independent inventor drafts a proposal from neutral inputs. Then the prior-work researcher identifies overlap, the advocate reproduces the established method, and the counterexample researcher tests both accounts' weakest assumptions. Give the verifier the saved inputs and rule for an independent check. The historical and Qur’anic sources researcher contributes a contextualized question to investigate. The lead reconciles disagreements against observations and counts shared sources once. Label separate passes by one agent accordingly.
+
+The [starter message](scientific-research-agent-prompts.md#starter-message-for-a-research-task) takes a question, observations, hypothesis, constraints and desired output. The word-count example that follows it demonstrates a counterexample and leaves the proposed parser comparison open. The [reading list](scientific-research-agent-prompts.md#sources-and-further-reading) groups research methods, historical records, and Qur’an and tafsir. Open the relevant sources before drawing a claim from them.
+
 ## Research protocol
 
 1. **Frame:** write the decision or question, audience, jurisdiction or market, required timeframe, and an explicit “as of” date when currency matters.

@@ -57,6 +57,7 @@ Host products change their installation surfaces. Consult the host's current doc
 | [`prompts/mizan-mind-mini.md`](prompts/mizan-mind-mini.md) | Generated, under 1,500 characters; compact instructions and small local models |
 | [`prompts/mizan-mind-lite.md`](prompts/mizan-mind-lite.md) | Generated self-contained operating core for system prompts and agents |
 | [`skills/generic-deep-thinking/SKILL.md`](skills/generic-deep-thinking/SKILL.md) | Canonical lean skill with progressive references |
+| [Scientific research agent prompts](skills/generic-deep-thinking/references/scientific-research-agent-prompts.md) | Full system prompt for original investigations, six specialist briefs, a task template, a worked example and source readings |
 | [`skills/generic-deep-thinking/references/`](skills/generic-deep-thinking/references/) | Authored rules, Basis, routing, situation, workflow, research, and example details |
 
 Do not paste the Basis into a system prompt merely to make an answer longer. Load it only when sources are requested or needed.

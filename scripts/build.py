@@ -29,6 +29,7 @@ REFERENCE_NAMES = (
     "situations.md",
     "workflows.md",
     "research.md",
+    "scientific-research-agent-prompts.md",
     "examples.md",
     "basis.md",
 )
@@ -358,7 +359,8 @@ def check():
         errors.extend(check_tables(path, content))
         errors.extend(check_local_links(path, content))
         urls.extend(re.findall(r"\]\((\S+?)\)", content))
-    insecure = [url for url in urls if not url.startswith(("https://", "references/"))]
+    insecure = [url for url in urls if not url.startswith(("https://", "references/"))
+                and url.partition("#")[0] not in REFERENCE_NAMES]
     if insecure:
         errors.append(f"external links must use HTTPS and local links must resolve: {insecure}")
 
