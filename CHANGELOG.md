@@ -4,6 +4,7 @@ All notable changes are recorded here. The format follows [Keep a Changelog](htt
 
 ## [Unreleased]
 
+- Add a research workflow for challenging an incumbent and a proposed alternative, revisiting stalled investigations and transferring documented discoveries across fields.
 - Add a small-case check that preserves the user's deciding constraint, a rule for when clarification changes an answer, and guidance for reusing verified workflow steps.
 - Add evaluation cases for ambiguous results, incomplete evidence and proof claims.
 

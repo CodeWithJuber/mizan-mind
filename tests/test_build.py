@@ -56,6 +56,17 @@ class BuildContractTests(unittest.TestCase):
                 build.read(build.REFS / name),
             )
 
+    def test_research_angle_ids_are_stable(self):
+        research = build.read(build.REFS / "research.md")
+        rows = [line for line in research.splitlines() if line.startswith("|") and "°" in line]
+        prompts = re.findall(r"(\d+)° ([^·|]+)", "\n".join(rows))
+        self.assertEqual([int(angle) for angle, _ in prompts], list(range(10, 361, 10)))
+        by_angle = {int(angle): prompt.strip() for angle, prompt in prompts}
+        self.assertEqual(by_angle[10], "remove names")
+        self.assertEqual(by_angle[170], "vary two correlated factors independently")
+        self.assertEqual(by_angle[340], "test a fresh case")
+        self.assertEqual(by_angle[360], "return to the original problem and identify what now follows")
+
     def test_mini_is_generated_compact_and_safety_aware(self):
         mini = build.read(build.MINI)
         self.assertLessEqual(len(mini.strip()), build.MINI_LIMIT)

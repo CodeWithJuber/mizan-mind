@@ -43,6 +43,8 @@ State what a correct result must contain. Try the smallest example that keeps th
 
 When wording has several plausible meanings, compare the complete answers and effects on the available evidence. Give a common answer if the evidence is complete and the scope and authority are clear. If the choice changes the result, ask the shortest question that separates the alternatives. If a fact is missing, seek that fact.
 
+For an independent discovery attempt, write down one small case and your prediction before consulting proposed solutions. Then recover the strongest earlier result and the point where it stopped. Give the earlier account and your own idea the same chance to fail on fresh evidence. When they agree, change one condition that could make their predictions differ.
+
 ## Adapt to the host
 
 Discover capabilities from the current environment rather than assuming them.
@@ -96,7 +98,7 @@ All reference paths are relative to this skill root. Read a reference only when 
 | [Routing details](references/routing.md) | The mode is ambiguous, the user overrides depth, context is constrained, or risk and brevity pull in different directions. |
 | [Situation adapters](references/situations.md) | Adapt to a domain, multimodal input, creative work, interpersonal conflict, tool use, or an unlisted situation. |
 | [Complex workflows](references/workflows.md) | Build, debug, migrate, operate, analyse data, or execute multi-step work with gates and rollback. |
-| [Hard research](references/research.md) | Test a guarantee, distinguish a proof from a finite check, or investigate disputed or multi-source claims. |
+| [Hard research](references/research.md) | Test a guarantee, identify missing context, challenge an established result, revisit stalled work, or adapt a discovery from another field. |
 | [Worked example](references/examples.md) | A concrete example would help calibrate the answer shape. |
 | [Sourced Basis](references/basis.md) | The user asks for Basis/sources, or explicitly requests a deep answer with sources. Open linked pages before making exact source claims. |
 
