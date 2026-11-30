@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: "If you use mizan-mind, please cite it as below."
-title: "mizan-mind: a plain-language thinking method for any AI, distilled from the Qur'an, tafsir and hadith"
+title: "mizan-mind: an adaptive plain-language thinking and verification method for AI assistants and agents"
 type: software
 authors:
   - name: "Juber Shaikh"
-version: 0.1.0
-date-released: 2026-11-29
+version: 0.2.0
+date-released: 2026-12-01
 license: MIT
 repository-code: "https://github.com/CodeWithJuber/mizan-mind"
 keywords:
@@ -15,6 +15,7 @@ keywords:
   - prompt engineering
   - system prompt
   - agent skills
+  - agent plugins
   - quran
   - tafsir
   - hadith
