@@ -2,6 +2,28 @@
 
 All notable changes are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [semantic versioning](https://semver.org).
 
+## [0.2.0] - 2026-12-01
+
+### Added
+
+- Progressive reference modules for the original 40 rules and Basis, dynamic routing, situation adapters, complex workflows, hard research, and worked examples.
+- Quick, Guided, Workflow, and Research routing based on stakes, uncertainty, dependencies, reversibility, evidence needs, and host capabilities.
+- Guided fallback for unlisted situations, high-risk verification gates under brief requests, prompt-injection boundaries, idempotency, rollback, and outcome verification for tool-using agents.
+- Agent Plugins 1.0 root manifest, native Cursor and Gemini metadata, Copilot marketplace metadata, Gemini context and commands, portable Markdown commands, and a generated Codex `.agents/skills` mirror.
+- Standard-library unit tests, evaluation scenarios explicitly marked `not_run`, official online Agent Plugins schema command, and a second release ZIP for Agent Plugins.
+
+### Changed
+
+- Reduced the main `SKILL.md` to a self-contained operating core with progressive disclosure instead of one monolithic document.
+- Regenerated lite and mini prompts, generic agent instructions, Cursor rules, and Ollama Modelfile from canonical markers.
+- Replaced the Ollama default model with an explicit local-model placeholder; the repository does not select or download a model.
+- Updated contribution, security, source-preservation, version-consistency, and validation documentation.
+
+### Preserved
+
+- The stable skill identifier `generic-deep-thinking` and Claude marketplace installation name `mizan-mind`.
+- Original R1–R40 wording and the sourced Basis, now in references and protected by preservation hashes.
+
 ## [0.1.0] - 2026-11-29
 
 First public release.
@@ -16,4 +38,5 @@ First public release.
 - Claude Code plugin and marketplace files.
 - Checks, generated-file builds and a ZIP build in `scripts/build.py`, run on every push.
 
+[0.2.0]: https://github.com/CodeWithJuber/mizan-mind/releases/tag/v0.2.0
 [0.1.0]: https://github.com/CodeWithJuber/mizan-mind/releases/tag/v0.1.0

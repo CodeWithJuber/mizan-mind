@@ -1,6 +1,6 @@
 {
   "name": "mizan-mind",
-  "description": "mizan-mind: weigh before you answer. A plain-language thinking method for any AI.",
+  "description": "mizan-mind: weigh before you answer. An adaptive thinking method for any AI.",
   "owner": {
     "name": "Juber Shaikh",
     "url": "https://github.com/CodeWithJuber"
@@ -9,12 +9,13 @@
     {
       "name": "mizan-mind",
       "source": ".",
-      "description": "A 7-step, 40-rule thinking method: essence, principles, steps, checks and limits for any question.",
+      "description": "Adaptive 7-step, 40-rule thinking and verification method for decisions, research, workflows, and AI agents, with progressive references and portable fallbacks.",
       "category": "productivity",
       "tags": [
         "thinking",
         "reasoning",
         "decision-making",
+        "critical-thinking",
         "problem-solving"
       ]
     }

@@ -1,0 +1,6 @@
+{
+  "name": "mizan-mind",
+  "version": "0.2.0",
+  "description": "Adaptive 7-step, 40-rule thinking and verification method for decisions, research, workflows, and AI agents, with progressive references and portable fallbacks.",
+  "contextFileName": "GEMINI.md"
+}

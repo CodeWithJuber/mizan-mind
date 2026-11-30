@@ -1,57 +1,95 @@
-# Contributing to mizan-mind
+# Contributing
 
-Thank you for helping. This project stands or falls on the accuracy of its sources, so the rules for sources are stricter than the rules for anything else.
+Thank you for improving mizan-mind. Disagree about ideas and sources freely; be gentle with people. The [Code of Conduct](CODE_OF_CONDUCT.md) applies.
 
-## Ways to help
+## Start with the right change
 
-| Help | How |
+| Change | Where to start |
 | --- | --- |
-| A source is wrong, weak, or overstated | Open a [source correction](https://github.com/CodeWithJuber/mizan-mind/issues/new?template=source-correction.yml) |
-| The method gave a poor answer | Open an [output problem](https://github.com/CodeWithJuber/mizan-mind/issues/new?template=output-problem.yml) with the input and the answer |
-| A rule is missing, unclear, or should be merged | Open a [rule proposal](https://github.com/CodeWithJuber/mizan-mind/issues/new?template=rule-proposal.yml) |
-| A setup guide for another AI tool | Send a pull request that adds a row to the README table, with a link to that tool's docs |
-| A typo, a broken link, clearer wording | Send a pull request directly |
+| Unsafe, manipulative, or secret-seeking instruction | [Report privately](SECURITY.md) |
+| Wrong source, grade, context, or weak analogy | [Source correction issue](https://github.com/CodeWithJuber/mizan-mind/issues/new?template=source-correction.yml) |
+| Wrong or unhelpful model output | [Output problem issue](https://github.com/CodeWithJuber/mizan-mind/issues/new?template=output-problem.yml), with input, expected behavior, actual output, model, and host |
+| Missing or unclear rule | [Rule proposal issue](https://github.com/CodeWithJuber/mizan-mind/issues/new?template=rule-proposal.yml) |
+| Another host adapter | Pull request with current official host documentation and a scoped compatibility statement |
+| Typo, link, generated-file flow, or clearer wording | Pull request |
 
-For anything larger than a small fix, open an issue first so we can agree on the change before you spend time on it.
+For a large change, open an issue first. Never claim that a finite situation list guarantees every future case.
+
+## Canonical sources
+
+Edit only these hand-authored method files:
+
+- `skills/generic-deep-thinking/SKILL.md` — frontmatter, portable core, reference triggers, and the compact `MINI` block;
+- `skills/generic-deep-thinking/references/*.md` — detailed modules;
+- `commands/*.md` and `commands/*.toml` — optional host command adapters;
+- package manifests and documentation when their own content changes.
+
+The sections beginning `## How to think: seven steps` in `rules-40.md` and `## Basis` in `basis.md` have preservation hashes in `scripts/build.py`. A mismatch fails the build. If a source-reviewed correction intentionally changes either section, explain the wording change and update the hash deliberately in the same pull request. Do not update a hash merely to silence a failed check.
+
+Keep `SKILL.md` below 500 lines. Put task-specific detail in one existing reference, or propose a new one only when none fits. References should link directly from the main skill and remain one directory below it.
+
+## Generated files
+
+Do not edit generated files directly. They include:
+
+- `prompts/mizan-mind-lite.md` and `prompts/mizan-mind-mini.md`;
+- `integrations/AGENTS.md`, `GEMINI.md`, and both Cursor rules;
+- `integrations/ollama/Modelfile`;
+- `.agents/skills/generic-deep-thinking/`, including its reference copies.
+
+Change the canonical skill or references, then run:
+
+```bash
+python3 scripts/build.py generate
+python3 scripts/build.py check
+```
+
+`lite` remains an alias for `generate`. The mini prompt must remain within 1,500 characters; edit its `MINI` block in the canonical `SKILL.md`, not the generated prompt.
+
+## Tests and packages
+
+Run before opening a pull request:
+
+```bash
+python3 -m unittest discover -s tests -v
+python3 scripts/build.py check
+python3 scripts/build.py zip
+```
+
+The offline commands use only the Python standard library. When network access and the validation runners are available, also run:
+
+```bash
+python3 scripts/build.py schema
+uvx --from "git+https://github.com/agentskills/agentskills@83021e2be457a9b6679148719c1f6074f0ad975e#subdirectory=skills-ref" skills-ref validate skills/generic-deep-thinking
+uvx --from "git+https://github.com/agentskills/agentskills@83021e2be457a9b6679148719c1f6074f0ad975e#subdirectory=skills-ref" skills-ref validate .agents/skills/generic-deep-thinking
+```
+
+The schema command requires `jsonschema`; the reference-library commands require `uv`. The commands above pin the reference-library commit. The reference library is for format demonstration and does not test model behavior.
+
+If you have a relevant official host validator or CLI, run it and record the exact command and observed result. If it is unavailable, write “not run” rather than implying compatibility was exercised.
+
+`evals/scenarios.json` is a set of behavioral evaluation inputs. Keep `behavioral_status` as `not_run` until a real model evaluation is executed and reported with model, host, date, prompts, and results. Structural validation of scenarios is not behavioral evidence.
 
 ## Rules for sources
 
-These come from the method's own Source discipline section.
+1. **Open before citing.** Link the exact page read; never rely on memory for an exact source claim.
+2. **Paraphrase.** Do not paste translations or commentary owned by publishers.
+3. **Give context.** State what the source originally addressed.
+4. **Preserve grading attribution.** Show the hadith grade and grader as the page presents them, including disagreement.
+5. **Label analogy.** Say “weak fit” when the shared cause is weak or absent.
+6. **No rulings.** The generic method does not declare things lawful or unlawful.
+7. **Keep sources separate.** The operating method remains religion-neutral; source detail belongs in Basis.
 
-1. **Open it before you cite it.** Every Qur'an passage, tafsir point and hadith needs a link to the exact page you read. Nothing from memory.
-2. **Paraphrase, do not quote.** Write the meaning in your own words. Do not paste translations or commentary text; they belong to their publishers.
-3. **Give the context.** Say what the text was originally about, so readers can judge the fit.
-4. **Give the grade as the page shows it.** For hadith, write the grade and who graded it, for example "Hasan (al-Albani)". If graders disagree, say so.
-5. **Label analogy.** If the text is about something else and the rule borrows its logic, say so. If the fit is weak, write "weak fit".
-6. **No rulings.** The method never tells anyone what is lawful or unlawful. Contributions that do will be declined.
-7. **Prefer well-known commentaries and collections.** Ibn Kathir, Ma'ariful Qur'an, al-Jalalayn, Tafhim al-Qur'an, al-Tabari and al-Qurtubi for tafsir; the six major collections and their standard gradings for hadith.
+## Method and adapter changes
 
-## Rules for the method
-
-- Keep the generic text religion-neutral. Sources belong in the Basis section only.
-- Keep rules short: one bold title and one to three plain sentences.
-- Every rule needs at least one row in the Basis section.
-- Write in simple English with short sentences. Many readers use English as a second language.
-- Rules are numbered R1 to R40. If you add, remove or reorder rules, update every reference and explain why in the pull request.
-
-## Making a change
-
-1. Fork the repository and create a branch.
-2. Edit `skills/generic-deep-thinking/SKILL.md`. Do not edit the generated files by hand: `prompts/mizan-mind-lite.md`, `integrations/AGENTS.md`, `integrations/cursor/mizan-mind.mdc` and `integrations/ollama/Modelfile`. If a rule changes, update `prompts/mizan-mind-mini.md` by hand and keep it under 1,500 characters.
-3. Rebuild the lite copy and run the checks. They need only Python 3:
-
-   ```bash
-   python3 scripts/build.py lite
-   python3 scripts/build.py check
-   ```
-
-4. If you have Claude Code, also run `claude plugin validate .`
-5. Open a pull request and fill in the checklist.
+- Preserve R1–R40 order and Basis coverage unless a deliberate, reviewed rule change is proposed.
+- Keep rules concise and in plain English.
+- Route by stakes, uncertainty, dependencies, reversibility, and evidence needs—not keywords alone.
+- Brevity may reduce presentation, never evidence, authorization, or safety gates.
+- Do not add credentials, MCP servers, hooks, external processes, global permissions, durable memory, model pins, or silent downloads as a side effect of an adapter change.
+- New host metadata must follow the host's current official schema. Do not copy a nonstandard field from an example merely because another host accepts it.
+- State whether a change was structurally validated, exercised in a real host, or only proposed.
 
 ## Versioning
 
-The project uses [semantic versioning](https://semver.org). A changed rule meaning or a rule renumbering is a minor version while the project is below 1.0. A wording or source fix is a patch. Record every change in [CHANGELOG.md](CHANGELOG.md) and keep the version in `.claude-plugin/plugin.json` and `CITATION.cff` the same.
-
-## Conduct
-
-Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md). Disagree about sources freely; be gentle with people.
+The project uses [semantic versioning](https://semver.org). Below 1.0, changed rule meaning or renumbering is a minor change; wording and source fixes may be patch changes. Record changes in [CHANGELOG.md](CHANGELOG.md) and keep versions synchronized across `plugin.json`, native manifests, marketplace metadata where version fields are present, `CITATION.cff`, and the README badge.
