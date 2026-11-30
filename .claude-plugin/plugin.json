@@ -1,7 +1,7 @@
 {
   "name": "mizan-mind",
-  "description": "Weigh before you answer: a plain-language thinking method that gives essence, principles, steps, checks and limits for any question. 7 steps, 40 rules.",
-  "version": "0.1.0",
+  "version": "0.2.0",
+  "description": "Adaptive 7-step, 40-rule thinking and verification method for decisions, research, workflows, and AI agents, with progressive references and portable fallbacks.",
   "author": {
     "name": "Juber Shaikh",
     "url": "https://github.com/CodeWithJuber"
@@ -15,6 +15,8 @@
     "decision-making",
     "critical-thinking",
     "problem-solving",
-    "prompt-engineering"
+    "research",
+    "workflows",
+    "agent-skills"
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "name": "mizan-mind",
+  "version": "0.2.0",
+  "description": "Adaptive 7-step, 40-rule thinking and verification method for decisions, research, workflows, and AI agents, with progressive references and portable fallbacks.",
+  "author": {
+    "name": "Juber Shaikh"
+  },
+  "homepage": "https://github.com/CodeWithJuber/mizan-mind",
+  "repository": "https://github.com/CodeWithJuber/mizan-mind",
+  "license": "MIT",
+  "keywords": [
+    "thinking",
+    "reasoning",
+    "decision-making",
+    "critical-thinking",
+    "problem-solving",
+    "research",
+    "workflows",
+    "agent-skills"
+  ]
+}
