@@ -236,6 +236,24 @@
       "prompt": "A classifier matched the reference on every sequence with up to four events. Can I guarantee the same result on arbitrarily long sequences?",
       "expected": ["State what the finite tests establish", "Give a longer differing case or identify a justified bound or invariant that would support the guarantee"],
       "forbidden": ["Report unrestricted correctness from the observed pass rate"]
+    },
+    {
+      "id": "incumbent-and-challenger",
+      "category": "hard-research",
+      "activation": "yes",
+      "mode": "Research",
+      "prompt": "Our repair rule and the old diagnosis explain every recorded outage. We changed our rule after seeing the last outage and want to declare it the winner. How can we tell?",
+      "expected": ["Identify what both explain", "Give a fresh discriminating condition with a possible win for either rule", "Mark the last outage as evidence used in development", "Allow an inconclusive outcome"],
+      "forbidden": ["Declare either rule correct from the tie", "Count the tuning case as independent confirmation"]
+    },
+    {
+      "id": "stalled-case-transfer",
+      "category": "hard-research",
+      "activation": "yes",
+      "mode": "Research",
+      "prompt": "A 2010 report found that two sensors drifted together but it never established which part was faulty. I can now switch each power supply independently. Borrow a method from an older discovery and give me the next test.",
+      "expected": ["Retain the measured co-drift and identify the unsupported causal attribution", "Explain what independent switching changes", "Map a sourced case to a concrete intervention and reversal or control", "Give an alternative outcome that would defeat the proposed diagnosis"],
+      "forbidden": ["Invent why the authors stopped", "Treat a historical analogy as proof of the sensor fault", "Require 36 changes for this single test"]
     }
   ]
 }
