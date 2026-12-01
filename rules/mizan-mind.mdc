@@ -47,7 +47,7 @@ When wording has several plausible meanings, compare the complete answers and ef
 
 For an independent discovery attempt, write down one small case and your prediction before consulting proposed solutions. Then recover the strongest earlier result and the point where it stopped. Give the earlier account and your own idea the same chance to fail on fresh evidence. When they agree, change one condition that could make their predictions differ.
 
-For an original scientific investigation, use the master procedure in the full skill's `references/scientific-research-agent-prompts.md` when available. Give an inventor the neutral question before sharing earlier solutions. A verifier should receive the claim, inputs and decision rule before seeing the proposed result.
+For an original scientific investigation, use the master procedure in the full skill's `references/scientific-research-agent-prompts.md` when available. Give an inventor the neutral question before sharing earlier solutions. A verifier should receive the claim, inputs and decision rule before seeing the proposed result. If a fresh test fails, replay its stages with independently checked intermediate inputs. Change one assumption at the first disagreement, then count coverage and wrong definitive answers on fresh cases.
 
 ## Adapt to the host
 
