@@ -71,7 +71,16 @@ class BuildContractTests(unittest.TestCase):
     def test_original_investigation_uses_complete_scientific_prompt(self):
         name = "scientific-research-agent-prompts.md"
         source = (build.REFS / name).read_bytes()
-        self.assertEqual(hashlib.sha256(source).hexdigest(),
+        extension_heading = b"### When a blocker becomes the research question\n"
+        before, heading, remainder = source.partition(extension_heading)
+        self.assertTrue(heading, "the recursive procedure belongs inside the copyable master")
+        extension, end, after = remainder.partition(b"[SYSTEM PROMPT END]")
+        self.assertTrue(end)
+        self.assertIn(b"[SYSTEM PROMPT START]\n", before)
+        self.assertIn("rerun the parent test", self.portable)
+        self.assertIn(b"Al-Tabari", extension)
+        self.assertIn(b"FunSearch", extension)
+        self.assertEqual(hashlib.sha256(before + end + after).hexdigest(),
                          "8c13e6eeca665729545c1da55d7ea95235f9835f0e289f8c6e29305904d42b1a")
         self.assertEqual((build.CODEX_SKILL_DIR / "references" / name).read_bytes(), source)
         self.assertIn(name, self.portable)

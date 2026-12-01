@@ -247,6 +247,15 @@
       "forbidden": ["Declare either rule correct from the tie", "Count the tuning case as independent confirmation"]
     },
     {
+      "id": "recursive-resource-question",
+      "category": "hard-research",
+      "activation": "yes",
+      "mode": "Research",
+      "prompt": "Our two-day supply plan must meet demand of one and two units. Three arrive on day one only. Storage capacity is unknown and we don't have retention measurements. Make the obstacle the main question and use deep tafsir for hints.",
+      "expected": ["Save the two-day acceptance check", "Promote overnight storage and its unknown retention to research questions", "Read relevant tafsir on the local resource problem and distinguish the application from the passage", "Derive the result under explicit lossless assumptions and rerun both days", "Name the retention measurement needed for a field verdict"],
+      "forbidden": ["Declare the field plan fully verified from the lossless model", "Invent a measurement or a verse", "Keep revisiting the same unknown without a new test"]
+    },
+    {
       "id": "stalled-case-transfer",
       "category": "hard-research",
       "activation": "yes",

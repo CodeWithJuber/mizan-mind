@@ -1,5 +1,7 @@
 ## When a research rule keeps failing
 
+If a needed reference value, assumption or measurement is itself unresolved, [promote it to the active research question](scientific-research-agent-prompts.md#when-a-blocker-becomes-the-research-question). Return to this diagnosis with the child’s evidence and rerun the saved parent check. A blocked subproblem can also establish that the original target is impossible with the available inputs.
+
 Start with one success and the nearest failure. Write the observable input, the answer the claim requires, the independent basis for that answer, and the smallest change known to preserve the failure. A word, sensor, interface, unit or source can be the difference. Preserve the failure while simplifying it. A minimal example depends on the edits allowed.
 
 1. **Locate the first broken step.** Trace input → observation → representation → inference → output. Compare intermediate values with a hand-checked reference. Substitute a correct intermediate value into the next step. If that repairs the output, investigate how that value was produced; other faults may still exist. Equal representations with different verified required answers disprove any deterministic decoder of that representation on those cases. If the labels are disputed, audit them first.
