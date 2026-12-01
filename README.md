@@ -52,6 +52,8 @@ Host products change their installation surfaces. Consult the host's current doc
 
 ## Choose a size
 
+For original scientific work, the [recursive research procedure](skills/generic-deep-thinking/references/scientific-research-agent-prompts.md#when-a-blocker-becomes-the-research-question) promotes a missing measurement or proof step to its own investigation. It includes a field-independent method catalog, a worked comparison of two tafsirs on resource scarcity, and instructions for carrying the result back to the original question.
+
 | File | Purpose |
 | --- | --- |
 | [`prompts/mizan-mind-mini.md`](prompts/mizan-mind-mini.md) | Generated, under 1,500 characters; compact instructions and small local models |

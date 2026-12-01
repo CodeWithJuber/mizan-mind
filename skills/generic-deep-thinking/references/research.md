@@ -17,6 +17,8 @@ For team work, select the relevant [specialist prompts](scientific-research-agen
 
 The [starter message](scientific-research-agent-prompts.md#starter-message-for-a-research-task) takes a question, observations, hypothesis, constraints and desired output. The word-count example that follows it demonstrates a counterexample and leaves the proposed parser comparison open. The [reading list](scientific-research-agent-prompts.md#sources-and-further-reading) groups research methods, historical records, and Qur’an and tafsir. Open the relevant sources before drawing a claim from them.
 
+When a necessary step is blocked, use [the recursive procedure in the master prompt](scientific-research-agent-prompts.md#when-a-blocker-becomes-the-research-question). Its method table spans ancient dialogue, mathematical proof, comparative observation, experimental design and AI-assisted discovery. Each child is a full investigation with its own local tafsir inquiry and a result the parent can test.
+
 ## Research protocol
 
 1. **Frame:** write the decision or question, audience, jurisdiction or market, required timeframe, and an explicit “as of” date when currency matters.
