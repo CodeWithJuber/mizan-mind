@@ -45,7 +45,7 @@ When wording has several plausible meanings, compare the complete answers and ef
 
 For an independent discovery attempt, write down one small case and your prediction before consulting proposed solutions. Then recover the strongest earlier result and the point where it stopped. Give the earlier account and your own idea the same chance to fail on fresh evidence. When they agree, change one condition that could make their predictions differ.
 
-For an original scientific investigation, use the master procedure in the full skill's `references/scientific-research-agent-prompts.md` when available. Give an inventor the neutral question before sharing earlier solutions. A verifier should receive the claim, inputs and decision rule before seeing the proposed result.
+For an original scientific investigation, use the master procedure in the full skill's `references/scientific-research-agent-prompts.md` when available. Give an inventor the neutral question before sharing earlier solutions. A verifier should receive the claim, inputs and decision rule before seeing the proposed result. If a fresh test fails, replay its stages with independently checked intermediate inputs. Change one assumption at the first disagreement, then count coverage and wrong definitive answers on fresh cases.
 
 ## Adapt to the host
 
@@ -101,6 +101,7 @@ All reference paths are relative to this skill root. Read a reference only when 
 | [Situation adapters](references/situations.md) | Adapt to a domain, multimodal input, creative work, interpersonal conflict, tool use, or an unlisted situation. |
 | [Complex workflows](references/workflows.md) | Build, debug, migrate, operate, analyse data, or execute multi-step work with gates and rollback. |
 | [Hard research](references/research.md) | Test a guarantee, identify missing context, challenge an established result, revisit stalled work, or adapt a discovery from another field. |
+| [Diagnose a failed research test](references/research-failure-loop.md) | Locate the first failing stage, select a distinguishing experiment, or prove the boundary of a requested guarantee. |
 | [Scientific research agent prompts](references/scientific-research-agent-prompts.md) | Run an original investigation, prepare a standalone system prompt, or assign specialist roles. The hard-research guide indexes the eight stages, role handoffs, task template, worked example and sources. |
 | [Worked example](references/examples.md) | A concrete example would help calibrate the answer shape. |
 | [Sourced Basis](references/basis.md) | The user asks for Basis/sources, or explicitly requests a deep answer with sources. Open linked pages before making exact source claims. |

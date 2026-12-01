@@ -30,6 +30,7 @@ REFERENCE_NAMES = (
     "workflows.md",
     "research.md",
     "scientific-research-agent-prompts.md",
+    "research-failure-loop.md",
     "examples.md",
     "basis.md",
 )

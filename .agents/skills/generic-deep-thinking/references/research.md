@@ -30,6 +30,8 @@ The [starter message](scientific-research-agent-prompts.md#starter-message-for-a
 
 ## When someone asks for a guarantee
 
+If a trial failed, apply [the failure-localization loop](research-failure-loop.md). It gives a way to isolate an error, rank the next experiment and decide when a proof or an impossibility witness closes the current claim.
+
 State the inputs covered, the required output, and whether the method must always finish. Track correctness of answers, how many inputs get an answer, and termination separately. An abstention can be the right system action while leaving the user’s question open.
 
 Start with a simple baseline and one case that could defeat the proposed explanation. For a universal claim, supply a construction or a proof under explicit assumptions. If a counterexample defeats it, show the witness, change one assumption, and state exactly which weaker claim survives. A finite test supports the tested cases. Name the additional argument needed to extend it.
