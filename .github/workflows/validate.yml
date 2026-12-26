@@ -16,4 +16,8 @@ jobs:
         with:
           persist-credentials: false
       - name: Run checks
-        run: python3 scripts/build.py check
+        run: |
+          python3 scripts/build.py check
+          python3 -m unittest discover -s tests -v
+          python3 scripts/evaluate.py routes
+          python3 scripts/build.py zip

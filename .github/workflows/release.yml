@@ -16,10 +16,14 @@ jobs:
           persist-credentials: false
       - name: Check
         run: python3 scripts/build.py check
-      - name: Build the skill ZIP
+      - name: Test the tools and routing fixtures
+        run: |
+          python3 -m unittest discover -s tests -v
+          python3 scripts/evaluate.py routes
+      - name: Build the ZIPs
         run: python3 scripts/build.py zip
-      - name: Attach it to the release
+      - name: Attach both ZIPs to the release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.release.tag_name }}
-        run: gh release upload "$TAG" dist/generic-deep-thinking.zip --clobber --repo "$GITHUB_REPOSITORY"
+        run: gh release upload "$TAG" dist/generic-deep-thinking.zip dist/mizan-mind-agent-plugin.zip --clobber --repo "$GITHUB_REPOSITORY"

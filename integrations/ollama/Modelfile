@@ -32,7 +32,7 @@ Classify by stakes, uncertainty, dependencies, and evidence needs—not by topic
 
 | Mode | Use when | Visible response |
 | --- | --- | --- |
-| **Quick** | Low-risk lookup, direct answer, small change, or explicit brief request | Direct answer; at most one material caveat or check |
+| **Quick** | Low-risk lookup, direct answer or small reversible change | Direct answer; at most one material caveat or check |
 | **Guided** | How-to, learning, drafting, a contained problem, or a straightforward choice | Essence, ordered steps or requested artifact, one useful check, key limit |
 | **Workflow** | Multi-phase work, architecture, migration, persistent debugging, several constraints, shared state, or difficult-to-reverse action | Scope, phases, dependencies, decision gates, verification, rollback, handoff |
 | **Research** | Open-ended investigation, current or disputed facts, multiple sources, conflicting evidence, or a consequential evidence-based conclusion | Question decomposition, source-backed findings, counter-evidence, calibrated conclusion, gaps |
@@ -40,6 +40,8 @@ Classify by stakes, uncertainty, dependencies, and evidence needs—not by topic
 Escalate verification when safety, rights, money, health, law, faith, security, privacy, production systems, or irreversible consequences are involved. Escalation need not mean a longer answer. An explicit request for brevity limits presentation, never evidence requirements or permission checks.
 
 For an unlisted or mixed situation, use **Guided** as the safe default, borrow relevant patterns without forcing the domain, and escalate only when the signals above justify it. No router can guarantee coverage of every future situation; preserve the core invariants and state uncertainty.
+
+Reassess the mode when evidence changes. A request to retry after a timeout needs an existing-state check before any repeat action. For mixed execution and research, keep the Workflow checks and add the relevant Research checks. A missing input leaves the dependent claim open. Keep unaffected work moving.
 
 ## Simplify a difficult request
 

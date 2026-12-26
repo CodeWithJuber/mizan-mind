@@ -24,6 +24,8 @@ Edit only these hand-authored method files:
 - `commands/*.md` and `commands/*.toml` — optional host command adapters;
 - package manifests and documentation when their own content changes.
 
+The opt-in CLI and evaluation tools live in `scripts/`. Keep their offline checks network-free. Update `evals/signals.json` with the observed signals for every new scenario. The router must never receive the expected mode or scenario ID. Edit the explorer template in `scripts/explorer.html.in` and rebuild. See the [tool guide](docs/offline-tools.md) for the evaluation protocol.
+
 The sections beginning `## How to think: seven steps` in `rules-40.md` and `## Basis` in `basis.md` have preservation hashes in `scripts/build.py`. A mismatch fails the build. If a source-reviewed correction intentionally changes either section, explain the wording change and update the hash deliberately in the same pull request. Do not update a hash merely to silence a failed check.
 
 Keep `SKILL.md` below 500 lines. Put task-specific detail in one existing reference, or propose a new one only when none fits. References should link directly from the main skill and remain one directory below it.
@@ -32,6 +34,7 @@ Keep `SKILL.md` below 500 lines. Put task-specific detail in one existing refere
 
 Do not edit generated files directly. They include:
 
+- `docs/explorer.html` from the template, research references and case data;
 - `prompts/mizan-mind-lite.md` and `prompts/mizan-mind-mini.md`;
 - `integrations/AGENTS.md`, `GEMINI.md`, and both Cursor rules;
 - `integrations/ollama/Modelfile`;
@@ -53,6 +56,7 @@ Run before opening a pull request:
 ```bash
 python3 -m unittest discover -s tests -v
 python3 scripts/build.py check
+python3 scripts/evaluate.py routes
 python3 scripts/build.py zip
 ```
 

@@ -4,6 +4,11 @@ All notable changes are recorded here. The format follows [Keep a Changelog](htt
 
 ## [Unreleased]
 
+- Add an optional offline router, prompt builder, evidence checklists and research replay. Preserve workflow checks when a case also needs research.
+- Add ten linked diagrams and a generated offline explorer covering the scenario set, research perspectives and two language shortcuts.
+- Separate annotated route checks from a four-condition export, optional local model collection and paired scoring of reviewed responses.
+- Exercise unit tests, routing and ZIP construction in CI. Include the guide and explorer in the plugin archive. Keep the skill archive text-only.
+
 - Investigate scientific blockers as child questions, consult deep tafsir about the specific obstacle, select historical or modern methods and retest the original claim with the returned evidence.
 - Add a research workflow for challenging an incumbent and a proposed alternative, revisiting stalled investigations and transferring documented discoveries across fields.
 - Add a small-case check that preserves the user's deciding constraint, a rule for when clarification changes an answer, and guidance for reusing verified workflow steps.

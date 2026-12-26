@@ -19,6 +19,40 @@ The canonical [Agent Skill](https://agentskills.io/specification) is small enoug
 
 *Mizan* is Arabic for a balance. The method was distilled from the Qur'an, tafsir, hadith, and classical reasoning rules, then written in religion-neutral language. Its modern applications are analogies, not religious rulings.
 
+## Explore the method
+
+[Visual guide with ten diagrams](docs/visual-guide.md) · [Downloadable offline explorer](docs/explorer.html) · [CLI and evaluation guide](docs/offline-tools.md)
+
+An order request times out. Before retrying, find out whether the original order already exists. If it does, reconcile it and check what the customer received. The method changes the next step as the evidence changes.
+
+```mermaid
+flowchart TD
+    A["Request and observed risk"] --> B{"What does it need?"}
+    B -->|Routine| C["Answer directly"]
+    B -->|Low risk| D["Quick or Guided"]
+    B -->|Shared state| E["Workflow checks"]
+    B -->|Disputed claim| F["Research checks"]
+    D --> G["Review what the evidence supports"]
+    E --> G
+    F --> G
+    G --> H{"Enough evidence?"}
+    H -->|Yes| I["Deliver the result and limits"]
+    H -->|Missing observation| J["Isolate the blocker"]
+    J -->|New evidence| G
+    J -->|Still unknown| K["Leave the claim open"]
+```
+
+From a repository checkout, Python 3.11+ can select a mode, assemble a prompt, review evidence records or replay a research investigation. These tools are optional. The host supplies task signals and retains control of every action.
+
+```bash
+python3 scripts/mind.py route brief retry shared_state write
+python3 scripts/mind.py route original disputed
+python3 scripts/mind.py prompt current disputed
+python3 scripts/evaluate.py routes
+```
+
+Download the explorer and open it locally to try the scenarios, change research perspectives, replay a child result and compare two language shortcuts. It needs no server.
+
 ## What is new in 0.2.0
 
 - **Dynamic routing:** Quick, Guided, Workflow, and Research modes respond to stakes, uncertainty, dependencies, reversibility, and evidence needs.
@@ -105,12 +139,13 @@ Command availability and naming depend on the host. Without command support, pas
 
 ## Build and validate
 
-The offline build needs Python 3 and no third-party packages:
+The offline build and tests use Python 3.11 or newer with the standard library.
 
 ```bash
 python3 scripts/build.py generate
 python3 scripts/build.py check
 python3 -m unittest discover -s tests -v
+python3 scripts/evaluate.py routes
 python3 scripts/build.py zip
 ```
 
@@ -129,7 +164,7 @@ The reference library is pinned by commit because its own documentation describe
 The build creates:
 
 - `dist/generic-deep-thinking.zip` — canonical skill and references;
-- `dist/mizan-mind-agent-plugin.zip` — Agent Plugins manifest, skill, references, Markdown commands, license, and documentation.
+- `dist/mizan-mind-agent-plugin.zip` — Agent Plugins manifest, skill, references, Markdown commands, license, visual guide and offline explorer.
 
 When the request is difficult, the method starts with a small example that preserves what the user needs. It checks the conclusion on the original request. For reusable workflows, verify where each input came from, the final state and the response the user was promised.
 
@@ -137,7 +172,7 @@ When the request is difficult, the method starts with a small example that prese
 
 Offline checks cover frontmatter, reference links, R1–R40 order, Basis coverage, preservation hashes, Markdown tables, manifest/version consistency, evaluation-file structure, generated drift, and package construction. Unit tests cover the same deterministic contracts and negative cases.
 
-`evals/scenarios.json` contains model-evaluation inputs for triggers, high-risk brevity, missing capabilities, prompt injection, shared-state actions, creative work, research, and unknown situations. Its status is `not_run`: JSON validation does not prove that a model routes or behaves correctly. Native host CLIs and model behavior must be tested separately before making those claims.
+`evals/scenarios.json` contains model-evaluation inputs for triggers, high-risk brevity, missing capabilities, prompt injection, shared-state actions, creative work, research, and unknown situations. Its status is `not_run`: JSON validation does not prove that a model routes or behaves correctly. The separate route check uses human annotations. The optional evaluation tools export four prompt conditions, collect local responses on explicit request and score complete reviewer records. A matched route or a passing software test cannot establish a reduction in model errors.
 
 ## Source and safety boundaries
 
@@ -164,7 +199,11 @@ mizan-mind/
 ├── prompts/                            generated lite and mini prompts
 ├── integrations/                       generated generic, Cursor, Ollama adapters
 ├── rules/                              generated native Cursor rule
-├── evals/scenarios.json                behavioral inputs, not results
+├── docs/                               diagrams, interactive explorer, CLI and evaluation guide
+├── examples/                           incomplete, blocked and refuted records
+├── evals/                              scenarios and manually supplied signals
+├── scripts/mind.py                     optional route, prompt, review, evidence and replay CLI
+├── scripts/evaluate.py + collect.py     model evaluation tools for an explicit local run
 ├── tests/                              deterministic unit tests
 └── scripts/build.py                    generation, checks, schema, ZIPs
 ```

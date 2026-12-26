@@ -18,6 +18,11 @@ import zipfile
 from collections import Counter
 from pathlib import Path
 
+if __name__ == "__main__" and not __package__:
+    import evaluate
+else:
+    from scripts import evaluate
+
 ROOT = Path(__file__).resolve().parent.parent
 SKILL_NAME = "generic-deep-thinking"
 SKILL_DIR = ROOT / "skills" / SKILL_NAME
@@ -171,8 +176,28 @@ def make_modelfile(skill_text):
     )
 
 
+def make_explorer():
+    cases = [{"id": c["id"], "prompt": c["prompt"], "plan": plan}
+             for c, plan in evaluate.annotated_routes()]
+    events = json.loads(read(ROOT / "examples" / "research.json"))
+    stages = [{"event": event, "state": evaluate.mind.replay(events[:i])}
+              for i, event in enumerate(events, start=1)]
+    research = read(REFS / "research.md")
+    lines = (line for line in research.splitlines() if line.startswith("|"))
+    angles = [(int(n), text.strip()) for line in lines
+              for n, text in re.findall(r"(\d+)° ([^·|]+)", line)]
+    example = read(REFS / "scientific-research-agent-prompts.md").split("## Worked example")[-1]
+    sentences = re.findall(r"^\| ((?:Mina|Ali) [^|]+) \| (Mina|Ali) \|", example, re.M)
+    if len(sentences) != 3 or len(angles) != 36:
+        raise ValueError("review the worked example and research angle list")
+    payload = dict(cases=cases, stages=stages, angles=angles, sentences=sentences)
+    data = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    return read(ROOT / "scripts" / "explorer.html.in").replace("__MIZAN_DATA__", data)
+
+
 def generated(skill_text):
     outputs = {
+        ROOT / "docs" / "explorer.html": make_explorer(),
         LITE: make_lite(skill_text),
         MINI: make_mini(skill_text),
         AGENTS: make_agents(skill_text),
@@ -381,6 +406,12 @@ def check():
 
     check_manifests(errors)
     check_evals(errors)
+    for name in ("README.md", "docs/visual-guide.md", "docs/offline-tools.md"):
+        path = ROOT / name
+        if path.is_file():
+            errors.extend(check_local_links(path, read(path)))
+        else:
+            errors.append(f"missing guide: {name}")
     if errors:
         print("Checks failed:")
         for error in errors:
@@ -410,6 +441,8 @@ def package_files(kind):
     files = [ROOT / "plugin.json", ROOT / "LICENSE", ROOT / "README.md", ROOT / "CHANGELOG.md"]
     files += [path for path in sorted(SKILL_DIR.rglob("*")) if path.is_file()]
     files += [path for path in sorted((ROOT / "commands").glob("*.md")) if path.is_file()]
+    files += [ROOT / "docs" / "visual-guide.md", ROOT / "docs" / "explorer.html",
+              ROOT / "docs" / "offline-tools.md", ROOT / "assets" / "social-preview.png"]
     return [(path, path.relative_to(ROOT)) for path in files]
 
 
