@@ -1,0 +1,28 @@
+[
+  {
+    "event": "open",
+    "id": "helper",
+    "question": "Does the first name always identify the helper in these three sentences?",
+    "test": "Compare each first name with its independently annotated helper."
+  },
+  {
+    "event": "open",
+    "id": "passive",
+    "parent": "helper",
+    "question": "Who helped in 'Ali is helped by Mina'?",
+    "test": "Find the agent of the passive verb in this sentence."
+  },
+  {
+    "event": "result",
+    "id": "passive",
+    "verdict": "supported",
+    "evidence": "The by-phrase identifies Mina as the helper."
+  },
+  {
+    "event": "result",
+    "id": "helper",
+    "uses": ["passive"],
+    "verdict": "refuted",
+    "evidence": "First names are Mina, Ali, Ali. The helper labels are Mina, Ali, Mina. The last pair differs."
+  }
+]

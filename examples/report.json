@@ -1,0 +1,16 @@
+{
+  "traceable": {
+    "passed": true,
+    "evidence": "The repository test log identifies the revision and test command."
+  },
+  "trustworthy": {
+    "passed": true,
+    "evidence": "The primary record is available to the reviewer."
+  },
+  "accurate": {
+    "passed": true,
+    "evidence": "The test count matches a local rerun."
+  },
+  "consistent": null,
+  "defects_checked": null
+}

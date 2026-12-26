@@ -1,0 +1,8 @@
+{
+  "signals": ["retry", "shared_state", "write"],
+  "checks": {
+    "scope": {"passed": true, "evidence": "Reconcile the original order only."},
+    "existing_state": {"passed": true, "evidence": "The provider already lists the original order."},
+    "deduplication": {"passed": false, "evidence": "A second order would duplicate the first."}
+  }
+}
