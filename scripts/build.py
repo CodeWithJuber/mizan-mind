@@ -443,6 +443,9 @@ def package_files(kind):
     files += [path for path in sorted((ROOT / "commands").glob("*.md")) if path.is_file()]
     files += [ROOT / "docs" / "visual-guide.md", ROOT / "docs" / "explorer.html",
               ROOT / "docs" / "offline-tools.md", ROOT / "assets" / "social-preview.png"]
+    guide_assets = ROOT / "assets" / "guide"
+    for pattern in ("*.svg", "*.webp"):
+        files += [path for path in sorted(guide_assets.glob(pattern)) if path.is_file()]
     return [(path, path.relative_to(ROOT)) for path in files]
 
 

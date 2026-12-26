@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/social-preview.png" alt="mizan-mind: weigh before you answer. A plain-language thinking method for any AI." width="100%">
+  <img src="assets/guide/method.webp" alt="Mizan Mind. Weigh before you answer. A reasoning method for AI assistants." width="100%">
 </p>
 
 <p align="center">
@@ -21,26 +21,13 @@ The canonical [Agent Skill](https://agentskills.io/specification) is small enoug
 
 ## Explore the method
 
-[Visual guide with ten diagrams](docs/visual-guide.md) · [Downloadable offline explorer](docs/explorer.html) · [CLI and evaluation guide](docs/offline-tools.md)
+[Illustrated guide](docs/visual-guide.md) · [Downloadable offline explorer](docs/explorer.html) · [CLI and evaluation guide](docs/offline-tools.md)
 
 An order request times out. Before retrying, find out whether the original order already exists. If it does, reconcile it and check what the customer received. The method changes the next step as the evidence changes.
 
-```mermaid
-flowchart TD
-    A["Request and observed risk"] --> B{"What does it need?"}
-    B -->|Routine| C["Answer directly"]
-    B -->|Low risk| D["Quick or Guided"]
-    B -->|Shared state| E["Workflow checks"]
-    B -->|Disputed claim| F["Research checks"]
-    D --> G["Review what the evidence supports"]
-    E --> G
-    F --> G
-    G --> H{"Enough evidence?"}
-    H -->|Yes| I["Deliver the result and limits"]
-    H -->|Missing observation| J["Isolate the blocker"]
-    J -->|New evidence| G
-    J -->|Still unknown| K["Leave the claim open"]
-```
+![After a timeout, check the original order, reconcile it or wait if uncertain, and verify delivery and billing.](assets/guide/overview.svg)
+
+A routine edit can go straight to the answer. For a decision, choose Quick or Guided. Use Workflow for shared state and add Research when the evidence is disputed. If a key observation is missing, isolate the blocker and revisit the claim when new evidence arrives.
 
 From a repository checkout, Python 3.11+ can select a mode, assemble a prompt, review evidence records or replay a research investigation. These tools are optional. The host supplies task signals and retains control of every action.
 

@@ -2,7 +2,9 @@
 from collections import Counter
 import json
 from pathlib import Path
+import re
 import tempfile
+import xml.etree.ElementTree as ET
 import unittest
 from zipfile import ZipFile
 
@@ -89,11 +91,31 @@ class ExplorerTests(unittest.TestCase):
     def test_visual_guide_packaging(self):
         guide = build.ROOT / "docs" / "visual-guide.md"
         self.assertFalse(build.check_local_links(guide, build.read(guide)))
-        self.assertGreaterEqual(build.read(guide).count('```mermaid'), 10)
+        readme = build.read(build.ROOT / "README.md")
+        docs = readme + "\n" + build.read(guide)
+        self.assertNotIn("```mermaid", docs)
+        assets = re.findall(r'(?:src="|\]\()(?:\.\./)?(assets/guide/[^")]+)[")]', docs)
+        self.assertCountEqual(assets, [p.relative_to(build.ROOT).as_posix()
+                                       for p in (build.ROOT / "assets/guide").iterdir()])
+        self.assertEqual(sum(name.endswith(".svg") for name in assets), 11)
+        self.assertEqual(sum(name.endswith(".webp") for name in assets), 3)
+        for name in assets:
+            with self.subTest(image=name):
+                data = (build.ROOT / name).read_bytes()
+                if name.endswith(".webp"):
+                    self.assertEqual(data[:4], b"RIFF")
+                    self.assertEqual(data[8:12], b"WEBP")
+                else:
+                    svg = ET.fromstring(data)
+                    ns = "{http://www.w3.org/2000/svg}"
+                    self.assertEqual(svg.tag, ns + "svg")
+                    self.assertTrue(svg.get("viewBox"))
+                    for tag in ("title", "desc"):
+                        self.assertTrue(svg.findtext(ns + tag, "").strip())
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "plugin.zip"
             build.build_one_zip("plugin", path)
             with ZipFile(path) as z:
-                for name in ("docs/visual-guide.md", "docs/explorer.html", "assets/social-preview.png"):
+                for name in ("docs/visual-guide.md", "docs/explorer.html", "assets/social-preview.png", *assets):
                     self.assertEqual(z.read(name), (build.ROOT / name).read_bytes())
                 self.assertFalse(any(n.endswith(".py") for n in z.namelist()))

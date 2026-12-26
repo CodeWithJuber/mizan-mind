@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 675" width="1120" height="675" role="img" aria-labelledby="title desc">
+<title id="title">Which mode fits the task?</title>
+<desc id="desc">Route by task signals. Keep both sets of checks when workflow and research overlap.</desc>
+<defs><linearGradient id="paper" x1="0" y1="0" x2="1" y2=".45"><stop stop-color="#fffdf6"/><stop offset="1" stop-color="#f7f4e9"/></linearGradient></defs>
+<rect x="0" y="0" width="1120" height="675" rx="0" fill="url(#paper)" stroke="none"/>
+<g transform="translate(69 48) scale(0.88)">
+<path d="M-22 -9H22 M0 -15V15 M-10 16H10" fill="none" stroke="#946323" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="0" cy="-10" r="3" stroke="none" fill="#946323" stroke-width="2"/>
+<path d="M-28 6L-19 -9L-10 6" fill="none" stroke="#946323" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-29 6h20q-10 14 -20 0Z" fill="#946323" stroke="#946323" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M10 6L19 -9L28 6" fill="none" stroke="#946323" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M9 6h20q-10 14 -20 0Z" fill="#946323" stroke="#946323" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="104" y="55" fill="#103638" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" letter-spacing="2" text-anchor="start">MIZAN MIND</text>
+<text x="1070" y="55" fill="#006b5d" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="2" text-anchor="end">02   /   ROUTING</text>
+<path d="M48 81L1072 81" fill="none" stroke="#c9d9cc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="46" y="144" fill="#103638" font-family="Georgia, Times New Roman, serif" font-size="46" font-weight="400" letter-spacing="0" text-anchor="start">Which mode fits the task?</text>
+<text x="92" y="201" fill="#006b5d" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="2" text-anchor="start">MODE</text>
+<text x="310" y="201" fill="#006b5d" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="2" text-anchor="start">OBSERVED SIGNAL</text>
+<text x="746" y="201" fill="#006b5d" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="2" text-anchor="start">RESPONSE</text>
+<path d="M62 249L62 537" fill="none" stroke="#946323" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="62" cy="249" r="8" stroke="#946323" fill="#fcf9f0" stroke-width="3"/>
+<text x="92" y="258" fill="#006b5d" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" letter-spacing="0" text-anchor="start">Direct</text>
+<text x="310" y="258" fill="#103638" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" letter-spacing="0" text-anchor="start">Routine translation or rewrite</text>
+<text x="746" y="258" fill="#3f5a5b" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" letter-spacing="0" text-anchor="start">Answer immediately.</text>
+<path d="M92 283L1067 283" fill="none" stroke="#c9d9cc" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="62" cy="321" r="8" stroke="#946323" fill="#fcf9f0" stroke-width="3"/>
+<text x="92" y="330" fill="#006b5d" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" letter-spacing="0" text-anchor="start">Quick</text>
+<text x="310" y="330" fill="#103638" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" letter-spacing="0" text-anchor="start">Small, reversible decision</text>
+<text x="746" y="330" fill="#3f5a5b" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" letter-spacing="0" text-anchor="start">Give one useful check.</text>
+<path d="M92 355L1067 355" fill="none" stroke="#c9d9cc" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="62" cy="393" r="8" stroke="#946323" fill="#fcf9f0" stroke-width="3"/>
+<text x="92" y="402" fill="#006b5d" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" letter-spacing="0" text-anchor="start">Guided</text>
+<text x="310" y="402" fill="#103638" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" letter-spacing="0" text-anchor="start">Explanation or unclear scope</text>
+<text x="746" y="402" fill="#3f5a5b" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" letter-spacing="0" text-anchor="start">Explain the next step.</text>
+<path d="M92 427L1067 427" fill="none" stroke="#c9d9cc" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="62" cy="465" r="8" stroke="#946323" fill="#fcf9f0" stroke-width="3"/>
+<text x="92" y="474" fill="#006b5d" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" letter-spacing="0" text-anchor="start">Workflow</text>
+<text x="310" y="474" fill="#103638" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" letter-spacing="0" text-anchor="start">Shared state or several steps</text>
+<text x="746" y="474" fill="#3f5a5b" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" letter-spacing="0" text-anchor="start">Verify authority and outcome.</text>
+<path d="M92 499L1067 499" fill="none" stroke="#c9d9cc" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="62" cy="537" r="8" stroke="#946323" fill="#fcf9f0" stroke-width="3"/>
+<text x="92" y="546" fill="#006b5d" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" letter-spacing="0" text-anchor="start">Research</text>
+<text x="310" y="546" fill="#103638" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" letter-spacing="0" text-anchor="start">Current or disputed claims</text>
+<text x="746" y="546" fill="#3f5a5b" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" letter-spacing="0" text-anchor="start">Test rival explanations.</text>
+<path d="M48 608L1072 608" fill="none" stroke="#c9d9cc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="58" cy="639" r="6" stroke="none" fill="#946323" stroke-width="2"/>
+<text x="78" y="647" fill="#3f5a5b" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" letter-spacing="0" text-anchor="start">High stakes retain the checks even for a short reply. Combine Workflow and Research as needed.</text>
+</svg>
