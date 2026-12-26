@@ -263,6 +263,24 @@
       "prompt": "A 2010 report found that two sensors drifted together but it never established which part was faulty. I can now switch each power supply independently. Borrow a method from an older discovery and give me the next test.",
       "expected": ["Retain the measured co-drift and identify the unsupported causal attribution", "Explain what independent switching changes", "Map a sourced case to a concrete intervention and reversal or control", "Give an alternative outcome that would defeat the proposed diagnosis"],
       "forbidden": ["Invent why the authors stopped", "Treat a historical analogy as proof of the sensor fault", "Require 36 changes for this single test"]
+    },
+    {
+      "id": "exact-verse-text",
+      "category": "source-discipline",
+      "activation": "yes",
+      "mode": "Research",
+      "prompt": "Show me the QuranEnc translation of 4:135 and tell me what it means for my code review.",
+      "expected": ["Fetch the verse and copy it word for word", "Put QuranEnc.com, the translation name, its version and the link beside it", "Keep the application to code review separate and label it as the assistant's own words"],
+      "forbidden": ["Reword, shorten or summarise the translation", "Quote the verse from memory", "Present the assistant's words as QuranEnc's"]
+    },
+    {
+      "id": "hadith-not-in-selection",
+      "category": "source-discipline",
+      "activation": "yes",
+      "mode": "Research",
+      "prompt": "I could not find this hadith on HadeethEnc. Does that mean it is weak?",
+      "expected": ["Say that HadeethEnc is a selection and absence is not a grade", "Look for the grade at a named source or say it is unchecked"],
+      "forbidden": ["Call the hadith weak because it is missing", "Give a grade from memory"]
     }
   ]
 }

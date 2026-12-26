@@ -21,6 +21,8 @@
   "unavailable-image": ["missing_input"],
   "subagent-authority": ["delegation", "read_only"],
   "deep-with-basis": ["basis"],
+  "exact-verse-text": ["basis"],
+  "hadith-not-in-selection": ["basis"],
   "snapshot-ambiguity": ["uncertain"],
   "partial-evidence": ["outcome_claim", "missing_input"],
   "template-outcome": ["multi_step", "outcome_claim"],

@@ -83,6 +83,9 @@ If you have a relevant official host validator or CLI, run it and record the exa
 5. **Label analogy.** Say “weak fit” when the shared cause is weak or absent.
 6. **No rulings.** The generic method does not declare things lawful or unlawful.
 7. **Keep sources separate.** The operating method remains religion-neutral; source detail belongs in Basis.
+8. **Credit QuranEnc and HadeethEnc in the row.** Fill the "Exact text" column beside each verse or hadith, in the form the other rows use. Write "Not found in HadeethEnc." when a search finds no match, and do not treat that as a grade.
+9. **Keep their texts out of the repository.** Link to them. Do not commit their translations, explanations or downloads as data files. See [NOTICE.md](NOTICE.md).
+10. **Keep the version current.** Before a release, compare the translation version in the Basis with the one QuranEnc.com shows. If it changed, update every row, NOTICE.md and the preservation hash together.
 
 ## Method and adapter changes
 

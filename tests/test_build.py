@@ -45,6 +45,27 @@ class BuildContractTests(unittest.TestCase):
             self.assertRegex(basis, rf"\bR{number}\b")
         self.assertEqual(build.check_local_links(build.REFS / "basis.md", basis), [])
 
+    def test_basis_credits_quranenc_and_hadeethenc_in_each_row(self):
+        basis = build.read(build.REFS / "basis.md")
+        verses = basis.split("### Qur'an with tafsir")[1].split("### Hadith")[0]
+        hadith = basis.split("### Hadith")[1].split("### Classical")[0]
+        verse_rows = [r for r in verses.splitlines() if r.startswith("| [")]
+        hadith_rows = [r for r in hadith.splitlines() if r.startswith("| [")]
+        credit = re.compile(r"\[Read (\d+):(\d+)[^\]]*\]\(https://quranenc\.com/en/browse/english_rwwad/(\d+)/(\d+)\)\. "
+                            r"Source: QuranEnc\.com, English Translation – Rowwad Translation Center, version ([\d.]+) \|$")
+        versions = set()
+        for row in verse_rows:
+            match = credit.search(row)
+            self.assertTrue(match, row)
+            self.assertEqual(match.group(1, 2), match.group(3, 4), row)
+            versions.add(match.group(5))
+        self.assertEqual(len(versions), 1)
+        self.assertIn(f"version {versions.pop()}", build.read(ROOT / "NOTICE.md"))
+        for row in hadith_rows:
+            self.assertRegex(row, r"(https://hadeethenc\.com/(?:en|ar)/browse/hadith/\d+\).*Source: HadeethEnc\.com"
+                                  r"|Not found in HadeethEnc\.) \|$")
+        self.assertIn(ROOT / "NOTICE.md", [path for path, _ in build.package_files("plugin")])
+
     def test_portable_adapters_share_one_body(self):
         for path in (build.LITE, build.AGENTS, build.GEMINI, build.CURSOR, build.CURSOR_RULE):
             content = build.read(path)
