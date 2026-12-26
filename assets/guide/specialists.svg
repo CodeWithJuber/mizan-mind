@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 622" width="1120" height="622" role="img" aria-labelledby="title desc">
+<title id="title">Who challenges the idea?</title>
+<desc id="desc">Six roles split prediction, prior work, baseline reproduction, counterexamples, source interpretation and verification.</desc>
+<defs><linearGradient id="paper" x1="0" y1="0" x2="1" y2=".45"><stop stop-color="#fffdf6"/><stop offset="1" stop-color="#f7f4e9"/></linearGradient></defs>
+<rect x="0" y="0" width="1120" height="622" rx="0" fill="url(#paper)" stroke="none"/>
+<g transform="translate(69 48) scale(0.88)">
+<path d="M-22 -9H22 M0 -15V15 M-10 16H10" fill="none" stroke="#946323" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="0" cy="-10" r="3" stroke="none" fill="#946323" stroke-width="2"/>
+<path d="M-28 6L-19 -9L-10 6" fill="none" stroke="#946323" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-29 6h20q-10 14 -20 0Z" fill="#946323" stroke="#946323" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M10 6L19 -9L28 6" fill="none" stroke="#946323" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M9 6h20q-10 14 -20 0Z" fill="#946323" stroke="#946323" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="104" y="55" fill="#103638" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" letter-spacing="2" text-anchor="start">MIZAN MIND</text>
+<text x="1070" y="55" fill="#006b5d" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="2" text-anchor="end">06   /   RESEARCH ROLES</text>
+<path d="M48 81L1072 81" fill="none" stroke="#c9d9cc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="46" y="144" fill="#103638" font-family="Georgia, Times New Roman, serif" font-size="46" font-weight="400" letter-spacing="0" text-anchor="start">Who challenges the idea?</text>
+<path d="M559 195L559 512" fill="none" stroke="#c9d9cc" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="79" cy="232" r="31" stroke="#c9d9cc" fill="#e6f0e6" stroke-width="1.5"/>
+<g transform="translate(79 232) scale(0.77)">
+<path d="M-7 11C-7 4 -17 2 -17 -7A17 17 0 0 1 17 -7C17 2 7 4 7 11Z M-6 17H6 M-3 23H3" fill="none" stroke="#006b5d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="129" y="229" fill="#103638" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" letter-spacing="0" text-anchor="start">Independent inventor</text>
+<text x="129" y="258" fill="#3f5a5b" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" letter-spacing="0" text-anchor="start">Predict the smallest case first.</text>
+<path d="M49 294L519 294" fill="none" stroke="#c9d9cc" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="626" cy="232" r="31" stroke="#c9d9cc" fill="#e6f0e6" stroke-width="1.5"/>
+<g transform="translate(626 232) scale(0.77)">
+<path d="M0 -13Q-10 -21 -24 -17V15Q-11 10 0 18Q11 10 24 15V-17Q10 -21 0 -13V18 M-17 -7L-7 -5 M7 -5L17 -7 M-17 1L-7 3 M7 3L17 1" fill="none" stroke="#006b5d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="676" y="229" fill="#103638" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" letter-spacing="0" text-anchor="start">Prior work researcher</text>
+<text x="676" y="258" fill="#3f5a5b" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" letter-spacing="0" text-anchor="start">Recover earlier results and failures.</text>
+<path d="M596 294L1066 294" fill="none" stroke="#c9d9cc" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="79" cy="353" r="31" stroke="#c9d9cc" fill="#e6f0e6" stroke-width="1.5"/>
+<g transform="translate(79 353) scale(0.77)">
+<path d="M-14 -18V18 M14 -18V18 M-21 -11L-14 -18L-7 -11 M7 11L14 18L21 11 M-22 0H22" fill="none" stroke="#006b5d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="129" y="350" fill="#103638" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" letter-spacing="0" text-anchor="start">Established method advocate</text>
+<text x="129" y="379" fill="#3f5a5b" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" letter-spacing="0" text-anchor="start">Reproduce the baseline.</text>
+<path d="M49 415L519 415" fill="none" stroke="#c9d9cc" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="626" cy="353" r="31" stroke="#c9d9cc" fill="#e6f0e6" stroke-width="1.5"/>
+<g transform="translate(626 353) scale(0.77)">
+<circle cx="-4" cy="-4" r="16" stroke="#006b5d" fill="none" stroke-width="2.5"/>
+<path d="M8 8L23 23" fill="none" stroke="#006b5d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-12 -5q1 -6 7 -7" fill="none" stroke="#006b5d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="676" y="350" fill="#103638" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" letter-spacing="0" text-anchor="start">Counterexample researcher</text>
+<text x="676" y="379" fill="#3f5a5b" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" letter-spacing="0" text-anchor="start">Challenge both methods.</text>
+<path d="M596 415L1066 415" fill="none" stroke="#c9d9cc" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="79" cy="474" r="31" stroke="#c9d9cc" fill="#e6f0e6" stroke-width="1.5"/>
+<g transform="translate(79 474) scale(0.77)">
+<g transform="translate(0 0) scale(1.07)">
+<path d="M-22 -9H22 M0 -15V15 M-10 16H10" fill="none" stroke="#946323" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="0" cy="-10" r="3" stroke="none" fill="#946323" stroke-width="2"/>
+<path d="M-28 6L-19 -9L-10 6" fill="none" stroke="#946323" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-29 6h20q-10 14 -20 0Z" fill="#946323" stroke="#946323" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M10 6L19 -9L28 6" fill="none" stroke="#946323" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M9 6h20q-10 14 -20 0Z" fill="#946323" stroke="#946323" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+</g>
+<text x="129" y="471" fill="#103638" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" letter-spacing="0" text-anchor="start">History and Qur’anic sources</text>
+<text x="129" y="500" fill="#3f5a5b" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" letter-spacing="0" text-anchor="start">Check whether an analogy fits.</text>
+<circle cx="626" cy="474" r="31" stroke="#c9d9cc" fill="#e6f0e6" stroke-width="1.5"/>
+<g transform="translate(626 474) scale(0.77)">
+<path d="M-10 -23H10 M-6 -23V-6L-20 16Q-22 22 -15 22H15Q22 22 20 16L6 -6V-23 M-11 3H11" fill="none" stroke="#006b5d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="-4" cy="12" r="2" stroke="#006b5d" fill="none" stroke-width="2.5"/>
+</g>
+<text x="676" y="471" fill="#103638" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" letter-spacing="0" text-anchor="start">Experiment or proof verifier</text>
+<text x="676" y="500" fill="#3f5a5b" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" letter-spacing="0" text-anchor="start">Test before seeing the result.</text>
+<path d="M48 555L1072 555" fill="none" stroke="#c9d9cc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="58" cy="586" r="6" stroke="none" fill="#946323" stroke-width="2"/>
+<text x="78" y="594" fill="#3f5a5b" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" letter-spacing="0" text-anchor="start">The lead reports the outcome and what could reopen it. Separate roles can share a single model.</text>
+</svg>

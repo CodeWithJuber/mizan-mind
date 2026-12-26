@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 616" width="1120" height="616" role="img" aria-labelledby="title desc">
+<title id="title">Who helped whom?</title>
+<desc id="desc">A pair with identical word counts has different helpers. A passive sentence then defeats a rule that picks the first name.</desc>
+<defs><linearGradient id="paper" x1="0" y1="0" x2="1" y2=".45"><stop stop-color="#fffdf6"/><stop offset="1" stop-color="#f7f4e9"/></linearGradient></defs>
+<rect x="0" y="0" width="1120" height="616" rx="0" fill="url(#paper)" stroke="none"/>
+<g transform="translate(69 48) scale(0.88)">
+<path d="M-22 -9H22 M0 -15V15 M-10 16H10" fill="none" stroke="#946323" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="0" cy="-10" r="3" stroke="none" fill="#946323" stroke-width="2"/>
+<path d="M-28 6L-19 -9L-10 6" fill="none" stroke="#946323" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-29 6h20q-10 14 -20 0Z" fill="#946323" stroke="#946323" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M10 6L19 -9L28 6" fill="none" stroke="#946323" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M9 6h20q-10 14 -20 0Z" fill="#946323" stroke="#946323" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="104" y="55" fill="#103638" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" letter-spacing="2" text-anchor="start">MIZAN MIND</text>
+<text x="1070" y="55" fill="#006b5d" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="2" text-anchor="end">09   /   COUNTEREXAMPLE</text>
+<path d="M48 81L1072 81" fill="none" stroke="#c9d9cc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="46" y="144" fill="#103638" font-family="Georgia, Times New Roman, serif" font-size="46" font-weight="400" letter-spacing="0" text-anchor="start">Who helped whom?</text>
+<text x="49" y="205" fill="#006b5d" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="2" text-anchor="start">SENTENCE</text>
+<text x="578" y="205" fill="#006b5d" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="2" text-anchor="start">FIRST NAME</text>
+<text x="878" y="205" fill="#006b5d" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="2" text-anchor="start">HELPER</text>
+<path d="M48 227L1072 227" fill="none" stroke="#c9d9cc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="68" y="290" fill="#103638" font-family="Georgia, Times New Roman, serif" font-size="33" font-weight="400" letter-spacing="0" text-anchor="start">Mina helps Ali.</text>
+<text x="579" y="290" fill="#3f5a5b" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="400" letter-spacing="0" text-anchor="start">Mina</text>
+<g transform="translate(686 281) scale(0.62)">
+<circle cx="0" cy="0" r="21" stroke="#006b5d" fill="none" stroke-width="2.5"/>
+<path d="M-11 0L-3 8L13 -9" fill="none" stroke="#006b5d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<path d="M759 280L836 280" fill="none" stroke="#c9d9cc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M836 280L826.68 285.84" fill="none" stroke="#c9d9cc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M836 280L826.68 274.16" fill="none" stroke="#c9d9cc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="879" y="290" fill="#006b5d" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" letter-spacing="0" text-anchor="start">Mina</text>
+<path d="M48 329L1072 329" fill="none" stroke="#c9d9cc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="68" y="388" fill="#103638" font-family="Georgia, Times New Roman, serif" font-size="33" font-weight="400" letter-spacing="0" text-anchor="start">Ali helps Mina.</text>
+<text x="579" y="388" fill="#3f5a5b" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="400" letter-spacing="0" text-anchor="start">Ali</text>
+<g transform="translate(686 379) scale(0.62)">
+<circle cx="0" cy="0" r="21" stroke="#006b5d" fill="none" stroke-width="2.5"/>
+<path d="M-11 0L-3 8L13 -9" fill="none" stroke="#006b5d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<path d="M759 378L836 378" fill="none" stroke="#c9d9cc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M836 378L826.68 383.84" fill="none" stroke="#c9d9cc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M836 378L826.68 372.16" fill="none" stroke="#c9d9cc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="879" y="388" fill="#006b5d" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" letter-spacing="0" text-anchor="start">Ali</text>
+<rect x="47" y="429" width="1026" height="92" rx="6" fill="#e6f0e6" stroke="none"/>
+<text x="68" y="486" fill="#103638" font-family="Georgia, Times New Roman, serif" font-size="33" font-weight="400" letter-spacing="0" text-anchor="start">Ali is helped by Mina.</text>
+<text x="579" y="486" fill="#946323" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="400" letter-spacing="0" text-anchor="start">Ali</text>
+<path d="M574 477L617 477" fill="none" stroke="#946323" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(686 477) scale(0.6)">
+<path d="M0 -23L24 18H-24Z M0 -7V4" fill="none" stroke="#946323" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="0" cy="11" r="2" stroke="none" fill="#946323" stroke-width="2"/>
+</g>
+<path d="M759 476L836 476" fill="none" stroke="#946323" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M836 476L826.68 481.84" fill="none" stroke="#946323" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M836 476L826.68 470.16" fill="none" stroke="#946323" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="879" y="486" fill="#006b5d" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" letter-spacing="0" text-anchor="start">Mina</text>
+<path d="M48 549L1072 549" fill="none" stroke="#c9d9cc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="58" cy="580" r="6" stroke="none" fill="#946323" stroke-width="2"/>
+<text x="78" y="588" fill="#3f5a5b" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" letter-spacing="0" text-anchor="start">The same words can reverse the roles. In the last sentence, the second name identifies the helper.</text>
+</svg>

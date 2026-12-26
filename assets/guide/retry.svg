@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 678" width="1120" height="678" role="img" aria-labelledby="title desc">
+<title id="title">Should the host retry the order?</title>
+<desc id="desc">Check the provider first. Reconcile existing orders. Hold on unknown state. Retry once only with confirmed absence, permission and duplicate protection.</desc>
+<defs><linearGradient id="paper" x1="0" y1="0" x2="1" y2=".45"><stop stop-color="#fffdf6"/><stop offset="1" stop-color="#f7f4e9"/></linearGradient></defs>
+<rect x="0" y="0" width="1120" height="678" rx="0" fill="url(#paper)" stroke="none"/>
+<g transform="translate(69 48) scale(0.88)">
+<path d="M-22 -9H22 M0 -15V15 M-10 16H10" fill="none" stroke="#946323" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="0" cy="-10" r="3" stroke="none" fill="#946323" stroke-width="2"/>
+<path d="M-28 6L-19 -9L-10 6" fill="none" stroke="#946323" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-29 6h20q-10 14 -20 0Z" fill="#946323" stroke="#946323" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M10 6L19 -9L28 6" fill="none" stroke="#946323" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M9 6h20q-10 14 -20 0Z" fill="#946323" stroke="#946323" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="104" y="55" fill="#103638" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" letter-spacing="2" text-anchor="start">MIZAN MIND</text>
+<text x="1070" y="55" fill="#006b5d" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="2" text-anchor="end">10   /   WORKFLOW</text>
+<path d="M48 81L1072 81" fill="none" stroke="#c9d9cc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="46" y="144" fill="#103638" font-family="Georgia, Times New Roman, serif" font-size="46" font-weight="400" letter-spacing="0" text-anchor="start">Should the host retry the order?</text>
+<g transform="translate(78 213) scale(0.91)">
+<circle cx="0" cy="0" r="21" stroke="#946323" fill="none" stroke-width="2.5"/>
+<path d="M0 -13V1L11 7" fill="none" stroke="#946323" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="127" y="221" fill="#103638" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" letter-spacing="0" text-anchor="start">The request timed out. What does the provider show?</text>
+<path d="M79 255L79 467" fill="none" stroke="#c9d9cc" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="79" cy="285" r="8" stroke="#946323" fill="#fcf9f0" stroke-width="3"/>
+<text x="111" y="294" fill="#103638" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" letter-spacing="0" text-anchor="start">Exists</text>
+<path d="M251 285L308 285" fill="none" stroke="#946323" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M308 285L298.68 290.84" fill="none" stroke="#946323" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M308 285L298.68 279.16" fill="none" stroke="#946323" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="340" y="294" fill="#006b5d" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" letter-spacing="0" text-anchor="start">Reconcile</text>
+<text x="542" y="294" fill="#3f5a5b" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" letter-spacing="0" text-anchor="start">Use the original order. Avoid a second request.</text>
+<circle cx="79" cy="375" r="8" stroke="#946323" fill="#fcf9f0" stroke-width="3"/>
+<text x="111" y="384" fill="#103638" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" letter-spacing="0" text-anchor="start">Unknown</text>
+<path d="M251 375L308 375" fill="none" stroke="#946323" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M308 375L298.68 380.84" fill="none" stroke="#946323" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M308 375L298.68 369.16" fill="none" stroke="#946323" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="340" y="384" fill="#006b5d" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" letter-spacing="0" text-anchor="start">Hold</text>
+<text x="542" y="384" fill="#3f5a5b" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" letter-spacing="0" text-anchor="start">Request the missing confirmation.</text>
+<circle cx="79" cy="465" r="8" stroke="#946323" fill="#fcf9f0" stroke-width="3"/>
+<text x="111" y="474" fill="#103638" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" letter-spacing="0" text-anchor="start">Absent</text>
+<path d="M251 465L308 465" fill="none" stroke="#946323" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M308 465L298.68 470.84" fill="none" stroke="#946323" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M308 465L298.68 459.16" fill="none" stroke="#946323" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="340" y="474" fill="#006b5d" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" letter-spacing="0" text-anchor="start">Check scope</text>
+<text x="542" y="474" fill="#3f5a5b" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" letter-spacing="0" text-anchor="start">Retry once only if authorized and deduplicated.</text>
+<rect x="46" y="513" width="1027" height="76" rx="8" fill="#e6f0e6" stroke="none"/>
+<g transform="translate(82 551) scale(0.86)">
+<circle cx="0" cy="0" r="21" stroke="#006b5d" fill="none" stroke-width="2.5"/>
+<path d="M-11 0L-3 8L13 -9" fill="none" stroke="#006b5d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="125" y="559" fill="#103638" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" letter-spacing="0" text-anchor="start">After reconciliation or retry, verify one expected service and one bill.</text>
+<path d="M48 611L1072 611" fill="none" stroke="#c9d9cc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="58" cy="642" r="6" stroke="none" fill="#946323" stroke-width="2"/>
+<text x="78" y="650" fill="#3f5a5b" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" letter-spacing="0" text-anchor="start">If the outcome differs, stop and investigate. Report success only with observed evidence.</text>
+</svg>

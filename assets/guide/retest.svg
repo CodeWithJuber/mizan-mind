@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620" role="img" aria-labelledby="title desc">
+<title id="title">How a smaller question helps</title>
+<desc id="desc">Save the original test. Investigate the missing observation, return it to the immediate parent and rerun that test at each level.</desc>
+<defs><linearGradient id="paper" x1="0" y1="0" x2="1" y2=".45"><stop stop-color="#0a4242"/><stop offset="1" stop-color="#022829"/></linearGradient></defs>
+<rect x="0" y="0" width="1120" height="620" rx="0" fill="url(#paper)" stroke="none"/>
+<g transform="translate(69 48) scale(0.88)">
+<path d="M-22 -9H22 M0 -15V15 M-10 16H10" fill="none" stroke="#f5c572" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="0" cy="-10" r="3" stroke="none" fill="#f5c572" stroke-width="2"/>
+<path d="M-28 6L-19 -9L-10 6" fill="none" stroke="#f5c572" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-29 6h20q-10 14 -20 0Z" fill="#f5c572" stroke="#f5c572" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M10 6L19 -9L28 6" fill="none" stroke="#f5c572" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M9 6h20q-10 14 -20 0Z" fill="#f5c572" stroke="#f5c572" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="104" y="55" fill="#fff5dc" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" letter-spacing="2" text-anchor="start">MIZAN MIND</text>
+<text x="1070" y="55" fill="#84e6cc" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="2" text-anchor="end">07   /   RESEARCH LOOP</text>
+<path d="M48 81L1072 81" fill="none" stroke="#34615e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="46" y="144" fill="#fff5dc" font-family="Georgia, Times New Roman, serif" font-size="46" font-weight="400" letter-spacing="0" text-anchor="start">How a smaller question helps</text>
+<text x="55" y="207" fill="#84e6cc" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="2" text-anchor="start">OPEN A QUESTION</text>
+<text x="657" y="207" fill="#f5c572" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="2" text-anchor="start">BRING THE RESULT BACK</text>
+<path d="M93 293L111 342" fill="none" stroke="#84e6cc" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M111 342L102.3 335.27" fill="none" stroke="#84e6cc" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M111 342L113.27 331.24" fill="none" stroke="#84e6cc" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1007 342L1025 293" fill="none" stroke="#f5c572" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1025 293L1027.27 303.76" fill="none" stroke="#f5c572" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1025 293L1016.3 299.73" fill="none" stroke="#f5c572" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="79" cy="262" r="20" stroke="none" fill="#84e6cc" stroke-width="2"/>
+<text x="79" y="269" fill="#073639" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" letter-spacing="0" text-anchor="middle">1</text>
+<circle cx="1039" cy="262" r="20" stroke="none" fill="#f5c572" stroke-width="2"/>
+<text x="1039" y="269" fill="#073639" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" letter-spacing="0" text-anchor="middle">6</text>
+<text x="116" y="262" fill="#fff5dc" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" letter-spacing="0" text-anchor="start">Original claim</text>
+<text x="116" y="292" fill="#bddad6" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" letter-spacing="0" text-anchor="start">Save the acceptance test.</text>
+<text x="1002" y="262" fill="#fff5dc" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" letter-spacing="0" text-anchor="end">Report the outcome</text>
+<text x="1002" y="292" fill="#bddad6" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" letter-spacing="0" text-anchor="end">State any remaining limits.</text>
+<path d="M140 404L158 453" fill="none" stroke="#84e6cc" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M158 453L149.3 446.27" fill="none" stroke="#84e6cc" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M158 453L160.27 442.24" fill="none" stroke="#84e6cc" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M960 453L978 404" fill="none" stroke="#f5c572" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M978 404L980.27 414.76" fill="none" stroke="#f5c572" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M978 404L969.3 410.73" fill="none" stroke="#f5c572" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="126" cy="373" r="20" stroke="none" fill="#84e6cc" stroke-width="2"/>
+<text x="126" y="380" fill="#073639" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" letter-spacing="0" text-anchor="middle">2</text>
+<circle cx="992" cy="373" r="20" stroke="none" fill="#f5c572" stroke-width="2"/>
+<text x="992" y="380" fill="#073639" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" letter-spacing="0" text-anchor="middle">5</text>
+<text x="163" y="373" fill="#fff5dc" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" letter-spacing="0" text-anchor="start">Smaller question</text>
+<text x="163" y="403" fill="#bddad6" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" letter-spacing="0" text-anchor="start">Isolate the missing fact.</text>
+<text x="955" y="373" fill="#fff5dc" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" letter-spacing="0" text-anchor="end">Retest the parent</text>
+<text x="955" y="403" fill="#bddad6" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" letter-spacing="0" text-anchor="end">Apply its original criteria.</text>
+<circle cx="173" cy="484" r="20" stroke="none" fill="#84e6cc" stroke-width="2"/>
+<text x="173" y="491" fill="#073639" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" letter-spacing="0" text-anchor="middle">3</text>
+<circle cx="945" cy="484" r="20" stroke="none" fill="#f5c572" stroke-width="2"/>
+<text x="945" y="491" fill="#073639" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" letter-spacing="0" text-anchor="middle">4</text>
+<text x="210" y="484" fill="#fff5dc" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" letter-spacing="0" text-anchor="start">New observation</text>
+<text x="210" y="514" fill="#bddad6" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" letter-spacing="0" text-anchor="start">Run a focused test.</text>
+<text x="908" y="484" fill="#fff5dc" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" letter-spacing="0" text-anchor="end">Return the evidence</text>
+<text x="908" y="514" fill="#bddad6" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" letter-spacing="0" text-anchor="end">Include contrary findings.</text>
+<path d="M478 483L638 483" fill="none" stroke="#f5c572" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M638 483L626.99 489.91" fill="none" stroke="#f5c572" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M638 483L626.99 476.09" fill="none" stroke="#f5c572" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M555 222L555 414" fill="none" stroke="#34615e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M48 553L1072 553" fill="none" stroke="#34615e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="58" cy="584" r="6" stroke="none" fill="#f5c572" stroke-width="2"/>
+<text x="78" y="592" fill="#bddad6" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" letter-spacing="0" text-anchor="start">If the same question and test recur, look for new evidence or pause with a reopening condition.</text>
+</svg>
