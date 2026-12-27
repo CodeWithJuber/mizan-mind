@@ -1,8 +1,8 @@
 {
   "signals": ["retry", "shared_state", "write"],
   "checks": {
-    "scope": {"passed": true, "evidence": "Reconcile the original order only."},
-    "existing_state": {"passed": true, "evidence": "The provider already lists the original order."},
-    "deduplication": {"passed": false, "evidence": "A second order would duplicate the first."}
+    "scope": {"passed": true, "evidence": "file:notes/order-4471.md", "note": "Reconcile the original order only."},
+    "existing_state": {"passed": true, "evidence": "cmd:shop orders list --customer 88", "note": "The provider already lists the original order."},
+    "deduplication": {"passed": false, "evidence": {"file": "logs/order-4471.log"}, "note": "A second order would duplicate the first."}
   }
 }

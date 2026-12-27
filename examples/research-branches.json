@@ -1,0 +1,88 @@
+{
+  "schema": "mizan.replay/v2",
+  "limits": {"max_depth": 2, "max_questions": 4, "max_attempts": 2},
+  "events": [
+    {
+      "event": "open",
+      "id": "formula",
+      "question": "Is n*n + n + 41 prime for every whole number n from 0 to 40?",
+      "test": "Look for a divisor of the value at each n from 0 to 40."
+    },
+    {
+      "event": "open",
+      "id": "first-ten",
+      "parent": "formula",
+      "question": "Is the value prime for n from 0 to 9?",
+      "test": "Try each prime up to the square root of each value."
+    },
+    {
+      "event": "pause",
+      "id": "first-ten",
+      "reopen_when": "A list of the primes up to 11 is at hand."
+    },
+    {
+      "event": "open",
+      "id": "tens",
+      "parent": "formula",
+      "question": "Is the value prime at n = 10, 20 and 30?",
+      "test": "Try each prime up to 31 on 151, 461 and 971."
+    },
+    {
+      "event": "result",
+      "id": "tens",
+      "observation": "obs-tens",
+      "verdict": "supported",
+      "evidence": "No prime up to 31 divides 151, 461 or 971."
+    },
+    {
+      "event": "resume",
+      "id": "first-ten",
+      "attempt": 2,
+      "resume_basis": "The primes up to 11 are 2, 3, 5, 7 and 11."
+    },
+    {
+      "event": "result",
+      "id": "first-ten",
+      "observation": "obs-first-ten",
+      "verdict": "supported",
+      "evidence": "None of those five primes divides 41, 43, 47, 53, 61, 71, 83, 97, 113 or 131."
+    },
+    {
+      "event": "result",
+      "id": "formula",
+      "observation": "obs-formula-1",
+      "verdict": "supported",
+      "uses": ["obs-tens", "obs-first-ten"],
+      "evidence": "The value at n = 39 is 1601, and no prime up to 37 divides it."
+    },
+    {
+      "event": "resume",
+      "id": "formula",
+      "attempt": 2,
+      "supersedes": "obs-formula-1",
+      "resume_basis": "The first check left out n = 40, where n*n + n is 40 * 41 and so shares the factor 41."
+    },
+    {
+      "event": "open",
+      "id": "at-40",
+      "parent": "formula",
+      "question": "Is the value prime at n = 40?",
+      "test": "Factor 40*40 + 40 + 41."
+    },
+    {
+      "event": "result",
+      "id": "at-40",
+      "observation": "obs-at-40",
+      "verdict": "refuted",
+      "evidence": "1681 = 41 * 41."
+    },
+    {
+      "event": "result",
+      "id": "formula",
+      "observation": "obs-formula-2",
+      "verdict": "refuted",
+      "uses": ["obs-tens", "obs-first-ten", "obs-at-40"],
+      "evidence": "Of the 41 values from n = 0 to n = 40, only the last has a smaller divisor, so the claim fails at n = 40."
+    }
+  ]
+}
