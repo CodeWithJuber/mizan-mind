@@ -540,6 +540,24 @@ class BranchTests(unittest.TestCase):
                          "reported_refuted")
 
 
+class DocsTests(unittest.TestCase):
+    def test_every_signal_option_and_field_is_documented(self):
+        text = (ROOT / "docs" / "offline-tools.md").read_text(encoding="utf-8")
+        example = mind.load_json(EXAMPLES / "research-branches.json")
+        shown = mind.replay({**example, "events": example["events"][:4]})
+        names = {*mind.SIGNALS, *mind.BLOCKERS, *mind.FINISHED, *mind.STAGES, *mind.REPLAY_LIMITS,
+                 mind.REPLAY_SCHEMA, "schema", "events", *(k for e in example["events"] for k in e if k != "event"),
+                 *(e["event"] for e in example["events"]), *mind.replay(example), *shown["open"][0], *shown["paused"][0],
+                 *mind.replay(example)["results"][0], "reconciliation", "source", "as_of", "attempt_cap",
+                 "pending", "blocked", "incomplete", "open", "unresolved", "retest_required", "undeclared",
+                 "dropped", "evidence_checked", "--json", "found", "ignored", "added", "confidence"}
+        for name in sorted(names):
+            self.assertRegex(text, rf"`[^`\n]*(?<![\w-]){name}(?!\w)[^`\n]*`", name)
+        for option in ("--budget", "--tokens", "--count-cmd", "--stage", "--lens", "--root", "--add", "--drop"):
+            self.assertIn(option, text)
+        self.assertIn("not a security boundary", text)
+
+
 class FuzzTests(unittest.TestCase):
     """Broken input may raise ValueError and nothing else. The seed is fixed, so a failure repeats."""
     JUNK = [None, True, False, 0, -1, 2, 10 ** 30, 1.5, float("nan"), "", " ", ".", "root", "a", "a1", "\x00", "\ud800",
