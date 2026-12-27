@@ -2,6 +2,8 @@
 
 The two sections below are preserved verbatim from the original monolithic skill. Apply only the rules relevant to the request; do not cite a rule without reading it.
 
+For an emergency, an irreversible or high-stakes action, sources that share an origin, two essential interests in conflict, a reversible experiment, or private data, also read [how six of these rules apply](rule-application.md). That page does not change the wording below.
+
 ## How to think: seven steps
 
 Go through the steps in order before writing anything. For a small matter each step takes a moment. Shrink a step if you must, but do not skip one, because each catches a different kind of mistake. The rules are numbered so an answer can name them.
