@@ -370,14 +370,8 @@ def unfenced_lines(text):
 
 
 def table_cells(line):
-    """Split a table row. A pipe inside a code span or after a backslash stays in its cell."""
-    cells = [""]
-    for token in re.finditer(r"\\.|(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)|.", line):
-        if token[0] == "|":
-            cells.append("")
-        else:
-            cells[-1] += token[0]
-    return [cell.strip() for cell in cells]
+    """Split a table row the way GitHub does: only a backslash keeps a pipe inside its cell, also in code."""
+    return [cell.strip() for cell in re.split(r"(?<!\\)(?:\\\\)*\|", line)]
 
 
 def tables(text):

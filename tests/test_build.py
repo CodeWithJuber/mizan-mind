@@ -417,8 +417,7 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(build.check_frontmatter(build.read(build.SKILL)), [])
 
     def test_table_check_ignores_pipes_that_do_not_split_cells(self):
-        for text in ("| a | b |\n| --- | --- |\n| `x | y` | 1 |",
-                     "| a | b |\n| --- | --- |\n| ``x | ` y`` | 1 |",
+        for text in ("| a | b |\n| --- | --- |\n| `x \\| y` | 1 |",
                      "| a | b |\n| --- | --- |\n| x \\| y | 1 |",
                      "```\n| a |\n| b | c |\n```",
                      "~~~~ text\n| a |\n~~~\n| b | c |\n~~~~",
@@ -428,7 +427,8 @@ class ParserTests(unittest.TestCase):
 
     def test_table_check_still_finds_broken_rows(self):
         for text, line in (("| a | b |\n| --- | --- |\n| x |", 3),
-                           ("| a | b |\n| --- | --- |\n| ` | 1 | 2 |", 3),
+                           # GitHub splits a cell at a bare pipe inside a code span too
+                           ("| a | b |\n| --- | --- |\n| `x | y` | 1 |", 3),
                            ("| a | b |\n| --- | --- |\n| \\` | ` | 2 |", 3),
                            ("```\ncode\n```\n| a |\n| b | c |", 5)):
             with self.subTest(text):
