@@ -4,7 +4,7 @@
 The rules see words, not meaning. They miss phrasings and they fire on some they should not;
 `score` prints how often on a labelled file. A host model should add what they miss.
 
-    python3 scripts/signals.py score tests/signals/heldout.json
+    python3 scripts/signals.py score tests/signals/dev.json
 """
 import json
 from pathlib import Path
