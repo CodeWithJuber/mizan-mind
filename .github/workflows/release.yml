@@ -3,27 +3,62 @@ name: Release
 on:
   release:
     types: [published]
+  # Dry run: every check and build below, but the publish job is skipped.
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag you plan to release, for example v0.3.0
+        required: true
+        type: string
 
-permissions:
-  contents: write
+permissions: {}
 
 jobs:
-  attach-skill-zip:
+  validate:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/validate.yml
+
+  ready:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Check
-        run: python3 scripts/build.py check
-      - name: Test the tools and routing fixtures
+      - name: Check that the tag, version, changelog and citation agree
+        env:
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: python3 scripts/build.py release-check "$TAG"
+
+  publish:
+    if: github.event_name == 'release'
+    needs: [validate, ready]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # attach files to the release
+      id-token: write # sign the attestation
+      attestations: write # store the attestation
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the packages and expect the checked hashes
+        env:
+          CHECKSUMS: ${{ needs.validate.outputs.checksums }}
         run: |
-          python3 -m unittest discover -s tests -v
-          python3 scripts/evaluate.py routes
-      - name: Build the ZIPs
-        run: python3 scripts/build.py zip
-      - name: Attach both ZIPs to the release
+          python3 scripts/build.py zip
+          diff <(printf '%s\n' "$CHECKSUMS") dist/SHA256SUMS
+      - name: Attest where and how the packages were built
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: |
+            dist/*.zip
+            dist/provenance.json
+      # Without --clobber an asset that is already attached is never replaced.
+      - name: Attach the packages, checksums and provenance to the release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.release.tag_name }}
-        run: gh release upload "$TAG" dist/generic-deep-thinking.zip dist/mizan-mind-agent-plugin.zip --clobber --repo "$GITHUB_REPOSITORY"
+        run: gh release upload "$TAG" dist/generic-deep-thinking.zip dist/mizan-mind-agent-plugin.zip dist/SHA256SUMS dist/provenance.json --repo "$GITHUB_REPOSITORY"

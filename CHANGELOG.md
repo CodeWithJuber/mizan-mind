@@ -18,6 +18,8 @@ No version has a Git tag or a GitHub release yet. The dates on 0.1.0 and 0.2.0 a
 
 ### Checks
 
+- Run the official Agent Plugins schema check and both `skills-ref` checks in CI, with every tool pinned. CI also builds the packages twice, the second time from a clean clone, and compares them.
+- Add a manual dry run to the release workflow. It runs every check and build and publishes nothing. A real release also attaches the checksums and provenance and creates a GitHub build attestation. That part has not run yet.
 - Read quoted and block values in the skill frontmatter, and refuse YAML that the checker cannot read.
 - Ignore pipes in code and escaped pipes when counting table columns.
 - Count a rule as sourced only when a Basis row that links a source names it in its Rules column.

@@ -19,6 +19,22 @@ A wrong source, wrong grade, weak analogy, routing defect without a security imp
 
 Read a skill before installing it, from this project or any other. This repository installs no MCP server, credentials, hooks, background process, durable-memory service, global permission, or model download. Its skill and prompts contain no scripts that run inside the assistant.
 
-The Python build and unit tests run only when a user or CI invokes them. The optional `schema` command fetches the official Agent Plugins 1.0.0 schema over HTTPS; offline generation and checks do not require network access. Release archives are built from explicit file lists and checked for unsafe paths.
+The Python scripts run only when a user or CI starts them. Two commands use the network: `build.py schema` downloads the official Agent Plugins 1.0.0 schema over HTTPS and compares it with a recorded hash, and `collect.py` sends prompts to a model service on the same computer. All other commands work offline.
 
-Only the latest release is supported. Confirmed security fixes should be recorded in [CHANGELOG.md](CHANGELOG.md) without exposing exploit-sensitive details before users can update.
+## How packages are built
+
+`build.py zip` packages a fixed list of files. The build stops if:
+
+- the skill, command or guide image folder holds a file that is not on the list, or lacks one that is;
+- any packaged file, or a folder on the way to it, is a symlink;
+- a ZIP entry has an unsafe name, such as an absolute path or one with `..`.
+
+The same sources give the same ZIP bytes. `SHA256SUMS` holds the hash of each ZIP. `provenance.json` holds the version, the source commit, whether the checkout had uncommitted changes, and the same hashes. A hash shows whether a file changed after the list was made. It does not show who made the file, and the build does not judge what the text says.
+
+## Supported versions
+
+No release has been published yet. There is no Git tag and no GitHub release, so any ZIP offered elsewhere did not come from this project's releases. Until the first release, fixes go to the `main` branch and only the current `main` is supported.
+
+When a release is published, its workflow is set up to attach both ZIPs, `SHA256SUMS` and `provenance.json`, and to create a GitHub build attestation. You could then check a download with `sha256sum --check SHA256SUMS` and `gh attestation verify FILE --repo CodeWithJuber/mizan-mind`. This has not run for a real release yet.
+
+Confirmed security fixes should be recorded in [CHANGELOG.md](CHANGELOG.md) without exposing exploit-sensitive details before users can update.

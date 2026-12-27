@@ -641,5 +641,37 @@ class ReleaseTests(CopiedTreeTests):
         self.assert_refused(tree, "check", "kimi.plugin.json")
 
 
+class WorkflowTests(unittest.TestCase):
+    FOLDER = ROOT / ".github" / "workflows"
+
+    def test_actions_are_pinned_and_do_not_keep_credentials(self):
+        for path in self.FOLDER.glob("*.yml"):
+            text = build.read(path)
+            uses = re.findall(r"uses: (\S+)(.*)", text)
+            self.assertTrue(uses, path)
+            for name, comment in uses:
+                if not name.startswith("./"):
+                    self.assertRegex(name + comment, r"@[0-9a-f]{40} # v\d+\.\d+\.\d+$", path)
+            self.assertEqual(text.count("actions/checkout@"), text.count("persist-credentials: false"), path)
+
+    def test_only_the_publish_job_can_write(self):
+        validate, release = (build.read(self.FOLDER / name) for name in ("validate.yml", "release.yml"))
+        self.assertNotIn("write", re.sub(r"#.*", "", validate))
+        self.assertIn("\npermissions: {}\n", release)
+        before, publish = release.split("\n  publish:\n")
+        self.assertNotIn(": write", before)
+        self.assertIn("workflow_dispatch:", before)
+        self.assertTrue(publish.startswith("    if: github.event_name == 'release'\n    needs: [validate, ready]\n"))
+        self.assertEqual(set(re.findall(r"([\w-]+): write", publish)), {"contents", "id-token", "attestations"})
+
+    def test_official_validators_are_pinned_in_ci(self):
+        validate = build.read(self.FOLDER / "validate.yml")
+        self.assertIn("scripts/build.py schema", validate)
+        self.assertIn("--require-hashes", validate)
+        for folder in ("skills/generic-deep-thinking", ".agents/skills/generic-deep-thinking"):
+            self.assertRegex(validate, rf"skills_ref\.cli validate {re.escape(folder)}\n")
+        self.assertRegex(validate, r"repository: agentskills/agentskills\n +ref: [0-9a-f]{40}\n")
+
+
 if __name__ == "__main__":
     unittest.main()
