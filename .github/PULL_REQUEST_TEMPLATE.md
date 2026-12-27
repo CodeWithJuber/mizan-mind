@@ -22,6 +22,7 @@
 - [ ] Any change to preserved rules or Basis wording is intentional, source-reviewed, and explains the preservation-hash update.
 - [ ] Every new or changed source links to the exact page opened; meanings and context are paraphrased accurately.
 - [ ] Hadith grades and graders match the opened page, and analogy or weak fit is labelled.
+- [ ] Each verse and hadith row has its QuranEnc or HadeethEnc credit, and none of their full texts were added as files.
 - [ ] Generic operating text stays religion-neutral and issues no religious ruling.
 
 ## Scope and safety

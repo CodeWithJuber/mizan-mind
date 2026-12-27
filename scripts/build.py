@@ -65,7 +65,7 @@ AGENT_PLUGIN_FIELDS = {
     "repository", "license", "keywords", "extensions",
 }
 RULES_SHA256 = "7a76227164121054ead1f7c598705fd03d1153a84db4d949b3f43bfad8b7a166"
-BASIS_SHA256 = "bd2d135c1efee5317fe8408e4221eeff395e9c6018e78057ed57ed1ab35d9c9b"
+BASIS_SHA256 = "435251b2bcff8623afcd4b182cceec392d5f76c892ab68891141286ed9135b10"
 
 GENERATED_NOTE = (
     f"<!-- Generated from skills/{SKILL_NAME}/SKILL.md by scripts/build.py. "
@@ -438,7 +438,7 @@ def package_files(kind):
             (path, Path(SKILL_NAME) / path.relative_to(SKILL_DIR))
             for path in sorted(SKILL_DIR.rglob("*")) if path.is_file()
         ]
-    files = [ROOT / "plugin.json", ROOT / "LICENSE", ROOT / "README.md", ROOT / "CHANGELOG.md"]
+    files = [ROOT / "plugin.json", ROOT / "LICENSE", ROOT / "NOTICE.md", ROOT / "README.md", ROOT / "CHANGELOG.md"]
     files += [path for path in sorted(SKILL_DIR.rglob("*")) if path.is_file()]
     files += [path for path in sorted((ROOT / "commands").glob("*.md")) if path.is_file()]
     files += [ROOT / "docs" / "visual-guide.md", ROOT / "docs" / "explorer.html",

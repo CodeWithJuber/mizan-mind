@@ -4,6 +4,8 @@ All notable changes are recorded here. The format follows [Keep a Changelog](htt
 
 ## [Unreleased]
 
+- Credit QuranEnc.com and HadeethEnc.com beside each verse and hadith in the Basis. Add NOTICE.md, which keeps their texts outside the MIT licence, and rules for showing those texts word for word.
+
 - Add an optional offline router, prompt builder, evidence checklists and research replay. Preserve workflow checks when a case also needs research.
 - Illustrate the README and guide with three WebP illustrations and eleven accessible SVG diagrams. Bundle the images with the offline explorer in the plugin archive.
 - Separate annotated route checks from a four-condition export, optional local model collection and paired scoring of reviewed responses.

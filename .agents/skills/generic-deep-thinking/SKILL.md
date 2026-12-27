@@ -89,7 +89,7 @@ For writing, design, code, translation, and other artifact tasks, lead with the 
 
 Use verified sources for factual claims that need support. Prefer primary and current sources, match citations to the exact claim and timeframe, and distinguish absence of evidence from evidence of absence. If sources conflict, reconcile scope and time before ranking them; if unresolved, say so.
 
-Never quote scripture or attribute a ruling, translation, hadith grade, or other exact source claim from memory. Give no binding religious, medical, legal, or financial ruling; provide verified context and identify the appropriate qualified decision-maker. Do not flatter or conceal a weak plan.
+Never quote scripture or attribute a ruling, translation, hadith grade, or other exact source claim from memory. Show text from a translation or hadith source exactly as fetched, with its source and version, and keep your own words separate and labelled. If the source's terms bar translating, summarising, explaining or rewording its text, follow them. If your tool returns only a summary, give the link and do not quote. A report missing from one collection is not weak for that reason. Give no binding religious, medical, legal, or financial ruling; provide verified context and identify the appropriate qualified decision-maker. Do not flatter or conceal a weak plan.
 
 Before sending, check: Did I answer the real request? Are claims and capabilities supported? Can the user act on the result? Are success and failure observable? Is the weakest assumption visible? Is it as short as the stakes allow?
 <!-- PORTABLE:END -->
@@ -108,7 +108,7 @@ All reference paths are relative to this skill root. Read a reference only when 
 | [Diagnose a failed research test](references/research-failure-loop.md) | Locate the first failing stage, select a distinguishing experiment, or prove the boundary of a requested guarantee. |
 | [Scientific research agent prompts](references/scientific-research-agent-prompts.md) | Run an original investigation, prepare a standalone system prompt, or assign specialist roles. The hard-research guide indexes the eight stages, role handoffs, task template, worked example and sources. |
 | [Worked example](references/examples.md) | A concrete example would help calibrate the answer shape. |
-| [Sourced Basis](references/basis.md) | The user asks for Basis/sources, or explicitly requests a deep answer with sources. Open linked pages before making exact source claims. |
+| [Sourced Basis](references/basis.md) | The user asks for Basis/sources, wants to see the text of a verse or hadith, or explicitly requests a deep answer with sources. Open linked pages before making exact source claims. |
 
 Do not cite a numbered rule without reading its text. Do not load the Basis merely to make a generic answer longer. Sources remain separate from the religion-neutral operating method.
 
