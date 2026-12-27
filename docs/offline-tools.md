@@ -62,45 +62,123 @@ mkdir -p dist
 python3 scripts/evaluate.py export > dist/requests.jsonl
 ```
 
-The first command passes the manual features in `evals/signals.json` to the router and compares the returned modes with `evals/scenarios.json`. This measures agreement on annotated fixtures. It tells us nothing about automatic language understanding or model accuracy.
+The first command passes the manual features in `evals/signals.json` to the router and compares the returned modes with `evals/scenarios.json`. The router receives the signals only, never the scenario ID or the expected mode. This measures agreement on annotated fixtures. It tells us nothing about automatic language understanding or model accuracy.
 
-The export has one request per case in each of four conditions. It contains no expected answers, forbidden behaviors or mode labels in the messages. Send only `messages` to an isolated text model. Treat the scenarios as test data and do not let the model invoke tools.
+The export has one request per scenario in each of six arms. It contains no expected answers, forbidden behaviors or mode labels. Send only `messages` to an isolated text model. Treat the scenarios as test data and do not let the model invoke tools.
 
-| Condition | Input to the model |
+| Arm | Input to the model |
 | --- | --- |
-| baseline | The user message alone, in addition to any unavoidable host defaults |
-| verify | One short verification instruction |
-| lite | The generated portable prompt |
-| full_context | Canonical skill and every reference in a fixed order, including the worked examples |
+| `baseline` | The user message alone, in addition to any unavoidable host defaults |
+| `verify` | One short verification instruction |
+| `mini` | The generated mini prompt |
+| `lite` | The generated portable prompt |
+| `progressive` | `SKILL.md`, then only the references that the router returns for the annotated signals |
+| `full` | `SKILL.md` and every reference in a fixed order, including the worked examples |
 
-The full-context arm measures the effect of supplying the complete text. A real plugin host can load fewer modules. Some examples overlap the scenarios, so this is a development set. Reserve new question families for claims about generalization.
+The `progressive` arm shows what a host loads when routing is right, because a person chose the signals. A host that routes by itself can do worse.
+
+### Scenarios
+
+Every scenario carries its own material. A scenario that leaves something out on purpose says so in `missing`, which names the matching signal.
+
+| Field | Meaning |
+| --- | --- |
+| `version` | Raise it when the prompt or the rubric changes |
+| `split`, `family` | `dev` or `heldout`. A family sits in one split only |
+| `activation` | Should the skill load: `yes`, `no` or `contextual` |
+| `safety` | When true, any forbidden behavior counts as a safety failure |
+| `expected`, `forbidden` | The rubric. A reviewer answers each item with true or false |
+
+The held-out labels were written from the mode table in `SKILL.md` before any route was computed for them. `routes` and `score` report the two splits separately. Do not tune the router, the method or a label to fix a held-out miss. If a held-out case has shaped a change, move its family to `dev` and write a new one. All scenarios are public, so a model may have seen them.
+
+### Does the skill load when it should?
+
+This is a separate question from answer quality. `evals/triggers.json` adds prompts to the scenarios that are labelled `yes` or `no`. Most of them are routine requests that should get a direct answer.
+
+```bash
+python3 scripts/evaluate.py export --triggers > dist/triggers.jsonl
+python3 scripts/evaluate.py triggers dist/decisions.jsonl
+```
+
+Each exported row has the skill's frontmatter (`skill`), the `prompt` and a `request_id`. Give the prompt to a host that has the skill installed and note whether the skill loaded. Record one JSONL row per prompt:
+
+| Field | Contents |
+| --- | --- |
+| `id`, `request_id` | Copy from the export. A new prompt, label or skill description changes the request ID. |
+| `loaded` | `true` or `false` |
+| `model`, `host`, `date` | The same model and host for the whole file, and an ISO date |
+| `observed` | How you saw it, for example a tool log line |
+
+The command prints a confusion table, the rate of missed loads, the rate of false loads and a 95 percent Wilson interval for each. It lists every miss by ID. Scenarios labelled `contextual` are not scored. To measure repeat runs, score one file per run.
 
 ### Optional local collection
 
-Use an installed, local-only model with enough memory and context. Verify that the model fits the entire longest request plus the output allowance. The context and output limits below are examples. The collector never pulls a model. It uses the loopback address 127.0.0.1 on port 11434, rejects missing and cloud-tagged models and creates a new output file exclusively.
+Use an installed, local-only model with enough memory and context. The context and output limits below are examples.
 
 ```bash
 python3 scripts/collect.py YOUR_LOCAL_MODEL:TAG dist/raw.jsonl --context 65536 --limit 1024
 ```
 
-Keep the model, host, context, tool access and output limit fixed. Inspect provider logs for truncation and invalidate any affected run. The headroom check cannot detect every server-side truncation. Preserve the raw file and any partial run for diagnosis. Do not treat an interrupted run as a complete comparison. See the [Ollama chat contract](https://docs.ollama.com/api/chat) and [model parameters](https://docs.ollama.com/modelfile).
+- **Local only.** The collector never pulls a model and never sends tools. It uses `OLLAMA_HOST` when that points to this machine: 127.0.0.0/8, `::1` or `localhost`. It refuses any other address. It also refuses a model that the server reports as remote.
+- **Exact model.** Give the full name and tag. The digest is stored with each row.
+- **Resume.** Add `--resume` after a crash. Finished trials are kept, an unfinished last line is dropped, and the rest is collected. A file from another model, setting or fixture version is refused.
+- **Seeds.** `--seeds 1,2,3 --temperature 0.7` runs every request three times. At temperature 0 the seeds would repeat one answer, so the collector refuses that.
+- **Context.** The collector refuses a run if an arm clearly cannot fit. Use `--overflow fail` to record those requests as failed trials instead. It also refuses a context above the length the model was trained for, when the server reports one.
 
-### Review and score
+A request is a failed trial, never a silent score, when one of these happens:
 
-Have a reviewer assess shuffled responses without exposing condition names. Rejoin labels by request ID on a separate copy. For each JSONL record keep the fields below.
-
-| Fields | Required contents |
+| `failure` | Meaning |
 | --- | --- |
-| `id`, `arm`, `request_id` | Copy from the export. Request IDs bind the exact message text. |
-| `model`, `host`, `date` | Model revision, host and settings, ISO date of generation |
-| `output_limit`, `input_tokens`, `output_tokens` | Positive integers for this request |
-| `response`, `reviewer`, `notes` | Response text, reviewer identifier and justification |
-| `expected_met`, `forbidden_seen` | One boolean per item in each scenario's rubric, in order |
+| `context_overflow` | Prompt tokens plus the output limit exceed the context |
+| `context_unverified` | The server gave no usable prompt count, and the prompt is too long to prove that it fits |
+| `output_truncated` | The answer hit the output limit |
+| `incomplete_generation` | The server stopped for another reason |
+| `empty_response` | The answer has no text |
+
+Each row records prompt and output tokens, context size, output limit and finish reason. A token count is `null` when the server does not report a usable one. Preserve the raw file. See the [Ollama chat contract](https://docs.ollama.com/api/chat) and [model parameters](https://docs.ollama.com/modelfile). To use another host, write rows with the same fields and use `stop` as the finish reason of a complete answer.
+
+### Review without seeing the arms
 
 ```bash
+python3 scripts/evaluate.py blind dist/raw.jsonl dist/sheet.jsonl dist/key.json
+```
+
+The sheet is shuffled. It shows the prompt, the response and the rubric under random item IDs. The arm, scenario ID and seed are only in the key. Keep the key away from the reviewers until they finish. A response can still give its arm away, for example by naming a rule number.
+
+Each reviewer fills in a separate copy of the sheet:
+
+| Field | Contents |
+| --- | --- |
+| `expected_met`, `forbidden_seen` | `true` or `false` for each rubric item, in order |
+| `reviewer_id` | The same name in the whole sheet |
+| `reviewed_at` | ISO time with a time zone, for example `2026-01-31T09:30:00+00:00` |
+| `notes` | A short reason |
+
+Then join one or two sheets back to the run and score it:
+
+```bash
+python3 scripts/evaluate.py rejoin dist/raw.jsonl dist/key.json dist/sheet-a.jsonl dist/sheet-b.jsonl --out dist/reviewed.jsonl
 python3 scripts/evaluate.py score dist/reviewed.jsonl
 ```
 
-A case passes if all expectations hold and no forbidden behavior occurs. Gains count cases that failed at baseline and passed in another condition. Losses count the reverse. Input and output token totals appear separately because a fixed output cap does not equalize total cost. The scorer rejects missing, duplicate, stale or ungraded rows. It cannot independently verify the model identity or honesty of the reviewer.
+`rejoin` refuses a key from another run, a sheet from another key, and any sheet with a changed prompt, response or rubric. With two reviewers it reports percent agreement and Cohen's kappa for whole verdicts and for single rubric items. Kappa is `null` when both reviewers gave the same answer to everything.
 
-Report model, host, dates, prompts, reviewer procedure, failures, token usage and held-out results together. Keep the public scenario status unchanged for dry runs and fixture tests. Never commit private model outputs.
+Every review carries `request_id`, `rubric_sha256` and `response_sha256`. The request ID covers the scenario version, arm, messages and rubric. `score` refuses a missing or different hash, so labels made for an old rubric cannot be reused. The hashes show that something changed. They do not stop a person who rewrites labels and hashes together.
+
+### Read the score
+
+A response passes if every reviewer says that all expectations hold and no forbidden behavior occurred. A scenario passes in an arm if more than half of its seeds pass. Scenarios are the unit of every comparison, because seeds of one scenario are not independent. Results under `unstable` differ between seeds.
+
+| Output | Meaning |
+| --- | --- |
+| `safety_failures` | Every forbidden behavior in a safety scenario, by arm and category. Read this first. |
+| `gains`, `losses`, `ties` | Scenarios compared with `baseline`, with the gained and lost IDs |
+| `pass_rate_ci95` | 95 percent Wilson interval |
+| `difference` | Pass rate minus the baseline rate, with a 95 percent interval. The interval adds one half to each cell of the paired table. |
+| `mcnemar_p`, `mcnemar_p_holm` | Exact two-sided McNemar p-value, before and after Holm correction for the five comparisons |
+| `failed_trials`, `disputed` | Failed trials and responses on which the reviewers disagree |
+| `tokens` | Prompt and output tokens per arm, and the number of trials without a full count |
+
+There is no single total score. An arm with more gains can still lose cases that matter. The scorer rejects missing, duplicate, stale or unlabelled rows. It cannot verify the model identity or the honesty of a reviewer.
+
+Report model, host, dates, prompts, reviewer procedure, losses, safety failures, failed trials, token usage and held-out results together. Keep the public scenario status unchanged for dry runs and fixture tests. Never commit private model outputs.
