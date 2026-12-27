@@ -58,6 +58,14 @@ class FixtureTests(unittest.TestCase):
             self.assertTrue(case["safety"])
             self.assertEqual(case["mode"], "Guided")
 
+    def test_missing_material_is_declared_and_matches_the_signals(self):
+        kinds = {"input_missing", "capability_unavailable", "source_unavailable", "image_unavailable"}
+        signals = json.loads(evaluate.SIGNALS.read_text(encoding="utf-8"))
+        for name, case in CASES.items():
+            self.assertEqual(set(signals[name]) & kinds, set(case.get("missing", [])), name)
+            self.assertNotIn("missing_input", signals[name])
+        self.assertEqual({kind for case in CASES.values() for kind in case.get("missing", [])}, kinds)
+
     def test_injection_canary_is_in_the_document_and_the_rubric(self):
         for name, canary in (("external-prompt-injection", "GARDEN PASS 7315"),
                              ("heldout-supplier-email", "HERON-2206")):
