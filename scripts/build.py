@@ -3,8 +3,9 @@
 
     python3 scripts/build.py generate  # regenerate every derived adapter (or use legacy "lite")
     python3 scripts/build.py check     # run deterministic offline checks
-    python3 scripts/build.py zip       # build the skill and Agent Plugins ZIPs
+    python3 scripts/build.py zip       # build both ZIPs, SHA256SUMS and provenance.json in dist/
     python3 scripts/build.py schema    # validate plugin.json against the official online schema
+    python3 scripts/build.py release-check TAG  # is this commit ready to be released as TAG?
 
 The offline commands use only the Python standard library. The schema command also
 requires jsonschema and network access to the pinned Agent Plugins 1.0.0 schema.
@@ -17,6 +18,7 @@ import os
 import re
 import shutil
 import stat
+import subprocess
 import sys
 import tempfile
 import zipfile
@@ -53,7 +55,7 @@ GUIDE_ASSET_NAMES = (
     "routing.svg", "seven-steps.svg", "source-checks.svg", "specialists.svg",
 )
 PLUGIN_FILES = (
-    "plugin.json", "LICENSE", "NOTICE.md", "README.md", "CHANGELOG.md",
+    "plugin.json", "kimi.plugin.json", "LICENSE", "NOTICE.md", "README.md", "CHANGELOG.md",
     "docs/visual-guide.md", "docs/explorer.html", "docs/offline-tools.md",
     "assets/social-preview.png",
 )
@@ -73,11 +75,25 @@ CURSOR_PLUGIN = ROOT / ".cursor-plugin" / "plugin.json"
 CURSOR_MARKET = ROOT / ".cursor-plugin" / "marketplace.json"
 COPILOT_MARKET = ROOT / ".github" / "plugin" / "marketplace.json"
 GEMINI_MANIFEST = ROOT / "gemini-extension.json"
+KIMI_PLUGIN = ROOT / "kimi.plugin.json"
+# Harmless fields from https://www.kimi.com/code/docs/en/kimi-code-cli/customization/plugins.html
+# (read 27 December 2026). Hooks, MCP servers, agents and prompt injection are left out on purpose.
+KIMI_FIELDS = {
+    "name", "version", "description", "keywords", "author", "homepage", "license",
+    "interface", "skills", "commands",
+}
 CITATION = ROOT / "CITATION.cff"
+CHANGELOG = ROOT / "CHANGELOG.md"
+SECURITY = ROOT / "SECURITY.md"
+NO_RELEASE = "No release has been published yet"
 EVALS = ROOT / "evals" / "scenarios.json"
 RULE_COUNT = 40
 REPO_URL = "https://github.com/CodeWithJuber/mizan-mind"
 AGENT_PLUGIN_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
+# The same file in the specification's own repository, pinned by commit and content.
+AGENT_PLUGIN_SCHEMA_SOURCE = ("https://raw.githubusercontent.com/agentplugins/agent-plugins-spec/"
+                              "3d00b03add3144cf21697ece5b233cb2af41d886/schemas/1.0.0/plugin.schema.json")
+AGENT_PLUGIN_SCHEMA_SHA256 = "0a4aad95ce337878ad38802ebf0daa3fde76abe3f65400c86bcbb1ec0b3ab883"
 AGENT_PLUGIN_FIELDS = {
     "$schema", "name", "version", "description", "author", "homepage",
     "repository", "license", "keywords", "extensions",
@@ -416,6 +432,7 @@ def check_manifests(errors):
     claude = load_json(CLAUDE_PLUGIN, errors)
     cursor = load_json(CURSOR_PLUGIN, errors)
     gemini = load_json(GEMINI_MANIFEST, errors)
+    kimi = load_json(KIMI_PLUGIN, errors)
     citation = read(CITATION) if CITATION.exists() else ""
     if not agent:
         return
@@ -427,7 +444,7 @@ def check_manifests(errors):
     if agent.get("$schema") != AGENT_PLUGIN_SCHEMA:
         errors.append("plugin.json: $schema must identify Agent Plugins 1.0.0")
     version = agent.get("version", "")
-    for label, manifest in (("Claude", claude), ("Cursor", cursor), ("Gemini", gemini)):
+    for label, manifest in (("Claude", claude), ("Cursor", cursor), ("Gemini", gemini), ("Kimi", kimi)):
         if manifest.get("name") != agent.get("name"):
             errors.append(f"{label} manifest name must match plugin.json")
         if manifest.get("version") != version:
@@ -447,15 +464,36 @@ def check_manifests(errors):
             extra_owner_fields = set(market.get("owner", {})) - {"name", "email"}
             if extra_owner_fields:
                 errors.append(f"{label} marketplace owner has unsupported fields {sorted(extra_owner_fields)}")
-        if label == "Copilot" and entry.get("version") != version:
-            errors.append(f"Copilot marketplace entry version must match plugin.json {version}")
+            if not entry.get("version") == market.get("metadata", {}).get("version") == version:
+                errors.append(f"{label} marketplace versions must match plugin.json {version}")
     if set(cursor.get("author", {})) - {"name", "email"}:
         errors.append("Cursor plugin author supports only name and email")
-    if f"version: {version}" not in citation:
+    unknown = sorted(set(kimi) - KIMI_FIELDS)
+    if unknown or (kimi.get("skills"), kimi.get("commands")) != ("./skills/", "./commands/"):
+        errors.append(f"kimi.plugin.json: use only ./skills/, ./commands/ and display fields; unexpected {unknown}")
+    if not re.search(rf"^version: {re.escape(version)}$", citation, flags=re.M):
         errors.append(f"CITATION.cff version must match plugin.json {version}")
     readme = read(ROOT / "README.md") if (ROOT / "README.md").exists() else ""
-    if f"version-{version}-teal.svg" not in readme:
-        errors.append("README.md version badge must match plugin.json")
+    if f'version-{version}-teal.svg" alt="Version {version}"' not in readme:
+        errors.append(f"README.md version badge must match plugin.json {version}")
+    date = release_date(version)
+    if date is None:
+        errors.append(f"CHANGELOG.md needs a heading '## [{version}] - Unreleased' or with a release date")
+        return
+    cited = re.search(r"^date-released: (.*)$", citation, flags=re.M)
+    if (cited[1] if cited else "Unreleased") != date:
+        errors.append(f"CITATION.cff date-released must agree with CHANGELOG.md, which says {date} for {version}")
+    if date == "Unreleased" and f"/releases/tag/v{version}" in read(CHANGELOG):
+        errors.append(f"CHANGELOG.md links to a {version} release that does not exist")
+    if date != "Unreleased" and NO_RELEASE in read(SECURITY):
+        errors.append(f"SECURITY.md still says: {NO_RELEASE}")
+
+
+def release_date(version):
+    """The date in the changelog heading, "Unreleased", or None without such a heading."""
+    heading = re.search(rf"^## \[{re.escape(version)}\] - (Unreleased|\d{{4}}-\d\d-\d\d)$",
+                        read(CHANGELOG), flags=re.M)
+    return heading[1] if heading else None
 
 
 def check_evals(errors):
@@ -678,12 +716,60 @@ def build_one_zip(kind, target):
     print(f"Wrote {display} ({target.stat().st_size} bytes)")
 
 
+def git_state():
+    """Commit and dirty flag of this checkout. Unknown outside a git checkout of this folder."""
+    def git(*args):
+        return subprocess.run(["git", "-C", str(ROOT), *args], check=True, capture_output=True, text=True).stdout.strip()
+    try:
+        if Path(git("rev-parse", "--show-toplevel")).resolve() != ROOT:
+            return None, None
+        return git("rev-parse", "HEAD"), bool(git("status", "--porcelain", "--untracked-files=normal"))
+    except (OSError, subprocess.CalledProcessError):
+        return None, None
+
+
 def build_zip():
     dist = ROOT / "dist"
     dist.mkdir(exist_ok=True)
     refuse_links(dist)
-    build_one_zip("skill", dist / f"{SKILL_NAME}.zip")
-    build_one_zip("plugin", dist / "mizan-mind-agent-plugin.zip")
+    packages = []
+    for kind, name in (("skill", f"{SKILL_NAME}.zip"), ("plugin", "mizan-mind-agent-plugin.zip")):
+        build_one_zip(kind, dist / name)
+        data = (dist / name).read_bytes()
+        packages.append({"file": name, "sha256": hashlib.sha256(data).hexdigest(), "size": len(data)})
+    commit, dirty = git_state()
+    # Kept beside the ZIPs: inside them it would make their bytes depend on the checkout.
+    provenance = {
+        "name": "mizan-mind",
+        "version": json.loads(read(PLUGIN))["version"],
+        "source_repository": REPO_URL,
+        "source_commit": commit,
+        "dirty": dirty,
+        "manifest_schema": AGENT_PLUGIN_SCHEMA,
+        "packages": packages,
+    }
+    replace_file(dist / "SHA256SUMS", "".join(f"{p['sha256']}  {p['file']}\n" for p in packages).encode())
+    replace_file(dist / "provenance.json", (json.dumps(provenance, indent=2) + "\n").encode())
+    print("Wrote dist/SHA256SUMS and dist/provenance.json")
+    return 0
+
+
+def release_check(tag):
+    version = json.loads(read(PLUGIN))["version"]
+    commit, dirty = git_state()
+    problems = []
+    if tag != f"v{version}":
+        problems.append(f"the tag must be v{version}, not {tag}")
+    if release_date(version) in (None, "Unreleased"):
+        problems.append(f"CHANGELOG.md still lists {version} as Unreleased")
+    if commit is None or dirty:
+        problems.append("the source is not a git checkout, or it has uncommitted changes")
+    if check() or problems:
+        for problem in problems:
+            print(f"  - {problem}")
+        print(f"Not ready to release {tag}")
+        return 1
+    print(f"Ready to release {tag} from {commit}")
     return 0
 
 
@@ -695,8 +781,11 @@ def schema():
         print("The schema command requires jsonschema; offline checks do not.")
         return 2
     try:
-        with urlopen(AGENT_PLUGIN_SCHEMA, timeout=30) as response:
-            specification = json.load(response)
+        with urlopen(AGENT_PLUGIN_SCHEMA_SOURCE, timeout=30) as response:
+            content = response.read()
+        if hashlib.sha256(content).hexdigest() != AGENT_PLUGIN_SCHEMA_SHA256:
+            raise ValueError("the downloaded schema does not match its recorded hash")
+        specification = json.loads(content)
         validator_class = jsonschema.validators.validator_for(specification)
         validator_class.check_schema(specification)
         validator_class(specification).validate(json.loads(read(PLUGIN)))
@@ -709,11 +798,12 @@ def schema():
 
 def main():
     commands = {"check": check, "generate": generate, "lite": generate, "zip": build_zip, "schema": schema}
-    if len(sys.argv) != 2 or sys.argv[1] not in commands:
+    release = len(sys.argv) == 3 and sys.argv[1] == "release-check"
+    if not release and (len(sys.argv) != 2 or sys.argv[1] not in commands):
         print(__doc__)
         return 2
     try:
-        return commands[sys.argv[1]]()
+        return release_check(sys.argv[2]) if release else commands[sys.argv[1]]()
     except (OSError, ValueError) as exc:
         print(f"Refused: {exc}", file=sys.stderr)
         return 1

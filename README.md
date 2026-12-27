@@ -5,7 +5,7 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
   <a href="https://github.com/CodeWithJuber/mizan-mind/actions/workflows/validate.yml"><img src="https://github.com/CodeWithJuber/mizan-mind/actions/workflows/validate.yml/badge.svg" alt="Checks"></a>
-  <img src="https://img.shields.io/badge/version-0.2.0-teal.svg" alt="Version 0.2.0">
+  <img src="https://img.shields.io/badge/version-0.3.0-teal.svg" alt="Version 0.3.0">
   <img src="https://img.shields.io/badge/format-Agent%20Skills%20%2B%20Agent%20Plugins-gold.svg" alt="Agent Skills and Agent Plugins">
 </p>
 

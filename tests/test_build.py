@@ -134,7 +134,7 @@ class BuildContractTests(unittest.TestCase):
 
     def test_all_manifest_versions_match(self):
         agent = json.loads(build.read(build.PLUGIN))
-        for path in (build.CLAUDE_PLUGIN, build.CURSOR_PLUGIN, build.GEMINI_MANIFEST):
+        for path in (build.CLAUDE_PLUGIN, build.CURSOR_PLUGIN, build.GEMINI_MANIFEST, build.KIMI_PLUGIN):
             data = json.loads(build.read(path))
             self.assertEqual(data["version"], agent["version"], path)
             self.assertEqual(data["name"], agent["name"], path)
@@ -507,6 +507,138 @@ class ExplorerSourceTests(CopiedTreeTests):
                      "fetch(", "url(", "@import", " src="):
             self.assertNotIn(word, html)
         self.assertIn(":focus-visible", html)
+
+
+class ReleaseTests(CopiedTreeTests):
+    VERSION = json.loads(build.read(build.PLUGIN))["version"]
+
+    def git(self, folder, *args):
+        return subprocess.run(["git", "-c", "user.name=Test", "-c", "user.email=test@example.org",
+                               "-c", "commit.gpgsign=false", *args],
+                              cwd=folder, check=True, capture_output=True, text=True).stdout.strip()
+
+    def commit(self, folder):
+        self.git(folder, "init", "-q")
+        self.git(folder, "add", "-A")
+        self.git(folder, "commit", "-q", "-m", "test")
+        return self.git(folder, "rev-parse", "HEAD")
+
+    def provenance(self, tree):
+        code, output = self.run_build(tree, "zip")
+        self.assertEqual(code, 0, output)
+        return json.loads((tree / "dist" / "provenance.json").read_text(encoding="utf-8"))
+
+    def edit(self, tree, name, old, new):
+        path = tree / name
+        text = path.read_text(encoding="utf-8")
+        self.assertIn(old, text)
+        path.write_text(text.replace(old, new), encoding="utf-8")
+
+    def test_every_version_field_is_checked(self):
+        tree = self.copy()
+        for name in (".claude-plugin/plugin.json", ".cursor-plugin/plugin.json", ".cursor-plugin/marketplace.json",
+                     ".github/plugin/marketplace.json", "gemini-extension.json", "kimi.plugin.json",
+                     "CITATION.cff", "README.md", "CHANGELOG.md"):
+            path = tree / name
+            original = path.read_text(encoding="utf-8")
+            pattern = {"CHANGELOG.md": r"(?<=^## \[)%s", "CITATION.cff": r"(?<=^version: )%s",
+                       "README.md": r"(?<=version-)%s(?=-teal)|(?<=Version )%s"}.get(name, r'(?<="version": ")%s')
+            spots = list(re.finditer(pattern.replace("%s", re.escape(self.VERSION)), original, re.M))
+            self.assertTrue(spots, name)
+            for spot in spots:
+                with self.subTest(f"{name} at {spot.start()}"):
+                    path.write_text(original[:spot.start()] + "9.9.9" + original[spot.end():], encoding="utf-8")
+                    self.assert_refused(tree, "check", self.VERSION)
+            path.write_text(original, encoding="utf-8")
+
+    def test_unreleased_version_claims_no_date_or_link(self):
+        heading = f"## [{self.VERSION}] - Unreleased"
+        if heading not in build.read(ROOT / "CHANGELOG.md"):
+            self.skipTest("this version is released")
+        tree = self.copy()
+        citation = (tree / "CITATION.cff").read_text(encoding="utf-8")
+        (tree / "CITATION.cff").write_text(citation + "date-released: 2026-12-01\n", encoding="utf-8")
+        self.assert_refused(tree, "check", "CITATION.cff")
+        (tree / "CITATION.cff").write_text(citation, encoding="utf-8")
+        with (tree / "CHANGELOG.md").open("a", encoding="utf-8") as stream:
+            stream.write(f"\n[{self.VERSION}]: {build.REPO_URL}/releases/tag/v{self.VERSION}\n")
+        self.assert_refused(tree, "check", "CHANGELOG.md")
+
+    def test_release_check_needs_tag_date_and_clean_commit(self):
+        tree, tag = self.copy(), f"v{self.VERSION}"
+        changelog = (tree / "CHANGELOG.md").read_text(encoding="utf-8")
+        (tree / "CHANGELOG.md").write_text(re.sub(
+            rf"(?m)^(## \[{re.escape(self.VERSION)}\] - ).*$", r"\g<1>Unreleased", changelog), encoding="utf-8")
+        citation = re.sub(r"(?m)^date-released: .*\n", "", (tree / "CITATION.cff").read_text(encoding="utf-8"))
+        (tree / "CITATION.cff").write_text(citation, encoding="utf-8")
+        self.commit(tree)
+        code, output = self.run_build(tree, "release-check", tag)
+        self.assertEqual(code, 1)
+        self.assertIn("Unreleased", output)
+        self.edit(tree, "CHANGELOG.md", f"## [{self.VERSION}] - Unreleased", f"## [{self.VERSION}] - 2027-01-02")
+        self.assert_refused(tree, "check", "CITATION.cff")
+        self.edit(tree, "CITATION.cff", f"version: {self.VERSION}\n",
+                  f"version: {self.VERSION}\ndate-released: 2027-01-02\n")
+        if build.NO_RELEASE in (tree / "SECURITY.md").read_text(encoding="utf-8"):
+            self.assert_refused(tree, "check", "SECURITY.md")
+            self.edit(tree, "SECURITY.md", build.NO_RELEASE, "A release is published")
+        code, output = self.run_build(tree, "release-check", tag)
+        self.assertEqual(code, 1)
+        self.assertIn("uncommitted", output)
+        self.commit(tree)
+        self.assertEqual(self.run_build(tree, "release-check", tag)[0], 0)
+        self.assertEqual(self.run_build(tree, "release-check", "v0.0.1")[0], 1)
+        self.assertEqual(self.run_build(tree, "release-check")[0], 2)
+
+    def test_provenance_and_checksums_describe_the_packages(self):
+        tree = self.copy()
+        record = self.provenance(tree)
+        self.assertEqual(record["version"], self.VERSION)
+        self.assertEqual(record["manifest_schema"], build.AGENT_PLUGIN_SCHEMA)
+        self.assertIsNone(record["source_commit"])
+        self.assertIsNone(record["dirty"])
+        sums = (tree / "dist" / "SHA256SUMS").read_text(encoding="utf-8")
+        lines = []
+        for package in record["packages"]:
+            data = (tree / "dist" / package["file"]).read_bytes()
+            self.assertEqual(package["sha256"], hashlib.sha256(data).hexdigest())
+            self.assertEqual(package["size"], len(data))
+            lines.append(f"{package['sha256']}  {package['file']}\n")
+        self.assertEqual(sums, "".join(lines))
+        self.assertEqual(len(lines), 2)
+
+    def test_provenance_names_the_commit_without_changing_the_zips(self):
+        tree = self.copy()
+        plain = self.provenance(tree)
+        commit = self.commit(tree)
+        clean = self.provenance(tree)
+        self.assertEqual((clean["source_commit"], clean["dirty"]), (commit, False))
+        (tree / "notes.txt").write_text("not packaged", encoding="utf-8")
+        dirty = self.provenance(tree)
+        self.assertEqual((dirty["source_commit"], dirty["dirty"]), (commit, True))
+        self.assertEqual(plain["packages"], clean["packages"])
+        self.assertEqual(plain["packages"], dirty["packages"])
+
+    def test_provenance_ignores_an_unrelated_parent_repository(self):
+        tree = self.copy()
+        self.commit(tree.parent)
+        record = self.provenance(tree)
+        self.assertEqual((record["source_commit"], record["dirty"]), (None, None))
+
+    def test_kimi_manifest_uses_documented_fields_and_is_packaged(self):
+        manifest = json.loads(build.read(build.KIMI_PLUGIN))
+        self.assertLessEqual(set(manifest), build.KIMI_FIELDS)
+        self.assertEqual((manifest["skills"], manifest["commands"]), ("./skills/", "./commands/"))
+        self.assertNotIn("sessionStart", manifest)
+        members = [member.as_posix() for _, member in build.package_files("plugin")]
+        for name in ("kimi.plugin.json", "commands/mizan-quick.md", "skills/generic-deep-thinking/SKILL.md"):
+            self.assertIn(name, members)
+        tree = self.copy()
+        self.edit(tree, "kimi.plugin.json", "./skills/", "../skills/")
+        self.assert_refused(tree, "check", "kimi.plugin.json")
+        self.edit(tree, "kimi.plugin.json", "../skills/", "./skills/")
+        self.edit(tree, "kimi.plugin.json", '"homepage"', '"hooks"')
+        self.assert_refused(tree, "check", "kimi.plugin.json")
 
 
 if __name__ == "__main__":

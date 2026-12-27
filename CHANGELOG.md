@@ -2,7 +2,32 @@
 
 All notable changes are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [semantic versioning](https://semver.org).
 
-## [Unreleased]
+No version has a Git tag or a GitHub release yet. The dates on 0.1.0 and 0.2.0 are changelog dates, not release dates.
+
+## [0.3.0] - Unreleased
+
+### Packaging and release
+
+- Package only the files on a fixed list. An unlisted file, a missing file or any symlink now stops `generate`, `check` and `zip`. Before this, the skill ZIP took every file in the folder and followed symlinks out of it.
+- Rebuild the Codex mirror from an empty folder each time. `check` fails if the mirror holds an extra file.
+- Give the same ZIP bytes for the same sources: sorted entries, one fixed time, mode 0644 and no compression.
+- Write `SHA256SUMS` and `provenance.json` beside the ZIPs. The record holds the version, source commit, dirty flag, package hashes and manifest schema.
+- Add `kimi.plugin.json` for Kimi Code CLI. It was written from [Kimi's plugin documentation](https://www.kimi.com/code/docs/en/kimi-code-cli/customization/plugins.html) and has not been tested in a running Kimi host.
+- Check every version field, the citation date and the changelog heading against each other. Remove links to releases that do not exist, and the release date from `CITATION.cff`.
+- Add `build.py release-check TAG`, which says whether a commit is ready to release.
+
+### Checks
+
+- Read quoted and block values in the skill frontmatter, and refuse YAML that the checker cannot read.
+- Ignore pipes in code and escaped pipes when counting table columns.
+- Count a rule as sourced only when a Basis row that links a source names it in its Rules column.
+
+### Explorer
+
+- Show each angle's own prompt, a question about the chosen scenario, the evidence to expect and the next action.
+- Make the slider 44 pixels high and show a clear outline on the control that has keyboard focus.
+
+### Method, sources and tools
 
 - Credit QuranEnc.com and HadeethEnc.com beside each verse and hadith in the Basis. Add NOTICE.md, which keeps their texts outside the MIT licence, and rules for showing those texts word for word.
 
@@ -40,7 +65,7 @@ All notable changes are recorded here. The format follows [Keep a Changelog](htt
 
 ## [0.1.0] - 2026-11-29
 
-First public release.
+First public version.
 
 ### Added
 
@@ -51,6 +76,3 @@ First public release.
 - Setup guide for ChatGPT, Claude, Gemini, Copilot, Cursor, Codex, Ollama, local apps and APIs, and a social preview image.
 - Claude Code plugin and marketplace files.
 - Checks, generated-file builds and a ZIP build in `scripts/build.py`, run on every push.
-
-[0.2.0]: https://github.com/CodeWithJuber/mizan-mind/releases/tag/v0.2.0
-[0.1.0]: https://github.com/CodeWithJuber/mizan-mind/releases/tag/v0.1.0
