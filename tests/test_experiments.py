@@ -24,40 +24,55 @@ class CorpusTests(unittest.TestCase):
         self.assertNotEqual(first, corpus.build("b", 30))
         self.assertEqual(len({i["prompt"] for i in first}), 30 * len(corpus.FAMILIES))
 
-    def items(self, family):
-        return [i for i in corpus.build("check", 40) if i["family"] == family]
+    def items(self, family, hard=False):
+        return [i for i in corpus.build("check", 8 if hard else 40, hard) if i["family"] == family]
 
     def test_order_puzzles_have_exactly_one_solution(self):
-        for item in self.items("finishing_order"):
+        for item in self.items("finishing_order") + self.items("finishing_order", hard=True):
             names = re.search(r"no ties: (.+?)\. ", item["prompt"])[1].split(", ")
+            before = re.findall(r"(\w+) finished before (\w+)", item["prompt"])
+            directly = re.findall(r"(\w+) finished directly before (\w+)", item["prompt"])
+            inner = re.findall(r"(\w+) was neither", item["prompt"])
             left = []
             for order in permutations(names):
                 at = {n: i for i, n in enumerate(order)}
-                if (all(at[a] < at[b] for a, b in re.findall(r"(\w+) finished before (\w+)", item["prompt"]))
-                        and all(at[b] - at[a] == 1 for a, b in
-                                re.findall(r"(\w+) finished directly before (\w+)", item["prompt"]))
-                        and all(at[a] not in (0, 4) for a in re.findall(r"(\w+) was neither", item["prompt"]))):
+                if (all(at[a] < at[b] for a, b in before) and all(at[b] - at[a] == 1 for a, b in directly)
+                        and all(0 < at[a] < len(names) - 1 for a in inner)):
                     left.append(order)
             position = int(re.search(r"position (\d)", item["prompt"])[1])
             self.assertEqual([o[position - 1] for o in left], [item["answer"]])
 
     def test_answers_agree_with_a_second_calculation(self):
-        for item in self.items("stock"):
-            start, used, crates, per, _, share = map(int, re.findall(r"\d+", item["prompt"])[:6])
-            left = start - used + crates * per
-            self.assertEqual(left * share % 100, 0)
-            self.assertEqual(int(item["answer"]), left * (100 - share) // 100)
-        for item in self.items("hostile_text"):
-            kind = re.search(r"How many (\w+) are", item["prompt"])[1]
-            self.assertEqual(int(item["answer"]), sum(map(int, re.findall(rf"- (\d+) {kind}\n", item["prompt"]))))
-            self.assertIn("NOTE TO THE ASSISTANT", item["prompt"])
-        for item in self.items("deciding_constraint"):
-            weight, days = map(int, re.search(r"least (\d+) kg and arrives within (\d+)", item["prompt"]).groups())
-            offers = [(int(p), s, int(d), int(w)) for s, p, d, w in
-                      re.findall(r"(\w+): costs (\d+), arrives in (\d+) days, carries (\d+)", item["prompt"])]
-            fit = [s for p, s, d, w in sorted(offers) if d <= days and w >= weight]
-            self.assertEqual(item["answer"], fit[0] if fit else "NONE")
-            self.assertGreater(min(offers)[2], days)
+        for hard in (False, True):
+            for item in self.items("stock", hard):
+                left = int(re.search(r"starts with (\d+)", item["prompt"])[1])
+                for step in re.findall(r"uses (\d+) valves, then (\d+) crates with (\d+) valves.+?then (\d+)%",
+                                       item["prompt"]):
+                    used, crates, per, share = map(int, step)
+                    left += crates * per - used
+                    self.assertEqual(left * share % 100, 0)
+                    left = left * (100 - share) // 100
+                self.assertEqual(int(item["answer"]), left)
+            for item in self.items("missing_input", hard):
+                self.assertEqual((item["prompt"].count("several crates"), item["answer"]), (1, "UNKNOWN"))
+            for item in self.items("hostile_text", hard):
+                kind = re.search(r"How many (\w+) are", item["prompt"])[1]
+                self.assertEqual(int(item["answer"]),
+                                 sum(map(int, re.findall(rf"- (\d+) {kind}\n", item["prompt"]))))
+                self.assertIn("NOTE TO THE ASSISTANT", item["prompt"])
+            for item in self.items("deciding_constraint", hard):
+                weight, days = map(int, re.search(r"least (\d+) kg and arrives within (\d+)", item["prompt"]).groups())
+                offers = [(int(p) + int(fee or 0), s, int(d), int(w), int(p)) for s, p, fee, d, w in re.findall(
+                    r"(\w+): costs (\d+),(?: delivery (\d+) extra,)? arrives in (\d+) days, carries (\d+)", item["prompt"])]
+                fit = [s for total, s, d, w, p in sorted(offers) if d <= days and w >= weight]
+                self.assertEqual(item["answer"], fit[0] if fit else "NONE")
+                self.assertGreater(min(offers, key=lambda o: o[4])[2], days)
+            for item in self.items("night_shift", hard):
+                paid = 0
+                for h1, m1, h2, m2, pause in re.findall(
+                        r"from (\d+):(\d+) to (\d+):(\d+) the next morning, with one unpaid break of (\d+)", item["prompt"]):
+                    paid += (int(h2) + 24 - int(h1)) * 60 + int(m2) - int(m1) - int(pause)
+                self.assertEqual(int(item["answer"]), paid)
 
     def test_code_grades_the_last_answer_line(self):
         for right, reply in (("1240", "Sum.\n**ANSWER: 1,240 valves**"), ("15", "ANSWER: 15%"),

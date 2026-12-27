@@ -23,6 +23,7 @@ from inspect_ai.tool import tool
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import arms as arms_module  # noqa: E402
+import claude_cli  # noqa: E402,F401  registers the provider
 import corpus  # noqa: E402
 
 CRITIQUE = "Check the answer above against the question. List concrete mistakes, or say that you found none."
@@ -100,6 +101,7 @@ def answer(arm, budget, context, temperature):
         state.output = final
         state.metadata.update(
             calls=len(calls), input_tokens=used["input"], output_tokens=used["output"],
+            cost_usd=round(sum(o.usage.total_cost or 0 for o in calls), 6),
             seconds=round(sum(o.time or 0 for o in calls), 2), stop=final.stop_reason,
             tools_used=sum(len(o.message.tool_calls or []) for o in calls),
             overflow=bool(context and max(needed) > context))
@@ -153,7 +155,7 @@ def export(args):
                          "prompt_sha": log.eval.metadata["prompt_sha"], "model": log.eval.model, "repeat": s.epoch,
                          **grade, "correct": bool(s.scores["checked"].value),
                          **{k: meta[k] for k in ("overflow", "stop", "calls", "tools_used", "input_tokens",
-                                                 "output_tokens", "seconds")},
+                                                 "output_tokens", "seconds", "cost_usd")},
                          "response": s.output.completion})
     rows.sort(key=lambda r: (r["model"], r["arm"], r["id"], r["repeat"]))
     keys = {(r["model"], r["arm"], r["id"], r["repeat"]) for r in rows}
