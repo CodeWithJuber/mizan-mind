@@ -16,6 +16,20 @@ No version has a Git tag or a GitHub release yet. The dates on 0.1.0 and 0.2.0 a
 - Check every version field, the citation date and the changelog heading against each other. Remove links to releases that do not exist, and the release date from `CITATION.cff`.
 - Add `build.py release-check TAG`, which says whether a commit is ready to release.
 
+### Breaking
+
+- Checklist evidence must be a pointer: `file:`, `cmd:` or `url:`. A full stop or "done" is refused.
+- Finished checks exit 0, including `no_checks` and `reported_refuted`. Exit 1 means pending, blocked, unfinished or a budget that is too small. Exit 2 means invalid input.
+- `scripts/evaluate.py` binds every label to its rubric, prompt and response. Old label files no longer score. The arm `full_context` is now `full`.
+- Replay logs use `mizan.replay/v2`. `mind.py migrate` converts older ones.
+
+### Router, signals and replay
+
+- Add `mind.py signals`, which suggests signals from a request and shows the exact words behind each one. A host may add signals. Dropping a risk signal needs a reason.
+- Allow a read-only retry with an attempt cap. Send an exact text lookup to a light route. Separate a missing input, capability, source and image.
+- Fit a prompt to a size with `--budget`: the core and the required checks stay, and what was left out is listed. If the minimum does not fit, it stops.
+- Let a replay switch branches, pause and resume, number its attempts and keep its limits on depth, questions and attempts.
+
 ### Checks
 
 - Run the official Agent Plugins schema check and both `skills-ref` checks in CI, with every tool pinned. CI also builds the packages twice, the second time from a clean clone, and compares them.

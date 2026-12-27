@@ -213,7 +213,8 @@ mizan-mind/
 ├── docs/                               diagrams, interactive explorer, CLI and evaluation guide
 ├── examples/                           incomplete, blocked and refuted records
 ├── evals/                              scenarios, trigger prompts and manually supplied signals
-├── scripts/mind.py                     optional route, prompt, review, evidence and replay CLI
+├── scripts/mind.py                     optional route, prompt, signals, review, evidence, replay and migrate CLI
+├── scripts/signals.py                  word patterns that suggest signals and show the words behind them
 ├── scripts/evaluate.py + collect.py     model evaluation tools for an explicit local run
 ├── experiments/                        optional model comparison: fresh questions, arms, rule-by-rule design
 ├── tests/                              deterministic unit tests

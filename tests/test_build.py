@@ -502,10 +502,13 @@ class ExplorerSourceTests(CopiedTreeTests):
 
     def test_page_keeps_its_policy_and_safe_writes(self):
         html = build.make_explorer()
+        # Scenario texts may mention a web address. They are JSON data, which the page shows as text.
+        page, blocks = re.subn(r'(?s)<script type="application/json" id="examples">.*?</script>', "", html)
+        self.assertEqual(blocks, 1)
         self.assertIn("default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'", html)
         for word in ("innerHTML", "outerHTML", "insertAdjacentHTML", "document.write", "http://", "https://",
                      "fetch(", "url(", "@import", " src="):
-            self.assertNotIn(word, html)
+            self.assertNotIn(word, page)
         self.assertIn(":focus-visible", html)
 
 
