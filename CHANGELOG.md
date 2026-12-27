@@ -46,6 +46,7 @@ No version has a Git tag or a GitHub release yet. The dates on 0.1.0 and 0.2.0 a
 ### Method, sources and tools
 
 - Credit QuranEnc.com and HadeethEnc.com beside each verse and hadith in the Basis. Add NOTICE.md, which keeps their texts outside the MIT licence, and rules for showing those texts word for word.
+- Verify five hadith references in the Basis, identify parallel and related narrations, and attribute the differing assessments of Tirmidhi 2517.
 
 - Add an optional offline router, prompt builder, evidence checklists and research replay. Preserve workflow checks when a case also needs research.
 - Illustrate the README and guide with three WebP illustrations and eleven accessible SVG diagrams. Bundle the images with the offline explorer in the plugin archive.
