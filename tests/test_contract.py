@@ -28,6 +28,11 @@ def problems(raw):
 
 
 class ContractTests(unittest.TestCase):
+    def test_the_folder_is_the_one_both_repositories_agreed_on(self):
+        """BurhanKit's tests hold the same hash. A changed format needs a new version, and a change in both."""
+        self.assertEqual(hashlib.sha256((CONTRACTS / "SHA256SUMS").read_bytes()).hexdigest(),
+                         "8cd3349f538259ee0102f7fd4a3e91c1d97a16639bebc442645bb5e230c36910")
+
     def test_files_match_sha256sums(self):
         listed = dict(reversed(line.split("  ", 1)) for line in (CONTRACTS / "SHA256SUMS").read_text().splitlines())
         found = {path.relative_to(CONTRACTS).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()

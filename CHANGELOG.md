@@ -30,6 +30,11 @@ No version has a Git tag or a GitHub release yet. The dates on 0.1.0 and 0.2.0 a
 - Fit a prompt to a size with `--budget`: the core and the required checks stay, and what was left out is listed. If the minimum does not fit, it stops.
 - Let a replay switch branches, pause and resume, number its attempts and keep its limits on depth, questions and attempts.
 
+### Working with BurhanKit
+
+- Add `scripts/contract.py`. It writes a question record or a replay log as an evidence statement that `burhan import` reads. The standing is always `reported`.
+- Add `contracts/`: one schema with valid and invalid examples, the same files in both repositories. A pinned hash fails the tests of either one if the copies drift apart.
+
 ### Checks
 
 - Run the official Agent Plugins schema check and both `skills-ref` checks in CI, with every tool pinned. CI also builds the packages twice, the second time from a clean clone, and compares them.

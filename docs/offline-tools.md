@@ -199,6 +199,21 @@ python3 scripts/mind.py migrate examples/research.json > dist/research-v2.json
 
 The converter adds an observation ID to each result (`passive/observation`) and points `uses` at those IDs. It invents nothing else. If the old log breaks a newer rule, replay of the new file says what to add.
 
+## Hand a question or a replay to BurhanKit
+
+```bash
+python3 scripts/contract.py export question.json --kind handoff --out handoff.json
+python3 scripts/contract.py export examples/research.json --kind replay --out replay.json
+python3 scripts/contract.py check replay.json
+```
+
+`export` writes an evidence statement, a format that BurhanKit reads with `burhan import`. The [format page](https://github.com/CodeWithJuber/burhankit/blob/main/docs/evidence-v1.md) explains it, and `contracts/` holds the schema and the examples.
+
+- The standing is always `reported`. The export runs no test and looks up no source.
+- A handoff starts from a question record. Only `question` is required. `python3 scripts/contract.py --help` lists the other fields.
+- A replay log is replayed first. A log that breaks the rules is refused. A question without a current answer becomes `unknown`.
+- `check` exits 0 when the file keeps to the format and 1 when it does not. It says nothing about whether the content is true. A file that cannot be read, or an export that is refused, exits 2.
+
 ## Exit codes of mind.py
 
 | Exit | Meaning |
