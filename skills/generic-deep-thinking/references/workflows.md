@@ -25,7 +25,7 @@ Scale the contract to the task. A small local change may need only two lines; a 
 5. **Pilot:** test the risky assumption in a contained environment when practical.
 6. **Execute:** change one meaningful unit at a time; log consequential actions and decisions.
 7. **Verify:** run acceptance checks and inspect the actual system or user-visible result.
-8. **Handoff:** report what changed, evidence, checks not run, residual risk, and rollback state.
+8. **Handoff:** report the result and any failure that would change the decision first, then other failures and checks not run, what changed, evidence, residual risk, and rollback state.
 
 If verification fails, do not relabel the work complete. Return to diagnosis when the cause was wrong, design when the solution was inadequate, or execution when the implementation was wrong.
 

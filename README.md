@@ -17,7 +17,18 @@ mizan-mind helps a model find the real goal, separate evidence from assumptions,
 
 The canonical [Agent Skill](https://agentskills.io/specification) is small enough for progressive disclosure. The original seven steps, R1–R40, worked example, and sourced Basis remain available as references. Portable prompts and native host files are generated from that one source.
 
-*Mizan* is Arabic for a balance. The method was distilled from the Qur'an, tafsir, hadith, and classical reasoning rules, then written in religion-neutral language. Its modern applications are analogies, not religious rulings.
+*Mizan* is Arabic for a balance. The method was distilled from the Qur'an, tafsir, hadith, and classical reasoning rules. The steps and rules are written in everyday words that anyone can use. Its modern applications are analogies, not religious rulings.
+
+## The Quranic lens
+
+This project does not claim to be neutral about religion. When it investigates an open research question, a bounded Quranic lens is **on by default**:
+
+- It runs once at the root question, and again only at a real stuck point: a blocker that remains after one change of method.
+- Child questions reuse the root reading. They do not repeat it.
+- It reads a passage with a named tafsir and suggests a question to test. Evidence from the field decides the answer. It gives no religious ruling.
+- `lens=none` turns it off. Write it in your request.
+
+Routine tasks, Quick answers and exact source lookups do not use the lens.
 
 ## Explore the method
 
@@ -73,15 +84,15 @@ Host products change their installation surfaces. Consult the host's current doc
 
 ## Choose a size
 
-For original scientific work, the [recursive research procedure](skills/generic-deep-thinking/references/scientific-research-agent-prompts.md#when-a-blocker-becomes-the-research-question) promotes a missing measurement or proof step to its own investigation. It includes a field-independent method catalog, a worked comparison of two tafsirs on resource scarcity, and instructions for carrying the result back to the original question.
+For original scientific work, the [recursive research procedure](skills/generic-deep-thinking/references/scientific-research-agent-prompts.md#when-a-blocker-becomes-the-research-question) promotes a missing measurement or proof step to its own investigation. It includes a field-independent method catalog, a worked comparison of two tafsirs on resource scarcity, and instructions for carrying the result back to the original question. It sets limits before the first child question: `max_depth`, `max_questions`, a source budget and a time budget, with clear stop conditions.
 
 | File | Purpose |
 | --- | --- |
-| [`prompts/mizan-mind-mini.md`](prompts/mizan-mind-mini.md) | Generated, under 1,500 characters; compact instructions and small local models |
+| [`prompts/mizan-mind-mini.md`](prompts/mizan-mind-mini.md) | Generated, at most 1,400 characters; compact instructions and small local models |
 | [`prompts/mizan-mind-lite.md`](prompts/mizan-mind-lite.md) | Generated self-contained operating core for system prompts and agents |
 | [`skills/generic-deep-thinking/SKILL.md`](skills/generic-deep-thinking/SKILL.md) | Canonical lean skill with progressive references |
 | [Scientific research agent prompts](skills/generic-deep-thinking/references/scientific-research-agent-prompts.md) | Full system prompt for original investigations, six specialist briefs, a task template, a worked example and source readings |
-| [`skills/generic-deep-thinking/references/`](skills/generic-deep-thinking/references/) | Authored rules, Basis, routing, situation, workflow, research, and example details |
+| [`skills/generic-deep-thinking/references/`](skills/generic-deep-thinking/references/) | Authored rules, how six of them apply in hard cases, Basis, routing, situation, workflow, research, and example details |
 
 Do not paste the Basis into a system prompt merely to make an answer longer. Load it only when sources are requested or needed.
 
@@ -90,13 +101,19 @@ Do not paste the Basis into a system prompt merely to make an answer longer. Loa
 | Mode | Use when | Typical visible result |
 | --- | --- | --- |
 | **Quick** | Low-risk lookup, direct answer, small change, or brief request | Direct answer and at most one material caveat |
-| **Guided** | How-to, learning, drafting, a contained problem, or straightforward choice | Answer or artifact, useful steps, check, and key limit |
+| **Guided** | How-to, learning, drafting, a contained problem, or straightforward choice | Answer or artifact with its key limit, useful steps, and a check |
 | **Workflow** | Multi-phase work, persistent debugging, shared state, or difficult-to-reverse action | Scope, phases, gates, verification, rollback, and handoff |
-| **Research** | Current, disputed, multi-source, or consequential evidence | Source-backed findings, counter-evidence, calibrated conclusion, and gaps |
+| **Research** | Current, disputed, multi-source, or consequential evidence | Calibrated conclusion with its main gap, source-backed findings, counter-evidence, and other gaps |
 
-High stakes increase evidence and permission gates even when the user requests one line. Artifact tasks lead with the artifact. Casual chat, routine translation, and simple rewrites do not need a visible reasoning framework.
+The first two lines of an answer give the result and any failure or unknown that would change the decision. Other failures come next. Artifact tasks lead with the artifact. High stakes increase evidence and permission gates even when the user requests one line. Casual chat, routine translation, and simple rewrites do not need a visible reasoning framework.
 
 For an unlisted or mixed situation, the method uses Guided as a safe default, borrows only relevant patterns, and escalates when the risk signals justify it.
+
+The skill also names what is missing, because each case needs a different next step: `input_missing`, `source_unavailable`, `image_unavailable` or `capability_unavailable`. A request for exact text from a named source is a `source_lookup`. A question about what the religious basis means is `basis` and uses Research.
+
+### When BurhanKit is also installed
+
+Mizan Mind frames the question and picks the route. Burhan takes over once data, experiments or measured numbers are involved: its frozen tests and checks decide what the result supports. Mizan Mind then shapes the answer and keeps Burhan's verdict as it is. Use the same lens setting in both (`lens=none` here, `--lens none` in Burhan), and do not run the lens twice on one question.
 
 ## The seven steps
 
@@ -111,7 +128,7 @@ For an unlisted or mixed situation, the method uses Guided as a safe default, bo
 | 7. Tell and review | Is it true and clear, and what did we learn? | R33–R38 |
 | Generalise | When does a lesson transfer to a new case? | R39–R40 |
 
-Read the [complete authored rules](skills/generic-deep-thinking/references/rules-40.md) before citing a numbered rule. Their wording and the [Basis](skills/generic-deep-thinking/references/basis.md) are preservation-hash checked.
+Read the [complete authored rules](skills/generic-deep-thinking/references/rules-40.md) before citing a numbered rule. Their wording and the [Basis](skills/generic-deep-thinking/references/basis.md) are preservation-hash checked. [Six rules in hard cases](skills/generic-deep-thinking/references/rule-application.md) covers emergencies, irreversible actions, shared sources, conflicting interests, experiments and private data.
 
 ## Commands
 
@@ -163,7 +180,7 @@ Offline checks cover frontmatter, reference links, R1–R40 order, Basis coverag
 
 ## Source and safety boundaries
 
-- The operating method is religion-neutral; sources stay in the Basis.
+- The method comes from religious sources and says so. A bounded Quranic lens is on by default in research, and `lens=none` turns it off. Source detail stays in the Basis.
 - Open linked pages before making exact scripture, translation, hadith-grade, or similar source claims.
 - Show QuranEnc.com and HadeethEnc.com text word for word with its credit, and label the assistant's own words. See [NOTICE.md](NOTICE.md).
 - Give no binding religious, medical, legal, or financial ruling; identify the appropriate qualified decision-maker.
