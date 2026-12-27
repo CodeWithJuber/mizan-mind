@@ -128,16 +128,76 @@ def skill_files(folder):
     return [folder / "SKILL.md", *(folder / "references" / name for name in REFERENCE_NAMES)]
 
 
+def block_scalar(style, strip, lines):
+    """Take the indented lines of a | or > value off the front of lines."""
+    body = []
+    while lines and (not lines[0].strip() or lines[0].startswith(" ")):
+        body.append(lines.pop(0))
+    while body and not body[-1]:
+        body.pop()
+    indent = len(body[0]) - len(body[0].lstrip(" ")) if body else 0
+    if not indent or any(line and (not line.startswith(" " * indent) or line != line.rstrip()) for line in body):
+        raise ValueError("frontmatter: a block value is empty, badly indented or has trailing spaces")
+    body = [line[indent:] for line in body]
+    text = "\n".join(body)
+    if style == ">":
+        if any(line.startswith(" ") for line in body):
+            raise ValueError("frontmatter: extra indentation in a folded value is not supported")
+        text = re.sub(r"\n+", lambda run: "\n" * (len(run[0]) - 1) or " ", text)
+    return text if strip else text + "\n"
+
+
+def scalar(value, lines):
+    block = re.fullmatch(r"([|>])(-?)", value)
+    if block:
+        return block_scalar(block[1], block[2], lines)
+    if value.startswith('"'):
+        return json.loads(value)
+    if value.startswith("'"):
+        if not re.fullmatch(r"'(?:[^']|'')*'", value):
+            raise ValueError(f"frontmatter: bad quoting: {value}")
+        return value[1:-1].replace("''", "'")
+    if re.match(r"[\[\]{}&*!|>%@`,#]|[-?:](\s|$)", value) or re.search(r":(\s|$)|\s#", value):
+        raise ValueError(f"frontmatter: quote this value or use a block: {value}")
+    return value
+
+
 def frontmatter(text):
+    """Read the small part of YAML a skill needs. Anything else is refused, never guessed."""
     match = re.match(r"^---\n(.*?)\n---\n", text, flags=re.S)
     if not match:
         return None
     fields = {}
-    for line in match.group(1).splitlines():
-        if ":" in line:
-            key, value = line.split(":", 1)
-            fields[key.strip()] = value.strip()
+    lines = match.group(1).split("\n")
+    while lines:
+        line = lines.pop(0)
+        if not line.strip() or line.startswith("#"):
+            continue
+        entry = re.fullmatch(r"([A-Za-z][\w-]*):(?:\s+(.*))?", line)
+        if not entry or entry[1] in fields:
+            raise ValueError(f"frontmatter: unsupported or repeated line: {line}")
+        fields[entry[1]] = scalar((entry[2] or "").strip(), lines)
     return fields
+
+
+def check_frontmatter(text):
+    try:
+        fields = frontmatter(text)
+    except ValueError as exc:
+        return [f"SKILL.md: {exc}"]
+    if fields is None:
+        return ["SKILL.md: frontmatter missing"]
+    errors = []
+    if fields.get("name") != SKILL_NAME:
+        errors.append(f"SKILL.md: name must be {SKILL_NAME!r} to match its folder")
+    description = fields.get("description", "")
+    if not description.strip():
+        errors.append("SKILL.md: description missing")
+    if len(description) > 1024:
+        errors.append("SKILL.md: description longer than 1024 characters")
+    if "<" in description or ">" in description:
+        errors.append("SKILL.md: description must not contain angle brackets")
+    return errors
 
 
 def marked_body(skill_text, name, closing_marker):
@@ -260,19 +320,60 @@ def generated(skill_text):
     return outputs
 
 
-def check_tables(path, text):
-    errors = []
-    width = None
-    for number, line in enumerate(text.splitlines(), 1):
-        if line.startswith("|"):
-            cells = line.count("|")
-            if width is None:
-                width = cells
-            elif cells != width:
-                errors.append(f"{path.relative_to(ROOT)} line {number}: inconsistent table columns")
+def unfenced_lines(text):
+    """The lines of text, with fenced code blanked so that line numbers stay true."""
+    lines, fence = [], None
+    for line in text.splitlines():
+        mark = re.match(r" {0,3}(`{3,}(?=[^`]*$)|~{3,})", line)
+        if fence:
+            if mark and mark[1].startswith(fence) and not line[mark.end():].strip():
+                fence = None
+            line = ""
+        elif mark:
+            fence, line = mark[1], ""
+        lines.append(line)
+    return lines
+
+
+def table_cells(line):
+    """Split a table row. A pipe inside a code span or after a backslash stays in its cell."""
+    cells = [""]
+    for token in re.finditer(r"\\.|(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)|.", line):
+        if token[0] == "|":
+            cells.append("")
         else:
-            width = None
-    return errors
+            cells[-1] += token[0]
+    return [cell.strip() for cell in cells]
+
+
+def tables(text):
+    """Every table as a list of (line number, cells)."""
+    found, current = [], None
+    for number, line in enumerate(unfenced_lines(text), 1):
+        if not line.startswith("|"):
+            current = None
+            continue
+        if current is None:
+            current = []
+            found.append(current)
+        current.append((number, table_cells(line)))
+    return found
+
+
+def check_tables(path, text):
+    return [f"{path.relative_to(ROOT)} line {number}: inconsistent table columns"
+            for table in tables(text) for number, cells in table if len(cells) != len(table[0][1])]
+
+
+def basis_coverage(text):
+    """Rules named in the Rules column of a row whose first cell links a source."""
+    covered = set()
+    for (_, header), *rows in tables(text):
+        if "Rules" in header:
+            for _, cells in rows:
+                if len(cells) == len(header) and "](https://" in cells[1]:
+                    covered.update(int(n) for n in re.findall(r"\bR(\d+)\b", cells[header.index("Rules")]))
+    return covered
 
 
 def check_local_links(path, text):
@@ -365,21 +466,8 @@ def check_evals(errors):
 
 
 def check():
-    errors = []
     text = read(SKILL)
-    fields = frontmatter(text)
-    if fields is None:
-        errors.append("SKILL.md: frontmatter missing")
-        fields = {}
-    if fields.get("name") != SKILL_NAME:
-        errors.append(f"SKILL.md: name must be {SKILL_NAME!r} to match its folder")
-    description = fields.get("description", "")
-    if not description:
-        errors.append("SKILL.md: description missing")
-    if len(description) > 1024:
-        errors.append("SKILL.md: description longer than 1024 characters")
-    if "<" in description or ">" in description:
-        errors.append("SKILL.md: description must not contain angle brackets")
+    errors = check_frontmatter(text)
     if len(text.splitlines()) > 500:
         errors.append("SKILL.md: main skill exceeds 500 lines")
 
@@ -403,10 +491,9 @@ def check():
         duplicates = [n for n, count in Counter(defined).items() if count > 1]
         missing = sorted(set(range(1, RULE_COUNT + 1)) - set(defined))
         errors.append(f"rules must be R1 to R{RULE_COUNT} in order; missing {missing}, repeated {duplicates}")
-    backed = {int(n) for n in re.findall(r"\bR(\d+)\b", basis_text)}
-    unbacked = [n for n in range(1, RULE_COUNT + 1) if n not in backed]
+    unbacked = sorted(set(range(1, RULE_COUNT + 1)) - basis_coverage(basis_text))
     if unbacked:
-        errors.append(f"rules with no Basis coverage: {unbacked}")
+        errors.append(f"rules with no citation row in the Basis: {unbacked}")
     for path, marker, expected in (
         (rules_path, "## How to think: seven steps", RULES_SHA256),
         (basis_path, "## Basis", BASIS_SHA256),

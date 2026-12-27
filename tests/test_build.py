@@ -381,5 +381,79 @@ class ReproducibleBuildTests(CopiedTreeTests):
                 self.assertFalse([e.filename for e in entries if archive.read(e).startswith(b"#!")])
 
 
+class ParserTests(unittest.TestCase):
+    def fields(self, body):
+        return build.frontmatter(f"---\n{body}\n---\n# Title\n")
+
+    def table_errors(self, text):
+        return build.check_tables(build.SKILL, text)
+
+    def test_frontmatter_reads_quoted_and_block_values(self):
+        self.assertEqual(self.fields("# note\nname: a-b\ndescription: One; two."),
+                         {"name": "a-b", "description": "One; two."})
+        self.assertEqual(self.fields('name: "a: \\"b\\""')["name"], 'a: "b"')
+        self.assertEqual(self.fields("name: 'it''s: fine'")["name"], "it's: fine")
+        self.assertEqual(self.fields("description: >-\n  One line\n  goes on.\n\n  New part.\nname: x"),
+                         {"description": "One line goes on.\nNew part.", "name": "x"})
+        self.assertEqual(self.fields("description: |\n  One: a\n    two\n\n  three")["description"],
+                         "One: a\n  two\n\nthree\n")
+        self.assertIsNone(build.frontmatter("# No frontmatter\n"))
+
+    def test_frontmatter_refuses_what_it_cannot_read(self):
+        for body in ("name", " name: x", "name:x", "name: x\nname: y", 'name: "open', "name: 'a'b'",
+                     'name: "a" b', "description: one\n  two", "metadata:\n  version: 1", "list:\n- a",
+                     "name: [a, b]", "name: {a: b}", "name: &a b", "name: *a", "name: !tag b",
+                     "description: a: b", "description: a #b", "description: |+\n  a", "description: >2\n  a",
+                     "description: >\n  a\n    b", "description: |\n    a\n  b", "description: |", "name: @a"):
+            with self.subTest(body), self.assertRaises(ValueError):
+                self.fields(body)
+
+    def test_check_measures_the_real_description(self):
+        for body in ('"' + "a" * 1025 + '"', ">-\n  " + "a " * 520, '"<b>"', '""'):
+            text = f"---\nname: {build.SKILL_NAME}\ndescription: {body}\n---\n"
+            self.assertTrue(build.check_frontmatter(text), body[:20])
+        self.assertTrue(build.check_frontmatter("---\nname: other\ndescription: x\n---\n"))
+        self.assertTrue(build.check_frontmatter("---\nname: [x]\n---\n"))
+        self.assertEqual(build.check_frontmatter(build.read(build.SKILL)), [])
+
+    def test_table_check_ignores_pipes_that_do_not_split_cells(self):
+        for text in ("| a | b |\n| --- | --- |\n| `x | y` | 1 |",
+                     "| a | b |\n| --- | --- |\n| ``x | ` y`` | 1 |",
+                     "| a | b |\n| --- | --- |\n| x \\| y | 1 |",
+                     "```\n| a |\n| b | c |\n```",
+                     "~~~~ text\n| a |\n~~~\n| b | c |\n~~~~",
+                     "| a |\n```\n| b | c |\n```\n| d | e |"):
+            with self.subTest(text):
+                self.assertEqual(self.table_errors(text), [])
+
+    def test_table_check_still_finds_broken_rows(self):
+        for text, line in (("| a | b |\n| --- | --- |\n| x |", 3),
+                           ("| a | b |\n| --- | --- |\n| ` | 1 | 2 |", 3),
+                           ("| a | b |\n| --- | --- |\n| \\` | ` | 2 |", 3),
+                           ("```\ncode\n```\n| a |\n| b | c |", 5)):
+            with self.subTest(text):
+                errors = self.table_errors(text)
+                self.assertEqual(len(errors), 1)
+                self.assertIn(f"line {line}:", errors[0])
+
+    def test_basis_coverage_needs_a_citation_row(self):
+        head = "| Ref | Meaning | Rules |\n| --- | --- | --- |\n"
+        row = "| [1:1](https://example.org/1) | text | {} |\n"
+        self.assertEqual(build.basis_coverage(head + row.format("R1, R12")), {1, 12})
+        for text in ("R12 is mentioned here.",
+                     head + "| [1:1](https://example.org/1) | about R12 | R1 |",
+                     head + "| no link | text | R12 |",
+                     "```\n" + head + row.format("R12") + "```\n",
+                     "| Ref | Meaning |\n| --- | --- |\n| [1:1](https://example.org/1) | R12 |"):
+            with self.subTest(text):
+                self.assertNotIn(12, build.basis_coverage(text))
+
+    def test_every_rule_has_a_citation_row(self):
+        basis = build.read(build.REFS / "basis.md")
+        self.assertEqual(build.basis_coverage(basis), set(range(1, build.RULE_COUNT + 1)))
+        rows = [line for line in basis.splitlines() if not (line.startswith("| [") and "R25" in line)]
+        self.assertNotIn(25, build.basis_coverage("\n".join(rows) + "\nR25 is still mentioned."))
+
+
 if __name__ == "__main__":
     unittest.main()
