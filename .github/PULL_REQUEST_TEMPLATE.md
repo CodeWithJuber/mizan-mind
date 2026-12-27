@@ -17,13 +17,13 @@
 ## Method and source integrity
 
 - [ ] Canonical files were edited; generated prompts, adapters, and Codex mirrors were not edited by hand.
-- [ ] The mini source block is still within 1,500 characters after generation.
+- [ ] The mini source block is still within 1,400 characters after generation.
 - [ ] R1–R40 remain ordered and every rule has Basis coverage.
 - [ ] Any change to preserved rules or Basis wording is intentional, source-reviewed, and explains the preservation-hash update.
 - [ ] Every new or changed source links to the exact page opened; meanings and context are paraphrased accurately.
 - [ ] Hadith grades and graders match the opened page, and analogy or weak fit is labelled.
 - [ ] Each verse and hadith row has its QuranEnc or HadeethEnc credit, and none of their full texts were added as files.
-- [ ] Generic operating text stays religion-neutral and issues no religious ruling.
+- [ ] Operating text uses everyday words, states the lens default openly and issues no religious ruling.
 
 ## Scope and safety
 

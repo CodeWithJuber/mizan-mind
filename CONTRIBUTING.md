@@ -47,7 +47,7 @@ python3 scripts/build.py generate
 python3 scripts/build.py check
 ```
 
-`lite` remains an alias for `generate`. The mini prompt must remain within 1,500 characters; edit its `MINI` block in the canonical `SKILL.md`, not the generated prompt.
+`lite` remains an alias for `generate`. The mini prompt must stay within 1,400 characters, which leaves 100 free for hosts with a 1,500 limit; edit its `MINI` block in the canonical `SKILL.md`, not the generated prompt.
 
 ## Tests and packages
 
@@ -82,7 +82,7 @@ If you have a relevant official host validator or CLI, run it and record the exa
 4. **Preserve grading attribution.** Show the hadith grade and grader as the page presents them, including disagreement.
 5. **Label analogy.** Say “weak fit” when the shared cause is weak or absent.
 6. **No rulings.** The generic method does not declare things lawful or unlawful.
-7. **Keep sources separate.** The operating method remains religion-neutral; source detail belongs in Basis.
+7. **Keep sources separate.** The method comes from religious sources and says so. Source detail belongs in Basis.
 8. **Credit QuranEnc and HadeethEnc in the row.** Fill the "Exact text" column beside each verse or hadith, in the form the other rows use. Write "Not found in HadeethEnc." when a search finds no match, and do not treat that as a grade.
 9. **Keep their texts out of the repository.** Link to them. Do not commit their translations, explanations or downloads as data files. See [NOTICE.md](NOTICE.md).
 10. **Keep the version current.** Before a release, compare the translation version in the Basis with the one QuranEnc.com shows. If it changed, update every row, NOTICE.md and the preservation hash together.

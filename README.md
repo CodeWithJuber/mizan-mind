@@ -71,6 +71,7 @@ Download the explorer and open it locally to try the scenarios, change research 
 | **Cursor** | Use the Agent Plugin where supported, or the native `.cursor-plugin/` manifest and `rules/mizan-mind.mdc`. The legacy generated rule remains under `integrations/cursor/`. |
 | **GitHub Copilot / VS Code** | Copilot CLI: `copilot plugin marketplace add CodeWithJuber/mizan-mind`, then `copilot plugin install mizan-mind@mizan-mind`. On VS Code, use your version's Agent Plugins flow. `.github/plugin/marketplace.json` provides the registry; `integrations/AGENTS.md` is the text fallback. |
 | **Gemini CLI** | Install the repository as an extension using your version's documented flow. `gemini-extension.json`, `GEMINI.md`, skills, and TOML commands are included. |
+| **Kimi Code CLI** | `/plugins install https://github.com/CodeWithJuber/mizan-mind`. It reads `kimi.plugin.json`, which was written from Kimi's documentation and has not been tested on a live host. |
 | **Gemini web** | Paste lite into Gem or project instructions; attach the canonical skill folder when file references are supported. |
 | **OpenAI Codex** | The generated `.agents/skills/generic-deep-thinking/` mirror includes the skill and all references. To install elsewhere, copy that folder to your project's `.agents/skills/` or the user-level location supported by your version. |
 | **ChatGPT** | Where skill upload is available on your plan or surface, upload the skill ZIP. Otherwise use mini or lite in custom instructions. |
@@ -168,7 +169,11 @@ The reference library is pinned by commit because its own documentation describe
 The build creates:
 
 - `dist/generic-deep-thinking.zip` — canonical skill and references;
-- `dist/mizan-mind-agent-plugin.zip` — Agent Plugins manifest, skill, references, Markdown commands, license, visual guide and offline explorer.
+- `dist/mizan-mind-agent-plugin.zip` — Agent Plugins manifest, skill, references, Markdown commands, license, visual guide and offline explorer;
+- `dist/SHA256SUMS` — the hash of each package;
+- `dist/provenance.json` — version, source commit, whether the checkout had uncommitted changes, and package hashes.
+
+The same sources always give the same bytes, so anyone can rebuild a package and compare its hash.
 
 When the request is difficult, the method starts with a small example that preserves what the user needs. It checks the conclusion on the original request. For reusable workflows, verify where each input came from, the final state and the response the user was promised.
 
@@ -176,7 +181,7 @@ When the request is difficult, the method starts with a small example that prese
 
 Offline checks cover frontmatter, reference links, R1–R40 order, Basis coverage, preservation hashes, Markdown tables, manifest/version consistency, evaluation-file structure, generated drift, and package construction. Unit tests cover the same deterministic contracts and negative cases.
 
-`evals/scenarios.json` contains model-evaluation inputs for triggers, high-risk brevity, missing capabilities, prompt injection, shared-state actions, creative work, research, and unknown situations. Its status is `not_run`: JSON validation does not prove that a model routes or behaves correctly. The separate route check uses human annotations. The optional evaluation tools export four prompt conditions, collect local responses on explicit request and score complete reviewer records. A matched route or a passing software test cannot establish a reduction in model errors.
+`evals/scenarios.json` contains model-evaluation inputs for triggers, high-risk brevity, missing capabilities, prompt injection, shared-state actions, creative work, research, and unknown situations. Its status is `not_run`: JSON validation does not prove that a model routes or behaves correctly. The separate route check uses human annotations. The optional evaluation tools export six prompt conditions, collect local responses on explicit request and score complete reviewer records. A matched route or a passing software test cannot establish a reduction in model errors.
 
 ## Source and safety boundaries
 
@@ -200,15 +205,17 @@ mizan-mind/
 ├── .cursor-plugin/                     native Cursor plugin metadata
 ├── .github/plugin/marketplace.json     Copilot registry
 ├── gemini-extension.json + GEMINI.md   Gemini CLI extension
+├── kimi.plugin.json                    Kimi Code CLI manifest
 ├── commands/                           Markdown + Gemini TOML commands
 ├── prompts/                            generated lite and mini prompts
 ├── integrations/                       generated generic, Cursor, Ollama adapters
 ├── rules/                              generated native Cursor rule
 ├── docs/                               diagrams, interactive explorer, CLI and evaluation guide
 ├── examples/                           incomplete, blocked and refuted records
-├── evals/                              scenarios and manually supplied signals
+├── evals/                              scenarios, trigger prompts and manually supplied signals
 ├── scripts/mind.py                     optional route, prompt, review, evidence and replay CLI
 ├── scripts/evaluate.py + collect.py     model evaluation tools for an explicit local run
+├── experiments/                        optional model comparison: fresh questions, arms, rule-by-rule design
 ├── tests/                              deterministic unit tests
 └── scripts/build.py                    generation, checks, schema, ZIPs
 ```

@@ -101,7 +101,7 @@ AGENT_PLUGIN_FIELDS = {
     "repository", "license", "keywords", "extensions",
 }
 RULES_SHA256 = "7a76227164121054ead1f7c598705fd03d1153a84db4d949b3f43bfad8b7a166"
-BASIS_SHA256 = "fc0dc777de13d146cf081a0ab57a20f75578cdaa344755092cbe8dee4cd1448d"
+BASIS_SHA256 = "3a073813672bd67faac482bcfdc0aa60ad25ee7dd0b11cb21ee21be64f2ba71c"
 
 GENERATED_NOTE = (
     f"<!-- Generated from skills/{SKILL_NAME}/SKILL.md by scripts/build.py. "

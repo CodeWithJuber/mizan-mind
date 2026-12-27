@@ -188,11 +188,11 @@ class CollectorTests(unittest.TestCase):
             self.run_collect(resume=True)
 
     def test_prompts_that_cannot_fit_stop_the_run_or_fail(self):
-        with self.assertRaisesRegex(ValueError, r"context 10000 cannot hold full \(over \d+ tokens\)"):
-            self.run_collect(context=10000)
+        with self.assertRaisesRegex(ValueError, r"context 13000 cannot hold full \(over \d+ tokens\)"):
+            self.run_collect(context=13000)
         self.assertEqual(self.server.calls, [])
         self.assertFalse(self.path.exists())
-        self.run_collect(context=10000, overflow="fail")
+        self.run_collect(context=13000, overflow="fail")
         rows = {(r["id"], r["arm"]): r for r in self.rows()}
         full = rows["casual-greeting", "full"]
         self.assertEqual((full["status"], full["failure"], full["response"]), ("failed", "context_overflow", ""))

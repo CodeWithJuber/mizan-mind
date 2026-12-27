@@ -35,7 +35,7 @@ No version has a Git tag or a GitHub release yet. The dates on 0.1.0 and 0.2.0 a
 
 - Add an optional offline router, prompt builder, evidence checklists and research replay. Preserve workflow checks when a case also needs research.
 - Illustrate the README and guide with three WebP illustrations and eleven accessible SVG diagrams. Bundle the images with the offline explorer in the plugin archive.
-- Separate annotated route checks from a four-condition export, optional local model collection and paired scoring of reviewed responses.
+- Separate annotated route checks from a six-condition export, optional local model collection and paired scoring of reviewed responses.
 - Exercise unit tests, routing and ZIP construction in CI. Include the guide and explorer in the plugin archive. Keep the skill archive text-only.
 
 - Investigate scientific blockers as child questions, consult deep tafsir about the specific obstacle, select historical or modern methods and retest the original claim with the returned evidence.
