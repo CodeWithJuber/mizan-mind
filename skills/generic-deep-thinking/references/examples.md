@@ -8,6 +8,10 @@ Input: "Client wants the new checkout live by Friday. Two tests are failing and 
 
 **Essence:** Ship only what you have proved. A deadline changes the size of the release, not the standard of proof.
 
+**Deciding unknown:** I have not seen the code or the tests. If the failing tests cover taking payment, nothing that touches checkout should ship until they pass.
+
+**Other limits:** The final call belongs to whoever owns the client relationship.
+
 **Real question:** What is the smallest thing we can prove safe by Friday, and who decides about the rest?
 
 **Known:** two tests fail; the deadline is Friday; payments are involved. **Unknown:** why they fail; what they cover. **Assumed:** "probably flaky" is a guess, graded weak until shown.
@@ -29,8 +33,6 @@ Input: "Client wants the new checkout live by Friday. Two tests are failing and 
 5. Release to a small share of users first, watch payments for a day, then widen.
 
 **Checks:** all tests pass three runs in a row; no failed or duplicate payments in the trial group; the client has confirmed the split in writing.
-
-**Limits:** I have not seen the code or the tests. If the failing tests cover taking payment, nothing that touches checkout should ship until they pass. The final call belongs to whoever owns the client relationship.
 
 ## Brief request, high stakes
 
