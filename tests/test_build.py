@@ -455,5 +455,59 @@ class ParserTests(unittest.TestCase):
         self.assertNotIn(25, build.basis_coverage("\n".join(rows) + "\nR25 is still mentioned."))
 
 
+class ExplorerSourceTests(CopiedTreeTests):
+    PROMPTS = Path("skills/generic-deep-thinking/references/scientific-research-agent-prompts.md")
+
+    def payload(self, html):
+        return json.loads(html.split('id="examples">')[1].split("</script>")[0])
+
+    def rewrite(self, tree, change):
+        path = tree / self.PROMPTS
+        text = path.read_text(encoding="utf-8")
+        head, mark, example = text.partition("## Worked example")
+        path.write_text(head + mark + change(example), encoding="utf-8")
+
+    def test_worked_example_may_use_any_names_and_more_rows(self):
+        tree = self.copy()
+        self.rewrite(tree, lambda text: text.replace("Mina", "Zoya").replace("Ali", "Omar").replace(
+            "| Omar helps Zoya |", "| Nobody helps here | none | Nobody |\n| Omar helps Zoya |", 1))
+        code, output = self.run_build(tree, "generate")
+        self.assertEqual(code, 0, output)
+        data = self.payload((tree / "docs" / "explorer.html").read_text(encoding="utf-8"))
+        rows = data["sentences"]
+        self.assertEqual(len(rows), 4)
+        counts = [rows[i] for i in data["pairs"]["counts"]]
+        first = [rows[i] for i in data["pairs"]["first"]]
+        self.assertEqual(counts, [["Zoya helps Omar", "Zoya"], ["Omar helps Zoya", "Omar"]])
+        self.assertEqual(first, [["Omar helps Zoya", "Omar"], ["Omar is helped by Zoya", "Zoya"]])
+
+    def test_worked_example_without_a_failing_pair_is_refused(self):
+        tree = self.copy()
+        self.rewrite(tree, lambda text: text.replace("| Ali helps Mina | Ali | Ali |\n", ""))
+        self.assert_refused(tree, "generate", "worked example")
+
+    def test_all_36_angles_are_required(self):
+        tree = self.copy()
+        path = tree / "skills/generic-deep-thinking/references/research.md"
+        path.write_text(path.read_text(encoding="utf-8").replace("20° ", "25° ", 1), encoding="utf-8")
+        self.assert_refused(tree, "generate", "36 angles")
+
+    def test_each_angle_has_its_own_output(self):
+        angles = self.payload(build.make_explorer())["angles"]
+        self.assertEqual([row[0] for row in angles], list(range(10, 361, 10)))
+        self.assertEqual(angles[16][1:3], ["Assumptions", "vary two correlated factors independently"])
+        for column, name in enumerate(("prompt", "question", "evidence", "next action"), 2):
+            self.assertEqual(len({row[column] for row in angles}), 36, name)
+            self.assertTrue(all(row[column].strip() for row in angles), name)
+
+    def test_page_keeps_its_policy_and_safe_writes(self):
+        html = build.make_explorer()
+        self.assertIn("default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'", html)
+        for word in ("innerHTML", "outerHTML", "insertAdjacentHTML", "document.write", "http://", "https://",
+                     "fetch(", "url(", "@import", " src="):
+            self.assertNotIn(word, html)
+        self.assertIn(":focus-visible", html)
+
+
 if __name__ == "__main__":
     unittest.main()

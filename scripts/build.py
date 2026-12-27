@@ -282,23 +282,39 @@ def make_modelfile(skill_text):
     )
 
 
+def failing_pair(rows, visible):
+    """Two rows that look the same to a shortcut but need different answers."""
+    for i, (first, answer) in enumerate(rows):
+        for j, (second, other) in enumerate(rows[i + 1:], i + 1):
+            if visible(first) == visible(second) and answer != other:
+                return [i, j]
+    raise ValueError("the worked example needs two inputs that defeat each language shortcut")
+
+
 def make_explorer():
+    template = read(ROOT / "scripts" / "explorer.html.in")
     cases = [{"id": c["id"], "prompt": c["prompt"], "plan": plan}
              for c, plan in evaluate.annotated_routes()]
     events = json.loads(read(ROOT / "examples" / "research.json"))
     stages = [{"event": event, "state": evaluate.mind.replay(events[:i])}
               for i, event in enumerate(events, start=1)]
-    research = read(REFS / "research.md")
-    lines = (line for line in research.splitlines() if line.startswith("|"))
-    angles = [(int(n), text.strip()) for line in lines
-              for n, text in re.findall(r"(\d+)° ([^·|]+)", line)]
-    example = read(REFS / "scientific-research-agent-prompts.md").split("## Worked example")[-1]
-    sentences = re.findall(r"^\| ((?:Mina|Ali) [^|]+) \| (Mina|Ali) \|", example, re.M)
-    if len(sentences) != 3 or len(angles) != 36:
-        raise ValueError("review the worked example and research angle list")
-    payload = dict(cases=cases, stages=stages, angles=angles, sentences=sentences)
+    prompts = [(int(n), cells[1], text.strip()) for table in tables(read(REFS / "research.md"))
+               for _, cells in table if len(cells) > 3
+               for n, text in re.findall(r"(\d+)° ([^·]+)", cells[2])]
+    guide = json.loads(template.split('id="guide">', 1)[1].split("</script>", 1)[0])
+    if [n for n, *_ in prompts] != list(range(10, 361, 10)) or [int(n) for n in guide] != [n for n, *_ in prompts]:
+        raise ValueError("research.md and the explorer guide must both list the 36 angles from 10 to 360 in order")
+    angles = [[n, family, text, *guide[str(n)]] for n, family, text in prompts]
+    example = tables(read(REFS / "scientific-research-agent-prompts.md").partition("## Worked example")[2])
+    if not example:
+        raise ValueError("the worked example table is missing")
+    sentences = [cells[1:3] for _, cells in example[0][2:]]
+    pairs = {"counts": failing_pair(sentences, lambda text: sorted(text.lower().split())),
+             "first": failing_pair(sentences, lambda text: text.split()[0])}
+    payload = dict(cases=cases, stages=stages, angles=angles, sentences=sentences, pairs=pairs)
     data = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-    return read(ROOT / "scripts" / "explorer.html.in").replace("__MIZAN_DATA__", data)
+    page = re.sub(r'<script type="application/json" id="guide">.*?</script>\n', "", template, flags=re.S)
+    return page.replace("__MIZAN_DATA__", data)
 
 
 def generated(skill_text):
