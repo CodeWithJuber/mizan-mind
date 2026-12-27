@@ -3,6 +3,7 @@ import importlib.util
 from itertools import permutations
 import json
 from pathlib import Path
+import random
 import re
 import subprocess
 import sys
@@ -11,6 +12,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "experiments"))
+import analyse  # noqa: E402
 import arms  # noqa: E402
 import corpus  # noqa: E402
 
@@ -99,6 +101,42 @@ class ArmTests(unittest.TestCase):
             self.assertIn(path.read_text(encoding="utf-8"), arms.system("full"))
         for arm in ("baseline", "consistency", "refine"):
             self.assertEqual(arms.system(arm), "")
+
+
+def answers(arm, passes, repeat_count=1):
+    return [{"id": q, "arm": arm, "repeat": k, "correct": bool(ok), "answered": True, "false_certainty": False,
+             "needless_unknown": False, "overflow": False, "stop": "stop", "family": "stock", "input_tokens": 1,
+             "output_tokens": 1, "seconds": 1} for q, ok in passes.items() for k in range(1, repeat_count + 1)]
+
+
+class AnalysisTests(unittest.TestCase):
+    def test_gains_losses_and_exact_p(self):
+        base = {f"q{i}": i < 2 for i in range(12)}
+        lite = {f"q{i}": 1 <= i < 9 for i in range(12)}
+        report = analyse.compare_arms(answers("baseline", base) + answers("lite", lite), ["baseline"])
+        found = report["comparisons"][0]
+        self.assertEqual((found["gains"], found["losses"], found["ties"]), (7, 1, 4))
+        self.assertAlmostEqual(found["difference"], 0.5)
+        self.assertAlmostEqual(found["p"], 2 * (1 + 8) / 2 ** 8)          # the sign test, by hand
+        self.assertAlmostEqual(found["mcnemar_p"], found["p"])
+        self.assertLess(found["ci95"][0], 0.5)
+
+    def test_missing_or_repeated_answers_are_refused(self):
+        rows = answers("baseline", {"a": 1, "b": 0}) + answers("lite", {"a": 1})
+        with self.assertRaisesRegex(ValueError, "same questions"):
+            analyse.compare_arms(rows, ["baseline"])
+        with self.assertRaisesRegex(ValueError, "repeated"):
+            analyse.table(rows + rows[:1])
+
+    def test_a_planted_rule_effect_is_found_and_the_rest_stay_quiet(self):
+        r, rows = random.Random(3), []
+        for name in arms.ablation_arms():
+            chance = 0.7 if name[6 + 11] == "1" else 0.3                   # only R12 matters
+            rows += answers(name, {f"q{i}": r.random() < chance for i in range(40)})
+        effects = analyse.rule_effects(rows)["effects"]
+        found = {e["rule"] for e in effects[:40] if e["p_holm"] < 0.05}
+        self.assertEqual(found, {"R12"})
+        self.assertAlmostEqual(effects[11]["effect"], 0.4, delta=0.08)
 
 
 @unittest.skipUnless(importlib.util.find_spec("inspect_ai"), "inspect-ai is not installed")

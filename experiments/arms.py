@@ -1,4 +1,5 @@
 """What each arm tells the model, and the rule-by-rule design. Standard library only."""
+from functools import lru_cache
 from pathlib import Path
 import re
 import sys
@@ -30,13 +31,18 @@ def system(arm):
     if arm.startswith("rules:"):
         kept = [text for flag, text in zip(arm[6:], rules().values(), strict=True) if flag == "1"]
         return RULES_HEADER + "\n".join(kept) if kept else ""
-    if arm in ("baseline", "consistency", "refine"):
+    if arm in ("consistency", "refine"):
         return ""
-    if arm == "mini":
-        return (ROOT / "prompts" / "mizan-mind-mini.md").read_text(encoding="utf-8")
     if arm == "progressive":
         return (SKILL / "SKILL.md").read_text(encoding="utf-8")
-    return evaluate.prompts()["full_context" if arm == "full" else arm]
+    return published()[arm]
+
+
+@lru_cache
+def published():
+    """The texts scripts/evaluate.py tests, so both tools always measure the same prompts."""
+    signals = next(iter(evaluate.annotations()[1].values()))      # only its progressive arm depends on them
+    return evaluate.systems(signals)
 
 
 def rules():
