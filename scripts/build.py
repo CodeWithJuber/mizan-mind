@@ -11,9 +11,14 @@ requires jsonschema and network access to the pinned Agent Plugins 1.0.0 schema.
 """
 
 import hashlib
+import io
 import json
+import os
 import re
+import shutil
+import stat
 import sys
+import tempfile
 import zipfile
 from collections import Counter
 from pathlib import Path
@@ -38,6 +43,19 @@ REFERENCE_NAMES = (
     "research-failure-loop.md",
     "examples.md",
     "basis.md",
+)
+COMMANDS_DIR = ROOT / "commands"
+COMMAND_NAMES = ("mizan-quick", "mizan-research", "mizan-steps", "mizan-workflow")
+GUIDE_ASSETS_DIR = ROOT / "assets" / "guide"
+GUIDE_ASSET_NAMES = (
+    "angles.svg", "architecture.svg", "evidence.webp", "helper.svg", "method.webp",
+    "overview.svg", "principle.svg", "research.webp", "retest.svg", "retry.svg",
+    "routing.svg", "seven-steps.svg", "source-checks.svg", "specialists.svg",
+)
+PLUGIN_FILES = (
+    "plugin.json", "LICENSE", "NOTICE.md", "README.md", "CHANGELOG.md",
+    "docs/visual-guide.md", "docs/explorer.html", "docs/offline-tools.md",
+    "assets/social-preview.png",
 )
 LITE = ROOT / "prompts" / "mizan-mind-lite.md"
 MINI = ROOT / "prompts" / "mizan-mind-mini.md"
@@ -80,6 +98,34 @@ WHEN_TO_USE = (
 
 def read(path):
     return path.read_text(encoding="utf-8")
+
+
+def refuse_links(path):
+    """ROOT is resolved, so any difference means a symlink or an escape on the way."""
+    if os.path.realpath(path) != str(path):
+        raise ValueError(f"symlink or path outside the repository refused: {path}")
+
+
+def plain_file(path):
+    refuse_links(path)
+    if not path.is_file():
+        raise ValueError(f"missing or not a regular file: {path.relative_to(ROOT)}")
+    return path
+
+
+def exact_files(folder, expected):
+    """Return the expected files, or refuse the folder if anything is extra, missing or linked."""
+    found = {path for path in folder.rglob("*") if path.is_symlink() or not path.is_dir()}
+    problems = [f"{label} {', '.join(sorted(path.relative_to(ROOT).as_posix() for path in paths))}"
+                for label, paths in (("unlisted", found - set(expected)), ("missing", set(expected) - found))
+                if paths]
+    if problems:
+        raise ValueError(f"{folder.relative_to(ROOT)} does not match its file list: {'; '.join(problems)}")
+    return [plain_file(path) for path in expected]
+
+
+def skill_files(folder):
+    return [folder / "SKILL.md", *(folder / "references" / name for name in REFERENCE_NAMES)]
 
 
 def frontmatter(text):
@@ -337,9 +383,11 @@ def check():
     if len(text.splitlines()) > 500:
         errors.append("SKILL.md: main skill exceeds 500 lines")
 
-    for name in REFERENCE_NAMES:
-        if not (REFS / name).is_file():
-            errors.append(f"missing reference: references/{name}")
+    for kind in ("skill", "plugin"):
+        try:
+            package_files(kind)
+        except ValueError as exc:
+            errors.append(f"{kind} package: {exc}")
     try:
         portable_body(text)
         mini_body(text)
@@ -392,15 +440,25 @@ def check():
 
     try:
         outputs = generated(text)
-    except ValueError as exc:
+    except (OSError, ValueError) as exc:
         errors.append(str(exc))
         outputs = {}
     for path, content in outputs.items():
         name = path.relative_to(ROOT)
         if not path.exists():
             errors.append(f"{name} missing: run python3 scripts/build.py generate")
-        elif read(path) != content:
+            continue
+        try:
+            stale = read(plain_file(path)) != content
+        except ValueError as exc:
+            errors.append(str(exc))
+            continue
+        if stale:
             errors.append(f"{name} is out of date: run python3 scripts/build.py generate")
+    try:
+        exact_files(CODEX_SKILL_DIR, skill_files(CODEX_SKILL_DIR))
+    except ValueError as exc:
+        errors.append(f"{exc}: run python3 scripts/build.py generate")
     if MINI.exists() and len(read(MINI).strip()) > MINI_LIMIT:
         errors.append(f"mini prompt must stay within {MINI_LIMIT} characters")
 
@@ -424,46 +482,92 @@ def check():
     return 0
 
 
+def replace_file(path, data):
+    """Swap in the whole file. An existing symlink is replaced, never followed."""
+    staged = path.with_name(path.name + ".tmp")
+    staged.unlink(missing_ok=True)
+    with staged.open("xb") as stream:
+        stream.write(data)
+    os.replace(staged, path)
+
+
+def replace_mirror(files):
+    """Build the whole mirror beside the old one, then swap, so no old file is left over."""
+    parent = CODEX_SKILL_DIR.parent
+    parent.mkdir(parents=True, exist_ok=True)
+    refuse_links(CODEX_SKILL_DIR)
+    staging = Path(tempfile.mkdtemp(prefix=f".{SKILL_NAME}-", dir=parent))
+    try:
+        fresh = staging / "new"
+        for path, content in files.items():
+            target = fresh / path.relative_to(CODEX_SKILL_DIR)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(content.encode())
+        if CODEX_SKILL_DIR.exists():
+            CODEX_SKILL_DIR.rename(staging / "old")
+        fresh.rename(CODEX_SKILL_DIR)
+    finally:
+        shutil.rmtree(staging)
+
+
 def generate():
-    for path, content in generated(read(SKILL)).items():
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(content, encoding="utf-8")
+    package_files("skill")
+    outputs = generated(read(SKILL))
+    mirror = {path: content for path, content in outputs.items() if CODEX_SKILL_DIR in path.parents}
+    replace_mirror(mirror)
+    for path, content in outputs.items():
+        if path not in mirror:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            refuse_links(path.parent)
+            replace_file(path, content.encode())
         print(f"Wrote {path.relative_to(ROOT)}")
     return 0
 
 
 def package_files(kind):
-    if kind == "skill":
-        return [
-            (path, Path(SKILL_NAME) / path.relative_to(SKILL_DIR))
-            for path in sorted(SKILL_DIR.rglob("*")) if path.is_file()
-        ]
-    files = [ROOT / "plugin.json", ROOT / "LICENSE", ROOT / "NOTICE.md", ROOT / "README.md", ROOT / "CHANGELOG.md"]
-    files += [path for path in sorted(SKILL_DIR.rglob("*")) if path.is_file()]
-    files += [path for path in sorted((ROOT / "commands").glob("*.md")) if path.is_file()]
-    files += [ROOT / "docs" / "visual-guide.md", ROOT / "docs" / "explorer.html",
-              ROOT / "docs" / "offline-tools.md", ROOT / "assets" / "social-preview.png"]
-    guide_assets = ROOT / "assets" / "guide"
-    for pattern in ("*.svg", "*.webp"):
-        files += [path for path in sorted(guide_assets.glob(pattern)) if path.is_file()]
-    return [(path, path.relative_to(ROOT)) for path in files]
+    files = exact_files(SKILL_DIR, skill_files(SKILL_DIR))
+    base = SKILL_DIR.parent
+    if kind == "plugin":
+        base = ROOT
+        commands = exact_files(COMMANDS_DIR, [COMMANDS_DIR / f"{name}{suffix}"
+                                              for name in COMMAND_NAMES for suffix in (".md", ".toml")])
+        files += [path for path in commands if path.suffix == ".md"]
+        files += exact_files(GUIDE_ASSETS_DIR, [GUIDE_ASSETS_DIR / name for name in GUIDE_ASSET_NAMES])
+        files += [plain_file(ROOT / name) for name in PLUGIN_FILES]
+    return sorted(((path, path.relative_to(base)) for path in files), key=lambda item: item[1].as_posix())
+
+
+def check_members(names):
+    for name in names:
+        if not re.fullmatch(r"[\w.-]+(/[\w.-]+)*", name, flags=re.A) or {".", ".."} & set(name.split("/")):
+            raise ValueError(f"unsafe ZIP member: {name!r}")
+    if len({name.casefold() for name in names}) != len(names):
+        raise ValueError("ZIP members collide")
+
+
+def zip_bytes(members):
+    """Pack {name: content} so the bytes depend on nothing else.
+
+    Entries are stored because deflate output differs between zlib builds.
+    Mode 0644 fits every file while no package ships a script.
+    """
+    check_members(members)
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w", zipfile.ZIP_STORED) as archive:
+        for name in sorted(members):
+            entry = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+            entry.create_system = 3
+            entry.external_attr = (stat.S_IFREG | 0o644) << 16
+            archive.writestr(entry, members[name])
+    with zipfile.ZipFile(buffer) as archive:
+        if {name: archive.read(name) for name in archive.namelist()} != members:
+            raise ValueError("the ZIP does not hold the files it was given")
+    return buffer.getvalue()
 
 
 def build_one_zip(kind, target):
-    with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as archive:
-        for path, member in package_files(kind):
-            member_text = member.as_posix()
-            if member.is_absolute() or ".." in member.parts or member_text.startswith("/"):
-                raise ValueError(f"unsafe ZIP member: {member}")
-            archive.write(path, member_text)
-    with zipfile.ZipFile(target) as archive:
-        if archive.testzip() is not None:
-            raise ValueError(f"corrupt ZIP member in {target}")
-        names = archive.namelist()
-        required = f"{SKILL_NAME}/SKILL.md" if kind == "skill" else "plugin.json"
-        skill_entry = f"{SKILL_NAME}/SKILL.md" if kind == "skill" else f"skills/{SKILL_NAME}/SKILL.md"
-        if required not in names or skill_entry not in names:
-            raise ValueError(f"required entry missing from {target}: {skill_entry}")
+    replace_file(target, zip_bytes({member.as_posix(): path.read_bytes()
+                                    for path, member in package_files(kind)}))
     try:
         display = target.relative_to(ROOT)
     except ValueError:
@@ -474,6 +578,7 @@ def build_one_zip(kind, target):
 def build_zip():
     dist = ROOT / "dist"
     dist.mkdir(exist_ok=True)
+    refuse_links(dist)
     build_one_zip("skill", dist / f"{SKILL_NAME}.zip")
     build_one_zip("plugin", dist / "mizan-mind-agent-plugin.zip")
     return 0
@@ -504,7 +609,11 @@ def main():
     if len(sys.argv) != 2 or sys.argv[1] not in commands:
         print(__doc__)
         return 2
-    return commands[sys.argv[1]]()
+    try:
+        return commands[sys.argv[1]]()
+    except (OSError, ValueError) as exc:
+        print(f"Refused: {exc}", file=sys.stderr)
+        return 1
 
 
 if __name__ == "__main__":

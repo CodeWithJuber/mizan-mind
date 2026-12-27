@@ -3,7 +3,11 @@ import hashlib
 import importlib.util
 import io
 import json
+import os
 import re
+import shutil
+import subprocess
+import sys
 import tempfile
 import tomllib
 import unittest
@@ -206,6 +210,175 @@ class BuildContractTests(unittest.TestCase):
         self.assertEqual(first, second)
         for path, content in first.items():
             self.assertEqual(build.read(path), content, path)
+
+
+class CopiedTreeTests(unittest.TestCase):
+    """Run the real command line on a throwaway copy, so each attack is end to end."""
+
+    SECRET = "SYNTHETIC_OUTSIDE_SECRET"
+
+    def copy(self):
+        base = Path(tempfile.mkdtemp()).resolve()
+        self.addCleanup(shutil.rmtree, base)
+        tree = base / "tree"
+        shutil.copytree(ROOT, tree, symlinks=True,
+                        ignore=shutil.ignore_patterns(".git", "dist", "__pycache__"))
+        (base / "secret.md").write_text(self.SECRET, encoding="utf-8")
+        return tree
+
+    def run_build(self, tree, *command):
+        done = subprocess.run([sys.executable, str(tree / "scripts" / "build.py"), *command],
+                              capture_output=True, text=True, cwd=tree)
+        return done.returncode, done.stdout + done.stderr
+
+    def assert_refused(self, tree, command, *words):
+        code, output = self.run_build(tree, command)
+        self.assertEqual(code, 1, f"{command}: {output}")
+        self.assertNotIn("Traceback", output)
+        for word in words:
+            self.assertIn(word, output)
+
+
+class PackagingAttackTests(CopiedTreeTests):
+    REFERENCES = Path("skills/generic-deep-thinking/references")
+    MIRROR = Path(".agents/skills/generic-deep-thinking")
+
+    def assert_nothing_packaged(self, tree):
+        self.assertEqual([path for path in (tree / "dist").glob("*.zip")], [])
+
+    def test_symlink_to_an_outside_file_is_never_packaged(self):
+        for name in ("extra.md", "basis.md"):
+            with self.subTest(name):
+                tree = self.copy()
+                link = tree / self.REFERENCES / name
+                link.unlink(missing_ok=True)
+                link.symlink_to(tree.parent / "secret.md")
+                for command in ("generate", "check", "zip"):
+                    self.assert_refused(tree, command, name)
+                self.assert_nothing_packaged(tree)
+                self.assertNotIn(self.SECRET, "".join(
+                    path.read_text(encoding="utf-8") for path in (tree / self.MIRROR).rglob("*.md")))
+
+    def test_symlinked_folder_is_refused_even_when_it_stays_inside(self):
+        tree = self.copy()
+        folder = tree / self.REFERENCES
+        folder.rename(tree / "moved")
+        folder.symlink_to(tree / "moved", target_is_directory=True)
+        for command in ("generate", "check", "zip"):
+            self.assert_refused(tree, command, "references")
+        self.assert_nothing_packaged(tree)
+
+    def test_plugin_package_has_the_same_protection(self):
+        for name, link in (("commands/extra.md", False), ("assets/guide/extra.svg", False),
+                           ("commands/mizan-quick.md", True), ("assets/guide/angles.svg", True),
+                           ("README.md", True), ("assets/social-preview.png", True)):
+            with self.subTest(name):
+                tree = self.copy()
+                target = tree / name
+                if link:
+                    target.unlink()
+                    target.symlink_to(tree.parent / "secret.md")
+                else:
+                    target.write_text("unlisted", encoding="utf-8")
+                self.assert_refused(tree, "check", Path(name).name)
+                self.assert_refused(tree, "zip", Path(name).name)
+                self.assertFalse((tree / "dist" / "mizan-mind-agent-plugin.zip").exists())
+
+    def test_unlisted_canonical_file_stops_every_command(self):
+        for name in ("references/draft.md", ".hidden", "scripts/run.sh"):
+            with self.subTest(name):
+                tree = self.copy()
+                extra = tree / "skills" / "generic-deep-thinking" / name
+                extra.parent.mkdir(exist_ok=True)
+                extra.write_text("unlisted", encoding="utf-8")
+                for command in ("generate", "check", "zip"):
+                    self.assert_refused(tree, command, extra.name)
+                self.assert_nothing_packaged(tree)
+
+    def test_missing_canonical_file_stops_every_command(self):
+        tree = self.copy()
+        (tree / self.REFERENCES / "examples.md").unlink()
+        for command in ("generate", "check", "zip"):
+            self.assert_refused(tree, command, "examples.md")
+        self.assert_nothing_packaged(tree)
+
+    def test_stale_mirror_file_fails_check_and_does_not_survive_generate(self):
+        tree = self.copy()
+        for name in ("references/retired.md", "old/notes.md"):
+            stale = tree / self.MIRROR / name
+            stale.parent.mkdir(exist_ok=True)
+            stale.write_text("stale", encoding="utf-8")
+        self.assert_refused(tree, "check", "retired.md", "notes.md")
+        self.assertEqual(self.run_build(tree, "generate")[0], 0)
+        files = {path.relative_to(tree / self.MIRROR).as_posix()
+                 for path in (tree / self.MIRROR).rglob("*") if not path.is_dir()}
+        self.assertEqual(files, {"SKILL.md", *(f"references/{name}" for name in build.REFERENCE_NAMES)})
+        self.assertEqual([path.name for path in (tree / self.MIRROR).parent.iterdir()], [self.MIRROR.name])
+        code, output = self.run_build(tree, "check")
+        self.assertEqual(code, 0, output)
+
+    def test_generated_output_is_not_written_through_a_symlink(self):
+        tree = self.copy()
+        outside = tree.parent / "secret.md"
+        prompt = tree / "prompts" / "mizan-mind-lite.md"
+        prompt.unlink()
+        prompt.symlink_to(outside)
+        self.assert_refused(tree, "check", "mizan-mind-lite.md")
+        self.assertEqual(self.run_build(tree, "generate")[0], 0)
+        self.assertEqual(outside.read_text(encoding="utf-8"), self.SECRET)
+        self.assertFalse(prompt.is_symlink())
+        mirror = tree / self.MIRROR
+        shutil.rmtree(mirror)
+        (tree.parent / "elsewhere").mkdir()
+        mirror.symlink_to(tree.parent / "elsewhere", target_is_directory=True)
+        self.assert_refused(tree, "generate", "generic-deep-thinking")
+        self.assertEqual(list((tree.parent / "elsewhere").iterdir()), [])
+
+    def test_unsafe_zip_entry_names_are_refused(self):
+        for name in ("/etc/passwd", "../up.md", "a/../b.md", "a/./b.md", "a//b.md", "C:/x.md",
+                     "a\\b.md", "", "a/", "new\nline.md", "caf\u00e9.md", ".."):
+            with self.subTest(name), self.assertRaises(ValueError):
+                build.check_members([name])
+        with self.assertRaises(ValueError):
+            build.check_members(["README.md", "readme.md"])
+        build.check_members(["plugin.json", "skills/generic-deep-thinking/SKILL.md"])
+
+
+class ReproducibleBuildTests(CopiedTreeTests):
+    ZIPS = ("generic-deep-thinking.zip", "mizan-mind-agent-plugin.zip")
+
+    def digests(self, tree):
+        code, output = self.run_build(tree, "zip")
+        self.assertEqual(code, 0, output)
+        return {name: hashlib.sha256((tree / "dist" / name).read_bytes()).hexdigest() for name in self.ZIPS}
+
+    def test_times_and_modes_do_not_change_the_zip_bytes(self):
+        first, second = self.copy(), self.copy()
+        for number, path in enumerate(sorted(second.rglob("*"))):
+            if path.is_file():
+                path.chmod(0o755 if number % 2 else 0o600)
+                os.utime(path, (1_000_000_000 + number * 60,) * 2)
+        self.assertEqual(self.digests(first), self.digests(second))
+
+    def test_repeated_builds_give_the_same_bytes(self):
+        tree = self.copy()
+        first = self.digests(tree)
+        self.assertEqual(first, self.digests(tree))
+        shutil.rmtree(tree / "dist")
+        self.assertEqual(first, self.digests(tree))
+
+    def test_entries_are_sorted_regular_files_with_one_time_and_mode(self):
+        tree = self.copy()
+        self.digests(tree)
+        for name in self.ZIPS:
+            with zipfile.ZipFile(tree / "dist" / name) as archive:
+                entries = archive.infolist()
+                self.assertEqual([e.filename for e in entries], sorted(e.filename for e in entries))
+                self.assertEqual({e.date_time for e in entries}, {(1980, 1, 1, 0, 0, 0)})
+                self.assertEqual({e.external_attr >> 16 for e in entries}, {0o100644})
+                self.assertEqual({e.create_system for e in entries}, {3})
+                # Mode 0644 fits only while no package ships a script.
+                self.assertFalse([e.filename for e in entries if archive.read(e).startswith(b"#!")])
 
 
 if __name__ == "__main__":
