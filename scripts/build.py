@@ -37,6 +37,7 @@ SKILL = SKILL_DIR / "SKILL.md"
 REFS = SKILL_DIR / "references"
 REFERENCE_NAMES = (
     "rules-40.md",
+    "rule-application.md",
     "routing.md",
     "situations.md",
     "workflows.md",
