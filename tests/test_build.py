@@ -63,7 +63,7 @@ class BuildContractTests(unittest.TestCase):
         self.assertIn(f"version {versions.pop()}", build.read(ROOT / "NOTICE.md"))
         for row in hadith_rows:
             self.assertRegex(row, r"(https://hadeethenc\.com/(?:en|ar)/browse/hadith/\d+\).*Source: HadeethEnc\.com"
-                                  r"|Not found in HadeethEnc\.) \|$")
+                                  r"|No exact HadeethEnc match found\.) \|$")
         self.assertIn(ROOT / "NOTICE.md", [path for path, _ in build.package_files("plugin")])
 
     def test_portable_adapters_share_one_body(self):

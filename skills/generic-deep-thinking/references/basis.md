@@ -1,10 +1,10 @@
 # Sourced Basis
 
-The Basis below is preserved from the original monolithic skill. In December 2026 an "Exact text" column was added to its first two tables, and no other wording changed. Meanings are this project's own paraphrases, written from the page linked under "Ref". They are not the words of QuranEnc.com or HadeethEnc.com. Open the linked source before making an exact claim.
+The Basis below comes from the original monolithic skill, with later citation and attribution updates. The "Meaning in own words" column contains the project's paraphrases of the sources linked under "Ref". Open the cited source before making an exact claim.
 
 ## Text from QuranEnc and HadeethEnc
 
-The "Exact text" links open pages published by the IslamHouse team, who allow free use of their content on the conditions below. Their texts keep these conditions and do not come under this repository's MIT licence.
+The QuranEnc and HadeethEnc links open pages published by the IslamHouse team, who allow free use of their content on the conditions below. Their texts keep these conditions and do not come under this repository's MIT licence.
 
 When a user asks to see the text of a verse or hadith from these sites:
 
@@ -15,7 +15,7 @@ When a user asks to see the text of a verse or hadith from these sites:
 5. **Do not read a gap as a grade.** HadeethEnc is a selection. A hadith that is not in it is not weak for that reason. Look up its grade at the source linked under "Ref".
 6. **Ask once.** Request only the verse or hadith you need. Reuse text already fetched in the conversation, or a local copy if the user keeps one, and check its version before showing it.
 
-Do not add their full texts to this repository as data files. "Not found in HadeethEnc" means that keyword searches in English and Arabic on 26 December 2026 found no match.
+Do not add their full texts to this repository as data files.
 
 ## Basis
 
@@ -74,16 +74,16 @@ What each rule rests on. Meanings are paraphrases, not translations, so open the
 
 ### Hadith
 
-Grades are as shown on the linked page.
+Use "Ref" to look up the cited report. The HadeethEnc column labels parallel and related reports where identified. For wording attributed to a numbered report, use its own collection entry. "No exact HadeethEnc match found" records the result of a catalog search. Grades and route assessments are attributed to their sources.
 
-| Ref | Meaning in own words | Collection and grade | Rules | Exact text |
+| Ref | Meaning in own words | Collection and grade | Rules | HadeethEnc |
 | --- | --- | --- | --- | --- |
 | [Bukhari 1](https://sunnah.com/bukhari:1) | Actions are judged by their intentions, and each person gets what they intended. | Sahih al-Bukhari. | R1 | [Read it](https://hadeethenc.com/en/browse/hadith/4560). Source: HadeethEnc.com |
 | [Abu Dawud 3582](https://sunnah.com/abudawud:3582) | Sent as a judge, Ali is told to hear both parties before ruling, because then the right decision becomes clear. | Sunan Abi Dawud. Hasan (al-Albani). A version in at-Tirmidhi, 1331, is graded weak by Darussalam. | R5 | [Read it in Arabic](https://hadeethenc.com/ar/browse/hadith/66201), no English there yet. Source: HadeethEnc.com |
 | [Nawawi 9](https://sunnah.com/nawawi40:9) | Avoid what is forbidden and do what is commanded as far as you are able. Earlier peoples were ruined by too much questioning and disputing. | Al-Bukhari and Muslim. | R6, R26 | [Read it](https://hadeethenc.com/en/browse/hadith/66517). Source: HadeethEnc.com |
 | [Nawawi 33](https://sunnah.com/nawawi40:33) | If people were given whatever they claimed, some would claim others' wealth and lives. So proof is on the claimant and the oath on the one who denies. | Al-Bayhaqi. Hasan. Part of it is in al-Bukhari and Muslim. | R8 | [Read it](https://hadeethenc.com/en/browse/hadith/66532). Source: HadeethEnc.com |
 | [Bukhari 137](https://sunnah.com/bukhari:137) | A man who only imagines he has broken his ablution should not leave the prayer unless he hears or smells something. | Sahih al-Bukhari. The source of "certainty is not removed by doubt". | R9 | [Read it](https://hadeethenc.com/en/browse/hadith/3064). Source: HadeethEnc.com |
-| [Muslim 5](https://sunnah.com/muslim:5) | Passing on everything you hear is enough to make you a liar. | Sahih Muslim, Introduction. | R10 | Not found in HadeethEnc. |
+| [Muslim 5](https://sunnah.com/muslim:5) | Repeating everything one hears is enough to fall into falsehood. | Sahih Muslim, Introduction (Narration 6 in Sunnah.com). | R10 | No exact HadeethEnc match found. |
 | [Abu Dawud 336](https://sunnah.com/abudawud:336) | A wounded man was wrongly told to wash, and died. They should have asked when they did not know: the cure for ignorance is asking. | Sunan Abi Dawud. Hasan apart from one phrase (al-Albani). | R13 | [Read it](https://hadeethenc.com/en/browse/hadith/10019). Source: HadeethEnc.com |
 | [Muslim 2363](https://sunnah.com/muslim:2363) | After his suggestion about pollinating date palms gave a poor crop, the Prophet said the growers knew best the affairs of their world. | Sahih Muslim. | R13 | [Read it in Arabic](https://hadeethenc.com/ar/browse/hadith/65079), no English there yet. Source: HadeethEnc.com |
 | [Nawawi 32](https://sunnah.com/nawawi40:32) | No harming, and no harming in return. | Ibn Majah, ad-Daraqutni and Malik. Hasan, with chains that support one another. | R15 | [Read it](https://hadeethenc.com/en/browse/hadith/66531). Source: HadeethEnc.com |
@@ -93,19 +93,19 @@ Grades are as shown on the linked page.
 | [Nawawi 11](https://sunnah.com/nawawi40:11) | Leave what makes you doubt for what does not. | At-Tirmidhi and an-Nasa'i. At-Tirmidhi: hasan sahih. | R21 | [Read it](https://hadeethenc.com/en/browse/hadith/66519). Source: HadeethEnc.com |
 | [Bukhari 7138](https://sunnah.com/bukhari:7138) | Each of you is a guardian and will answer for those in your care. | Sahih al-Bukhari. | R22 | [Read it](https://hadeethenc.com/en/browse/hadith/5819). Source: HadeethEnc.com |
 | [Bukhari 7158](https://sunnah.com/bukhari:7158) | A judge must not judge between two people while angry. | Sahih al-Bukhari. | R23 | [Read it](https://hadeethenc.com/en/browse/hadith/2988). Source: HadeethEnc.com |
-| [Tirmidhi 2011](https://sunnah.com/tirmidhi:2011) | Two qualities God loves: forbearance and deliberateness. | Jami' at-Tirmidhi. Sahih (Darussalam). | R23 | [Read it](https://hadeethenc.com/en/browse/hadith/5800) (Muslim's report). Source: HadeethEnc.com |
+| [Tirmidhi 2011](https://sunnah.com/tirmidhi:2011) | The Prophet praises al-Ashajj of 'Abd al-Qays for his forbearance and deliberation, two qualities God loves. | Jami' at-Tirmidhi. Hasan sahih gharib (at-Tirmidhi). Sahih (Darussalam). | R23 | [Parallel excerpt from Muslim 17](https://hadeethenc.com/en/browse/hadith/5800), corresponding to [Muslim 17c](https://sunnah.com/muslim:17c). Source: HadeethEnc.com |
 | [Abu Dawud 5128](https://sunnah.com/abudawud:5128) | The one whose advice is sought is in a position of trust. | Sunan Abi Dawud. Sahih (al-Albani). | R24 | [Read it in Arabic](https://hadeethenc.com/ar/browse/hadith/66256), no English there yet. Source: HadeethEnc.com |
 | [Nawawi 7](https://sunnah.com/nawawi40:7) | The religion is sincere advice. | Sahih Muslim. | R24 | [Read it](https://hadeethenc.com/en/browse/hadith/66516). Source: HadeethEnc.com |
-| [Tirmidhi 2517](https://sunnah.com/urn/727020) | A man asks whether to tie his camel and rely on God, or leave it loose and rely. The answer: tie it and rely. | Jami' at-Tirmidhi. Hasan (Darussalam). At-Tirmidhi calls this route unfamiliar. Read through a search result, not opened directly. | R27 | Not found in HadeethEnc. |
+| [Tirmidhi 2517](https://sunnah.com/tirmidhi:2517) | A man asks whether he should tether his animal or leave it loose while relying on God. The Prophet tells him to tether it and rely on God. | Jami' at-Tirmidhi. Hasan (Darussalam). At-Tirmidhi calls the Anas route gharib and mentions a similar report from 'Amr ibn Umayyah al-Damri. He also records Yahya ibn Sa'id al-Qattan's assessment of the Anas report as munkar. | R27 | No exact HadeethEnc match found. |
 | [Bukhari 7169](https://sunnah.com/bukhari:7169) | The Prophet says he is only human and judges by what he hears, and one party may argue better than the other. Whoever is given another's right that way must not take it. | Sahih al-Bukhari. | R7, R28 | [Read it](https://hadeethenc.com/en/browse/hadith/2959). Source: HadeethEnc.com |
 | [Bukhari 7352](https://sunnah.com/bukhari:7352) | A judge who strives and is right has two rewards. One who strives and errs has one. | Sahih al-Bukhari. | R28 | [Read it](https://hadeethenc.com/en/browse/hadith/64682). Source: HadeethEnc.com |
-| [Bukhari 6464](https://sunnah.com/bukhari:6464) | The deeds God loves most are the most constant, even if small. | Sahih al-Bukhari. | R31 | [Read it](https://hadeethenc.com/en/browse/hadith/5845) (a related report, worded differently). Source: HadeethEnc.com |
+| [Bukhari 6464](https://sunnah.com/bukhari:6464) | The deeds God loves most are the most constant, even if small. | Sahih al-Bukhari. | R31 | [Related report about a woman's prayer](https://hadeethenc.com/en/browse/hadith/5845), corresponding to [Bukhari 43](https://sunnah.com/bukhari:43) with a parallel in [Muslim 785b](https://sunnah.com/muslim:785b). Source: HadeethEnc.com |
 | [Muslim 1955a](https://sunnah.com/muslim:1955a) | God has prescribed excellence in everything, even in slaughter: sharpen the blade and spare the animal pain. | Sahih Muslim. | R31 | [Read it](https://hadeethenc.com/en/browse/hadith/66521). Source: HadeethEnc.com |
 | [Nawawi 15](https://sunnah.com/nawawi40:15) | Whoever believes in God and the Last Day should say what is good or keep silent. | Al-Bukhari and Muslim. | R33 | [Read it](https://hadeethenc.com/en/browse/hadith/5437). Source: HadeethEnc.com |
 | [Muslim 2593](https://sunnah.com/muslim:2593) | God is gentle and loves gentleness, and gives through it what He does not give through harshness. | Sahih Muslim. | R34 | [Read it](https://hadeethenc.com/en/browse/hadith/5797). Source: HadeethEnc.com |
 | [Muslim 102](https://sunnah.com/muslim:102) | Finding a heap of grain damp underneath, the Prophet told the seller to put the damp part on top where buyers could see it. Whoever cheats is not of him. | Sahih Muslim. | R35 | [Read it in Arabic](https://hadeethenc.com/ar/browse/hadith/66132), no English there yet. Source: HadeethEnc.com |
 | [Bukhari 6133](https://sunnah.com/bukhari:6133) | A believer is not stung from the same hole twice. | Sahih al-Bukhari. | R38 | [Read it](https://hadeethenc.com/en/browse/hadith/4928). Source: HadeethEnc.com |
-| [Ibn Majah 79](https://sunnah.com/ibnmajah:79) | Strive for what benefits you, seek God's help and do not give up. If something goes wrong, do not say "if only I had". | Sunan Ibn Majah. Sahih (Darussalam). | R38 | [Read it](https://hadeethenc.com/en/browse/hadith/5493) (Muslim's report). Source: HadeethEnc.com |
+| [Ibn Majah 79](https://sunnah.com/ibnmajah:79) | Pursue what benefits you, seek God's help and persevere. When hardship strikes, acknowledge God's decree instead of dwelling on what you could have done. | Sunan Ibn Majah. Sahih (Darussalam). | R38 | [Parallel report from Muslim 2664](https://hadeethenc.com/en/browse/hadith/5493), with differences in wording. Source: HadeethEnc.com |
 | [Bukhari 3461](https://sunnah.com/bukhari:3461) | Pass on from me even one verse. Whoever deliberately lies about me will take his seat in the Fire. | Sahih al-Bukhari. | Source discipline | [Read it](https://hadeethenc.com/en/browse/hadith/3686). Source: HadeethEnc.com |
 
 ### Classical reasoning rules
