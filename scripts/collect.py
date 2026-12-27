@@ -154,7 +154,7 @@ def collect(model, destination, context, limit, call=None, seeds=(42,), temperat
     large = {arm: size for arm, size in needed.items() if size + limit > context}
     if large and overflow == "refuse":
         raise ValueError(f"context {context} cannot hold {', '.join(f'{a} (over {n} tokens)' for a, n in large.items())} "
-                         f"plus {limit} output tokens; raise the context, or record these as failed trials")
+                         f"plus {limit} output tokens; raise --context, or use --overflow fail to record failed trials")
 
     entry = next((m for m in call("/api/tags")["models"] if m["name"] == model), None)
     if not entry or not entry.get("digest"):
