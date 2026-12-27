@@ -51,15 +51,18 @@ python3 scripts/evaluate.py routes
 
 Download the explorer and open it locally to try the scenarios, change research perspectives, replay a child result and compare two language shortcuts. It needs no server.
 
-## What is new in 0.2.0
+## What is new in 0.3.0
 
-- **Dynamic routing:** Quick, Guided, Workflow, and Research modes respond to stakes, uncertainty, dependencies, reversibility, and evidence needs.
-- **Safe unknown-case fallback:** unlisted situations default to Guided; no finite router claims to guarantee every future case.
-- **Progressive references:** load routing, situations, workflows, research, rules, examples, or Basis only when needed.
-- **Agent-aware execution:** least privilege, idempotency, prompt-injection boundaries, rollback, independent outcome verification, and no authority expansion through subagents.
-- **Portable packaging:** Agent Plugins 1.0, Claude Code, Cursor, GitHub Copilot/VS Code, Gemini CLI, Codex, OpenClaw-compatible skill folders, Ollama, APIs, and unknown text-only hosts.
-- **Reproducible generation:** lite/mini prompts, agent instructions, Cursor rules, Gemini context, Ollama Modelfile, and Codex mirror are derived and drift-checked.
-- **Honest validation:** structural checks and evaluation scenarios are included; neither is presented as a passed model-behavior benchmark.
+This version is not released yet. The full list, with the breaking changes first, is in the [changelog](CHANGELOG.md).
+
+- **Signals from the request:** `mind.py signals` suggests what kind of task it is and what the risks are, and shows the words behind each suggestion. You can add signals. Dropping a risk needs a reason.
+- **Prompts that fit a limit:** `mind.py prompt --budget N` keeps the core and the required checks, adds the rest by priority and lists what it left out.
+- **Clearer routes:** an exact text lookup takes a light route, a read-only retry is allowed with a limit, and four kinds of "something is missing" are told apart.
+- **Research logs that hold up:** a replay can switch branches, pause and resume, and it numbers its attempts. An answer that contradicts an earlier one needs a reason.
+- **Evidence you can point to:** a checklist item counts only with a file, a command or a link behind it.
+- **A handoff to BurhanKit:** `scripts/contract.py` writes a question or a replay in a format that BurhanKit reads. It always counts as reported, never as proven.
+- **Packages you can compare:** the same sources give the same bytes, with checksums and the source commit beside them.
+- **Model comparison tools:** [`experiments/`](experiments/README.md) compares the method with strong baselines at the same token limit. The page lists the published runs, and a loss is published like a gain.
 
 ## Choose an integration
 
@@ -216,7 +219,9 @@ mizan-mind/
 ├── scripts/mind.py                     optional route, prompt, signals, review, evidence, replay and migrate CLI
 ├── scripts/signals.py                  word patterns that suggest signals and show the words behind them
 ├── scripts/evaluate.py + collect.py     model evaluation tools for an explicit local run
+├── scripts/contract.py                 evidence statements for BurhanKit
 ├── experiments/                        optional model comparison: fresh questions, arms, rule-by-rule design
+├── contracts/                          evidence format shared with BurhanKit: schema and examples
 ├── tests/                              deterministic unit tests
 └── scripts/build.py                    generation, checks, schema, ZIPs
 ```

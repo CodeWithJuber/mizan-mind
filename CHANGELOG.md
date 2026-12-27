@@ -52,12 +52,10 @@ No version has a Git tag or a GitHub release yet. The dates on 0.1.0 and 0.2.0 a
 
 - Credit QuranEnc.com and HadeethEnc.com beside each verse and hadith in the Basis. Add NOTICE.md, which keeps their texts outside the MIT licence, and rules for showing those texts word for word.
 - Verify five hadith references in the Basis, identify parallel and related narrations, and attribute the differing assessments of Tirmidhi 2517.
-
 - Add an optional offline router, prompt builder, evidence checklists and research replay. Preserve workflow checks when a case also needs research.
 - Illustrate the README and guide with three WebP illustrations and eleven accessible SVG diagrams. Bundle the images with the offline explorer in the plugin archive.
 - Separate annotated route checks from a six-condition export, optional local model collection and paired scoring of reviewed responses.
 - Exercise unit tests, routing and ZIP construction in CI. Include the guide and explorer in the plugin archive. Keep the skill archive text-only.
-
 - Investigate scientific blockers as child questions, consult deep tafsir about the specific obstacle, select historical or modern methods and retest the original claim with the returned evidence.
 - Add a research workflow for challenging an incumbent and a proposed alternative, revisiting stalled investigations and transferring documented discoveries across fields.
 - Add a small-case check that preserves the user's deciding constraint, a rule for when clarification changes an answer, and guidance for reusing verified workflow steps.
