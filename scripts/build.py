@@ -62,6 +62,7 @@ PLUGIN_FILES = (
 LITE = ROOT / "prompts" / "mizan-mind-lite.md"
 MINI = ROOT / "prompts" / "mizan-mind-mini.md"
 MINI_LIMIT = 1500
+MINI_HEADROOM = 100
 AGENTS = ROOT / "integrations" / "AGENTS.md"
 GEMINI = ROOT / "GEMINI.md"
 CURSOR = ROOT / "integrations" / "cursor" / "mizan-mind.mdc"
@@ -600,8 +601,8 @@ def check():
         exact_files(CODEX_SKILL_DIR, skill_files(CODEX_SKILL_DIR))
     except ValueError as exc:
         errors.append(f"{exc}: run python3 scripts/build.py generate")
-    if MINI.exists() and len(read(MINI).strip()) > MINI_LIMIT:
-        errors.append(f"mini prompt must stay within {MINI_LIMIT} characters")
+    if MINI.exists() and len(read(MINI).strip()) > MINI_LIMIT - MINI_HEADROOM:
+        errors.append(f"mini prompt must leave {MINI_HEADROOM} of its {MINI_LIMIT} characters free")
 
     check_manifests(errors)
     check_evals(errors)

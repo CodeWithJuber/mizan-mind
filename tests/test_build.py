@@ -509,6 +509,24 @@ class ExplorerSourceTests(CopiedTreeTests):
         self.assertIn(":focus-visible", html)
 
 
+class MiniHeadroomTests(CopiedTreeTests):
+    def test_mini_prompt_keeps_its_headroom(self):
+        tree = self.copy()
+        skill = tree / "skills/generic-deep-thinking/SKILL.md"
+        text = skill.read_text(encoding="utf-8")
+        body = build.mini_body(text)
+        limit = build.MINI_LIMIT - build.MINI_HEADROOM
+        frame = len(build.make_mini(text)) - len(body)
+        for size, code in ((limit, 0), (limit + 1, 1)):
+            with self.subTest(size):
+                skill.write_text(text.replace(body.strip(), "x" * (size - frame), 1), encoding="utf-8")
+                self.assertEqual(self.run_build(tree, "generate")[0], 0)
+                mini = (tree / "prompts/mizan-mind-mini.md").read_text(encoding="utf-8")
+                self.assertEqual(len(mini.strip()), size)
+                result, output = self.run_build(tree, "check")
+                self.assertEqual(result, code, output)
+
+
 class ReleaseTests(CopiedTreeTests):
     VERSION = json.loads(build.read(build.PLUGIN))["version"]
 
