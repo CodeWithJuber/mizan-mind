@@ -1,15 +1,18 @@
 {
   "traceable": {
     "passed": true,
-    "evidence": "The repository test log identifies the revision and test command."
+    "evidence": "file:logs/unit-tests.txt",
+    "note": "The log names the revision and the test command."
   },
   "trustworthy": {
     "passed": true,
-    "evidence": "The primary record is available to the reviewer."
+    "evidence": "url:https://ci.example.com/runs/1204",
+    "note": "The reviewer can open the primary record."
   },
   "accurate": {
     "passed": true,
-    "evidence": "The test count matches a local rerun."
+    "evidence": "cmd:python3 -m unittest discover -s tests",
+    "note": "The test count matches a local rerun."
   },
   "consistent": null,
   "defects_checked": null
