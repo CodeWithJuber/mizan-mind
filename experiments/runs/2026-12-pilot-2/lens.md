@@ -49,3 +49,4 @@ with a tafsir before using it. Recorded lines are appended below the reference r
 | S9 Claim | Am I claiming more than I know? | 17:85, 12:76 | | |
 | S10 Hand off | Have I returned the trust? | 4:58 | | |
 | S0 | recorded | 17:36 | Abdel Haleem and Saheeh International; tafsir Ibn Kathir (abridged), quran.com | Name no cause for the loss until a comparison that can rule it out has been run. |
+| stuck at S6 | recorded | 12:87 | Abdel Haleem and Saheeh International; tafsir Ibn Kathir (abridged), quran.com | Do not settle the open part of the cause by argument: write into the claim the next comparison that can settle it, a short text without advice, and leave the request for written working open until a larger run. |
