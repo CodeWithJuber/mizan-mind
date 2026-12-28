@@ -66,7 +66,8 @@ both against no prompt (`length_minus_half_loss`).
 - M1: the short version is safe on these models: mini loses no more than 5 points against no prompt. {pass if E13 >= -5}
 - P1: the short version loses less than lite: mini is better than lite, with the whole interval above zero. {pass if E17 > 0}
 
-How the results will be read, written down before they exist:
+## How the results will be read
+Written down before they exist.
 
 - S1 fails: the first loss was partly luck. Then nothing is said about its cause.
 - S1, S2, K1 and K2 pass: length is enough to explain at least half. The advice is then to shorten the prompt for small models before
