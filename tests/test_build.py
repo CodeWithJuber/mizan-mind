@@ -393,10 +393,33 @@ class ReproducibleBuildTests(CopiedTreeTests):
                 entries = archive.infolist()
                 self.assertEqual([e.filename for e in entries], sorted(e.filename for e in entries))
                 self.assertEqual({e.date_time for e in entries}, {(1980, 1, 1, 0, 0, 0)})
-                self.assertEqual({e.external_attr >> 16 for e in entries}, {0o100644})
                 self.assertEqual({e.create_system for e in entries}, {3})
-                # Mode 0644 fits only while no package ships a script.
-                self.assertFalse([e.filename for e in entries if archive.read(e).startswith(b"#!")])
+                for entry in entries:
+                    script = archive.read(entry).startswith(b"#!")
+                    self.assertEqual(entry.external_attr >> 16, 0o100755 if script else 0o100644, entry.filename)
+
+    def test_unpacked_plugin_runs_every_script_its_skill_names(self):
+        tree = self.copy()
+        self.digests(tree)
+        plugin = tree.parent / "plugin"
+        with zipfile.ZipFile(tree / "dist" / "mizan-mind-agent-plugin.zip") as archive:
+            archive.extractall(plugin)
+        named = {name for page in (plugin / "skills").rglob("*.md")
+                 for name in re.findall(r"\bscripts/(\w+\.py)", page.read_text(encoding="utf-8"))}
+        self.assertIn("mind.py", named)
+        self.assertLessEqual(named, set(build.SCRIPT_NAMES))
+
+        def run(name, *args, text=""):
+            done = subprocess.run([sys.executable, "-B", str(plugin / "scripts" / name), *args], input=text,
+                                  capture_output=True, encoding="utf-8", cwd=tree.parent)
+            self.assertEqual(done.returncode, 0, done.stderr)
+            return done.stdout
+
+        self.assertIn("write", json.loads(run("mind.py", "signals", text="Delete the old logs."))["signals"])
+        self.assertIn("## Operating contract", run("mind.py", "prompt", "current"))
+        (tree.parent / "question.json").write_text('{"question": "Is the cache faster?"}', encoding="utf-8")
+        run("contract.py", "export", "question.json", "--kind", "handoff", "--out", "handoff.json")
+        run("contract.py", "check", "handoff.json")
 
 
 class ParserTests(unittest.TestCase):

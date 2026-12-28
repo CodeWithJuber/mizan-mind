@@ -10,11 +10,12 @@ No version has a Git tag or a GitHub release yet. The dates on 0.1.0 and 0.2.0 a
 
 - Package only the files on a fixed list. An unlisted file, a missing file or any symlink now stops `generate`, `check` and `zip`. Before this, the skill ZIP took every file in the folder and followed symlinks out of it.
 - Rebuild the Codex mirror from an empty folder each time. `check` fails if the mirror holds an extra file.
-- Give the same ZIP bytes for the same sources: sorted entries, one fixed time, mode 0644 and no compression.
+- Give the same ZIP bytes for the same sources: sorted entries, one fixed time, fixed modes and no compression.
 - Write `SHA256SUMS` and `provenance.json` beside the ZIPs. The record holds the version, source commit, dirty flag, package hashes and manifest schema.
 - Add `kimi.plugin.json` for Kimi Code CLI. It was written from [Kimi's plugin documentation](https://www.kimi.com/code/docs/en/kimi-code-cli/customization/plugins.html) and has not been tested in a running Kimi host.
 - Check every version field, the citation date and the changelog heading against each other. Remove links to releases that do not exist, and the release date from `CITATION.cff`.
 - Refuse a skill, hook, agent or server in a place where a host would load it from the repository. Refuse a packaged page that links to a file outside the package; six links in the README did.
+- Put `mind.py`, `signals.py` and `contract.py` in the plugin ZIP. The routing guide told an installed copy to run `mind.py`, but the package did not hold it. `SKILL.md` now says where the scripts are and what to do without them.
 - Add `build.py release-check TAG`, which says whether a commit is ready to release.
 
 ### Breaking
