@@ -1,6 +1,6 @@
 # Run the optional tools
 
-Use Python 3.11 or newer from a repository checkout. The plugin and portable prompts work without these scripts. Nothing registers a hook, monitors conversations or changes another system. The collector contacts a local Ollama service only when invoked explicitly.
+Use Python 3.11 or newer. The plugin holds `mind.py`, `signals.py` and `contract.py`; run them from the plugin folder. The other scripts, the `examples/` and the `tests/` are only in a repository checkout. The skill and portable prompts work without any of them. Nothing registers a hook, monitors conversations or changes another system. The collector contacts a local Ollama service only when invoked explicitly.
 
 ## Select a mode and build the prompt
 

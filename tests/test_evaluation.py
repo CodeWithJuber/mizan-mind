@@ -472,4 +472,5 @@ class ExplorerTests(unittest.TestCase):
             with ZipFile(path) as z:
                 for name in ("docs/visual-guide.md", "docs/explorer.html", "assets/social-preview.png", *assets):
                     self.assertEqual(z.read(name), (build.ROOT / name).read_bytes())
-                self.assertFalse(any(n.endswith(".py") for n in z.namelist()))
+                self.assertEqual([n for n in z.namelist() if n.endswith(".py")],
+                                 ["scripts/contract.py", "scripts/mind.py", "scripts/signals.py"])
