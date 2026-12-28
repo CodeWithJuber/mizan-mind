@@ -831,8 +831,12 @@ def main():
         commands.add_parser(name, help=func.__doc__).add_argument("path", help="JSON file or - for stdin")
     reading = commands.add_parser("signals", help="read a request and list its signals with the exact words")
     reading.add_argument("path", nargs="?", default="-", help="text file, or - for stdin")
-    reading.add_argument("--add", action="append", default=[], metavar="SIGNAL")
-    reading.add_argument("--drop", action="append", default=[], metavar="SIGNAL=REASON")
+    reading.add_argument("--add", action="append", default=[], metavar="SIGNAL[,SIGNAL]",
+                         help="you read the request and this signal holds: the answer yes to its question")
+    reading.add_argument("--no", action="append", default=[], metavar="SIGNAL[,SIGNAL]",
+                         help="the answer no to the question of a risk signal")
+    reading.add_argument("--drop", action="append", default=[], metavar="SIGNAL=REASON",
+                         help="a signal was found but does not hold, with the reason")
     args = parser.parse_args()
     try:
         if args.command == "prompt":
@@ -847,11 +851,16 @@ def main():
             result = route(args.signals)
         elif args.command == "signals":
             text = sys.stdin.read() if args.path == "-" else Path(args.path).read_text(encoding="utf-8")
+            def named(lists):
+                return [ALIASES.get(x, x) for names in lists for x in names.split(",")]
             pairs = [(ALIASES.get(name, name), why) for name, _, why in (x.partition("=") for x in args.drop)]
             if len(dict(pairs)) != len(pairs):
                 raise ValueError("drop each signal once")
-            result = extractor().extract(text, add=[ALIASES.get(x, x) for x in args.add], drop=dict(pairs))
+            result = extractor().extract(text, add=named(args.add), no=named(args.no), drop=dict(pairs))
             result["route"] = route(result["signals"])
+            if result["unanswered"]:
+                print(f"note: {len(result['unanswered'])} risk questions are unanswered, so the route may miss a "
+                      "check. Answer each with --add SIGNAL or --no SIGNAL.", file=sys.stderr)
         else:
             result = handlers[args.command](load_json(args.path))
         output = json.dumps(result, ensure_ascii=False, indent=2)
