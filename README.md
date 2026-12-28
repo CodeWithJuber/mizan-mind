@@ -62,7 +62,7 @@ This version is not released yet. The full list, with the breaking changes first
 - **Evidence you can point to:** a checklist item counts only with a file, a command or a link behind it.
 - **A handoff to BurhanKit:** `scripts/contract.py` writes a question or a replay in a format that BurhanKit reads. It always counts as reported, never as proven.
 - **Packages you can compare:** the same sources give the same bytes, with checksums and the source commit beside them.
-- **Model comparison tools:** [`experiments/`](experiments/README.md) compares the method with strong baselines at the same token limit. The page lists the published runs, and a loss is published like a gain.
+- **Model comparison tools:** [`experiments/`](https://github.com/CodeWithJuber/mizan-mind/blob/main/experiments/README.md) compares the method with strong baselines at the same token limit. The page lists the published runs, and a loss is published like a gain.
 
 ## Choose an integration
 
@@ -79,7 +79,7 @@ This version is not released yet. The full list, with the breaking changes first
 | **OpenAI Codex** | The generated `.agents/skills/generic-deep-thinking/` mirror includes the skill and all references. To install elsewhere, copy that folder to your project's `.agents/skills/` or the user-level location supported by your version. |
 | **ChatGPT** | Where skill upload is available on your plan or surface, upload the skill ZIP. Otherwise use mini or lite in custom instructions. |
 | **OpenClaw / ClawHub-compatible hosts** | Use the normal `skills/generic-deep-thinking/` folder containing `SKILL.md`; no proprietary `skill.json` is required. No ClawHub publication is claimed. |
-| **Ollama** | Replace `FROM your-local-model` in [`integrations/ollama/Modelfile`](integrations/ollama/Modelfile) with a model you already have, then run `ollama create mizan-mind -f integrations/ollama/Modelfile` and `ollama run mizan-mind`. |
+| **Ollama** | Replace `FROM your-local-model` in [`integrations/ollama/Modelfile`](https://github.com/CodeWithJuber/mizan-mind/blob/main/integrations/ollama/Modelfile) with a model you already have, then run `ollama create mizan-mind -f integrations/ollama/Modelfile` and `ollama run mizan-mind`. |
 | **LM Studio / Open WebUI / local apps** | Paste lite or mini into the system prompt. No unverified import schema is claimed. |
 | **Your own application / API** | Send lite as the system or developer message and keep the user's request separate. Use mini when the instruction budget is tight. |
 | **Unknown or future host** | Paste mini or lite as instructions, or attach the full skill. If references are unavailable, the portable core still works and requires honest capability limits. |
@@ -92,8 +92,8 @@ For original scientific work, the [recursive research procedure](skills/generic-
 
 | File | Purpose |
 | --- | --- |
-| [`prompts/mizan-mind-mini.md`](prompts/mizan-mind-mini.md) | Generated, at most 1,400 characters; compact instructions and small local models |
-| [`prompts/mizan-mind-lite.md`](prompts/mizan-mind-lite.md) | Generated self-contained operating core for system prompts and agents |
+| [`prompts/mizan-mind-mini.md`](https://github.com/CodeWithJuber/mizan-mind/blob/main/prompts/mizan-mind-mini.md) | Generated, at most 1,400 characters; compact instructions and small local models |
+| [`prompts/mizan-mind-lite.md`](https://github.com/CodeWithJuber/mizan-mind/blob/main/prompts/mizan-mind-lite.md) | Generated self-contained operating core for system prompts and agents |
 | [`skills/generic-deep-thinking/SKILL.md`](skills/generic-deep-thinking/SKILL.md) | Canonical lean skill with progressive references |
 | [Scientific research agent prompts](skills/generic-deep-thinking/references/scientific-research-agent-prompts.md) | Full system prompt for original investigations, six specialist briefs, a task template, a worked example and source readings |
 | [`skills/generic-deep-thinking/references/`](skills/generic-deep-thinking/references/) | Authored rules, how six of them apply in hard cases, Basis, routing, situation, workflow, research, and example details |
@@ -228,6 +228,6 @@ mizan-mind/
 
 ## Contributing and license
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for canonical-source editing, source corrections, generated files, tests, and versioning. Please use [SECURITY.md](SECURITY.md) for private security reports.
+See [CONTRIBUTING.md](https://github.com/CodeWithJuber/mizan-mind/blob/main/CONTRIBUTING.md) for canonical-source editing, source corrections, generated files, tests, and versioning. Please use [SECURITY.md](https://github.com/CodeWithJuber/mizan-mind/blob/main/SECURITY.md) for private security reports.
 
 The code and this project's own writing are MIT licensed. See [LICENSE](LICENSE). Text from QuranEnc.com and HadeethEnc.com keeps its publishers' conditions and is not under MIT. See [NOTICE.md](NOTICE.md).

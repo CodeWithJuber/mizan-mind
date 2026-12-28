@@ -15,6 +15,7 @@ import hashlib
 import io
 import json
 import os
+import posixpath
 import re
 import shutil
 import stat
@@ -60,6 +61,9 @@ PLUGIN_FILES = (
     "docs/visual-guide.md", "docs/explorer.html", "docs/offline-tools.md",
     "assets/social-preview.png",
 )
+# Several hosts install from the repository itself and load what they find in these places.
+HOST_FOLDERS = {"skills": {SKILL_NAME}, ".agents": {"skills"}, ".agents/skills": {SKILL_NAME}, "rules": {"mizan-mind.mdc"}}
+NOT_SHIPPED = ("hooks", "hooks.json", "agents", "bin", "monitors", "output-styles", "themes", ".mcp.json", "mcp.json", ".lsp.json")
 LITE = ROOT / "prompts" / "mizan-mind-lite.md"
 MINI = ROOT / "prompts" / "mizan-mind-mini.md"
 MINI_LIMIT = 1500
@@ -521,9 +525,10 @@ def check():
     if len(text.splitlines()) > 500:
         errors.append("SKILL.md: main skill exceeds 500 lines")
 
+    errors += check_hosts()
     for kind in ("skill", "plugin"):
         try:
-            package_files(kind)
+            errors += check_package_links(kind)
         except ValueError as exc:
             errors.append(f"{kind} package: {exc}")
     try:
@@ -672,6 +677,27 @@ def package_files(kind):
         files += exact_files(GUIDE_ASSETS_DIR, [GUIDE_ASSETS_DIR / name for name in GUIDE_ASSET_NAMES])
         files += [plain_file(ROOT / name) for name in PLUGIN_FILES]
     return sorted(((path, path.relative_to(base)) for path in files), key=lambda item: item[1].as_posix())
+
+
+def check_hosts():
+    """A host would load an extra skill, hook, agent or server from the repository, listed or not."""
+    errors = [f"{folder}: unlisted {', '.join(sorted(extra))}" for folder, names in HOST_FOLDERS.items()
+              if (extra := {path.name for path in (ROOT / folder).iterdir()} - names)]
+    return errors + [f"{name}: this project ships none" for name in NOT_SHIPPED if (ROOT / name).exists()]
+
+
+def check_package_links(kind):
+    """A relative link in a packaged page must lead to a file in the same package."""
+    files = package_files(kind)
+    names, errors = {name.as_posix() for _, name in files}, []
+    for path, name in files:
+        if path.suffix == ".md":
+            for target in re.findall(r"\]\(([^)#\s]+)[^)]*\)", "\n".join(unfenced_lines(read(path)))):
+                if "://" not in target and not target.startswith("mailto:"):
+                    goal = posixpath.normpath(posixpath.join(name.parent.as_posix(), target))
+                    if goal not in names and not any(n.startswith(goal + "/") for n in names):
+                        errors.append(f"{kind} package: {name.as_posix()} links to {target}, which is not in it")
+    return errors
 
 
 def check_members(names):

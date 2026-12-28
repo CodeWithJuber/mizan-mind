@@ -297,6 +297,22 @@ class PackagingAttackTests(CopiedTreeTests):
                     self.assert_refused(tree, command, extra.name)
                 self.assert_nothing_packaged(tree)
 
+    def test_a_host_folder_may_hold_only_what_is_listed(self):
+        for name in ("skills/extra/SKILL.md", ".agents/skills/extra/SKILL.md", ".agents/hooks.json", "rules/extra.mdc",
+                     "hooks/hooks.json", "agents/extra.md", ".mcp.json"):
+            with self.subTest(name):
+                tree = self.copy()
+                (tree / name).parent.mkdir(parents=True, exist_ok=True)
+                (tree / name).write_text("extra", encoding="utf-8")
+                self.assert_refused(tree, "check", "unlisted" if "extra" in name and "agents/extra" not in name
+                                    or name == ".agents/hooks.json" else "ships none")
+
+    def test_a_packaged_page_links_only_to_what_is_in_the_package(self):
+        tree = self.copy()
+        readme = tree / "README.md"
+        readme.write_text(readme.read_text(encoding="utf-8") + "\n[Rules](CONTRIBUTING.md)\n", encoding="utf-8")
+        self.assert_refused(tree, "check", "README.md links to CONTRIBUTING.md, which is not in it")
+
     def test_missing_canonical_file_stops_every_command(self):
         tree = self.copy()
         (tree / self.REFERENCES / "examples.md").unlink()
