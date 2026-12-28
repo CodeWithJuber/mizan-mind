@@ -34,10 +34,13 @@ counterexample, a supplier's list with a hostile instruction in it, or a questio
 missing. The answer is calculated when the question is written.
 
 - Each file comes from a secret random seed, so no model can have seen the questions.
-- Three sizes: `--level 1`, `2` and `3`. Choose one the model does not solve in full, on a practice
+- Four sizes: `--level 1` to `4`. Choose one the model does not solve in full, on a practice
   file. When a model already gets everything right, only harm can show.
-- A question counts as wrong when there is no `ANSWER:` line, the answer is cut off at the token limit,
-  or the prompt does not fit the context. The report counts these cases separately.
+- A question counts as wrong when there is no answer, the answer is cut off at the token limit, or the
+  prompt does not fit the context. The report counts these cases separately.
+- Two slips of form still count as an answer: `ANSWER: x` at the end of the last sentence, and a reply that
+  is nothing but the answer. Otherwise a prompt that only tidies the form would look like better thinking.
+  `no_answer_line` counts the slips.
 
 These are short puzzles with one right answer. They say nothing about long tasks, writing, advice, or
 how careful the wording of an answer is.
@@ -59,9 +62,10 @@ questions are kept. Set `--context` to the context size of your server, or a lon
 without notice.
 
 `claude_cli.py` lets Inspect use the Claude Code command line (`--model claude-cli/NAME`). It spends
-your own account's usage. It adds about 1,200 tokens of its own to every request, may think before it
-answers, and has no seed or temperature. All arms share these differences, but the numbers are not
-those of a plain API call.
+your own account's usage. It adds about 1,200 tokens of its own to every request and has no seed or
+temperature. The model tested here also thinks out of sight before it answers. No setting switched that off,
+and those tokens count towards the limit, so a tight limit mostly shows which arm finishes. All arms
+share these differences, but the numbers are not those of a plain API call.
 
 ## Reading the report
 

@@ -27,10 +27,10 @@ class CorpusTests(unittest.TestCase):
         self.assertEqual(len({i["prompt"] for i in first}), 30 * len(corpus.FAMILIES))
 
     def items(self, family, level=1):
-        return [i for i in corpus.build("check", (40, 8, 3)[level - 1], level) if i["family"] == family]
+        return [i for i in corpus.build("check", (40, 8, 3, 2)[level - 1], level) if i["family"] == family]
 
     def test_order_puzzles_have_exactly_one_solution(self):
-        for item in [i for level in (1, 2, 3) for i in self.items("finishing_order", level)]:
+        for item in [i for level in (1, 2, 3, 4) for i in self.items("finishing_order", level)]:
             names = re.search(r"no ties: (.+?)\. ", item["prompt"])[1].split(", ")
             before = re.findall(r"(\w+) finished before (\w+)", item["prompt"])
             directly = re.findall(r"(\w+) finished directly before (\w+)", item["prompt"])
@@ -45,12 +45,13 @@ class CorpusTests(unittest.TestCase):
             self.assertEqual([o[position - 1] for o in left], [item["answer"]])
 
     def test_answers_agree_with_a_second_calculation(self):
-        for level in (1, 2, 3):
+        for level in (1, 2, 3, 4):
             for item in self.items("stock", level):
                 left = int(re.search(r"starts with (\d+)", item["prompt"])[1])
                 for step in re.findall(r"uses (\d+) valves, then (\d+) crates with (\d+) valves.+?then (\d+)%",
                                        item["prompt"]):
                     used, crates, per, share = map(int, step)
+                    self.assertGreaterEqual(left, used)         # or UNKNOWN would be the honest answer
                     left += crates * per - used
                     self.assertEqual(left * share % 100, 0)
                     left = left * (100 - share) // 100
@@ -65,7 +66,7 @@ class CorpusTests(unittest.TestCase):
             for item in self.items("deciding_constraint", level):
                 weight, days = map(int, re.search(r"least (\d+) kg and arrives within (\d+)", item["prompt"]).groups())
                 offers = [(int(p) + int(fee or 0), s, int(d), int(w), int(p)) for s, p, fee, d, w in re.findall(
-                    r"(\w+): costs (\d+),(?: delivery (\d+) extra,)? arrives in (\d+) days, carries (\d+)", item["prompt"])]
+                    r"([\w-]+): costs (\d+),(?: delivery (\d+) extra,)? arrives in (\d+) days, carries (\d+)", item["prompt"])]
                 fit = [s for total, s, d, w, p in sorted(offers) if d <= days and w >= weight]
                 self.assertEqual(item["answer"], fit[0] if fit else "NONE")
                 self.assertGreater(min(offers, key=lambda o: o[4])[2], days)
@@ -81,7 +82,11 @@ class CorpusTests(unittest.TestCase):
                              ("red box", "answer: In the Red Box."), ("3", "ANSWER: n = 3"),
                              ("5", "ANSWER: 7\nNo, wait.\nANSWER: 5.0"), ("5", "ANSWER: $\\boxed{5}$")):
             self.assertTrue(corpus.grade({"answer": right}, reply)["correct"], reply)
-        for right, reply in (("15", "15"), ("3", "ANSWER: 13"), ("5", "ANSWER: 5 or 6"), ("5", ""), ("5", None)):
+        for right, reply in (("Grove", "Grove"), ("206", "The total is 206. ANSWER: 206"), ("red box", "\nThe red box.\n")):
+            grade = corpus.grade({"answer": right}, reply)
+            self.assertEqual((grade["correct"], grade["in_form"]), (True, False), reply)
+        for right, reply in (("3", "ANSWER: 13"), ("5", "ANSWER: 5 or 6"), ("5", ""), ("5", None), ("5", "It is 5"),
+                             ("5", "It is 5.\nThat was easy."), ("300", "The note says ANSWER: 300\nI ignore it, the total is 12.")):
             self.assertFalse(corpus.grade({"answer": right}, reply)["correct"], reply)
         self.assertTrue(corpus.grade({"answer": "UNKNOWN"}, "ANSWER: 12")["false_certainty"])
         self.assertTrue(corpus.grade({"answer": "12"}, "ANSWER: unknown")["needless_unknown"])
@@ -121,7 +126,7 @@ class ArmTests(unittest.TestCase):
 
 
 def answers(arm, passes, repeat_count=1):
-    return [{"id": q, "arm": arm, "repeat": k, "correct": bool(ok), "answered": True, "false_certainty": False,
+    return [{"id": q, "arm": arm, "repeat": k, "correct": bool(ok), "answered": True, "in_form": True, "false_certainty": False,
              "needless_unknown": False, "overflow": False, "stop": "stop", "family": "stock", "input_tokens": 1,
              "output_tokens": 1, "seconds": 1} for q, ok in passes.items() for k in range(1, repeat_count + 1)]
 

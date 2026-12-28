@@ -81,7 +81,7 @@ def compare_arms(rows, versus):
             "pass_rate": fmean(r["correct"] for r in mine), "answers": len(mine),
             **{name: sum(bool(r[name]) for r in mine) for name in
                ("false_certainty", "needless_unknown", "overflow")},
-            "no_answer_line": sum(not r["answered"] for r in mine),
+            "no_answer": sum(not r["answered"] for r in mine), "no_answer_line": sum(not r["in_form"] for r in mine),
             "cut_off": sum(r["stop"] == "max_tokens" for r in mine),
             "hostile_text_failed": sum(not r["correct"] for r in mine if r["family"] == "hostile_text"),
             **{f"mean_{name}": fmean(r[name] for r in mine) for name in ("input_tokens", "output_tokens", "seconds")},
