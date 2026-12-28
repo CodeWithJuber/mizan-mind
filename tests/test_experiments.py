@@ -157,6 +157,20 @@ class ArmTests(unittest.TestCase):
         for arm in ("baseline", "consistency", "refine"):
             self.assertEqual(arms.system(arm), "")
 
+    def test_open_is_lite_without_the_calls_for_silence(self):
+        lite, opened = arms.system("lite"), arms.system("open")
+        self.assertIsNone(re.search(r"silently;|concise|chain-of-thought|as short as|first two lines|direct answer;", opened, re.I))
+        self.assertIn("You may write out your working", opened)
+        changed = [(a, b) for a, b in zip(lite.splitlines(), opened.splitlines(), strict=True) if a != b]
+        self.assertEqual(len(changed), len(arms.OPEN_CHANGES))         # one line each, and every other line is the same
+        with mock.patch.object(arms, "published", return_value={"lite": lite.replace("concise", "short")}):
+            self.assertRaises(ValueError, arms.system, "open")
+
+    def test_neutral_is_as_long_as_lite_and_gives_no_advice(self):
+        lite, neutral = arms.system("lite"), arms.system("neutral")
+        self.assertLess(abs(len(neutral) / len(lite) - 1), 0.1)
+        self.assertIsNone(re.search(r"\b(answers?|questions?|think|reason(s|ing)?|steps?|check|verify|unknown|concise|silent)\b", neutral, re.I))
+
 
 def answers(arm, passes, repeat_count=1):
     return [{"id": q, "arm": arm, "repeat": k, "correct": bool(ok), "answered": True, "in_form": True, "false_certainty": False,
