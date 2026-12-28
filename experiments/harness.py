@@ -76,7 +76,7 @@ def answer(arm, budget, context, temperature):
 
         if arm == "consistency":
             outs = [await ask(start, budget // 3) for _ in range(3)]
-            said = [corpus.given(o.completion) for o in outs]
+            said = [None if o.stop_reason == "max_tokens" else corpus.given(o.completion) for o in outs]
             votes = Counter(corpus.plain(s) for s in said if s)
             best = votes.most_common(1)[0][0] if votes else None
             final = next((o for o, s in zip(outs, said) if s and corpus.plain(s) == best), outs[0])
@@ -113,21 +113,23 @@ def answer(arm, budget, context, temperature):
 def checked():
     """Code compares the last ANSWER line with the stored answer. No model grades anything."""
     async def score(state, target):
-        result = corpus.grade({"answer": target.text}, state.output.completion)
-        if state.metadata["overflow"]:
+        result = corpus.grade({"answer": target.text, "prompt": state.input_text}, state.output.completion)
+        if state.metadata["overflow"] or state.metadata["stop"] == "max_tokens":
             result["correct"] = False
         return Score(value=float(result["correct"]), answer=result["given"], metadata=result)
     return score
 
 
 @task
-def mizan(corpus_file, arm, budget, context, temperature):
+def mizan(corpus_file, corpus_sha, arm, budget, context, temperature):
     data = [Sample(id=i["id"], input=i["prompt"], target=i["answer"], metadata={"family": i["family"]})
             for i in corpus.load(corpus_file)]
-    # The arm's own text is part of the task name, so a changed prompt never reuses old answers.
+    # The arm's own text and the questions are part of the task name, so neither can change and reuse old answers.
     digest = hashlib.sha256(arms_module.system(arm).encode()).hexdigest()[:12]
     return Task(dataset=data, solver=answer(arm, budget, context, temperature), scorer=checked(),
-                name=f"{arm.replace(':', '-')}-{digest}", metadata={"arm": arm, "prompt_sha": digest})
+                name=f"{arm.replace(':', '-')}-{digest}-{corpus_sha[:12]}",
+                metadata={"arm": arm, "prompt_sha": digest, "corpus_sha": corpus_sha, "budget": budget,
+                          "context": context, "temperature": temperature})
 
 
 def run(args):
@@ -135,8 +137,9 @@ def run(args):
     unknown = [a for a in arms if a not in arms_module.ARMS and not a.startswith("rules:")]
     if unknown:
         raise SystemExit(f"unknown arm: {', '.join(unknown)}. Known: {', '.join(arms_module.ARMS)}")
+    sha = hashlib.sha256(args.corpus.read_bytes()).hexdigest()
     ok, _ = eval_set(
-        [mizan(str(args.corpus.resolve()), a, args.budget, args.context, args.temperature) for a in arms],
+        [mizan(str(args.corpus.resolve()), sha, a, args.budget, args.context, args.temperature) for a in arms],
         log_dir=str(args.logs), model=args.model, epochs=args.repeats, max_tasks=1, max_samples=args.parallel,
         max_connections=args.parallel, limit=args.limit, retry_attempts=2, display="plain", log_samples=True,
         log_dir_allow_dirty=True)
@@ -153,10 +156,15 @@ def export(args):
             grade, meta = s.scores["checked"].metadata, s.metadata
             rows.append({"id": s.id, "family": meta["family"], "arm": log.eval.metadata["arm"],
                          "prompt_sha": log.eval.metadata["prompt_sha"], "model": log.eval.model, "repeat": s.epoch,
+                         **{k: log.eval.metadata[k] for k in corpus.SETTINGS},
                          **grade, "correct": bool(s.scores["checked"].value),
                          **{k: meta[k] for k in ("overflow", "stop", "calls", "tools_used", "input_tokens",
                                                  "output_tokens", "seconds", "cost_usd")},
                          "response": s.output.completion})
+    try:
+        corpus.same_settings(rows)
+    except ValueError as exc:
+        raise SystemExit(f"{exc}. Use one log folder for each file of questions and each set of limits.") from None
     rows.sort(key=lambda r: (r["model"], r["arm"], r["id"], r["repeat"]))
     keys = {(r["model"], r["arm"], r["id"], r["repeat"]) for r in rows}
     if len(keys) != len(rows):

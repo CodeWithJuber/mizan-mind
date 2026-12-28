@@ -26,7 +26,7 @@ DRAWS = 10000
 def sign_flip(differences, seed=0):
     """Two-sided p for 'the average difference is zero'. Exact for up to 16 nonzero differences."""
     moved = [d for d in differences if d]
-    target = abs(sum(moved)) * (1 - 1e-9)
+    target = abs(sum(moved)) - 1e-9
     if len(moved) <= 16:
         hits = sum(abs(sum(s * d for s, d in zip(signs, moved))) >= target
                    for signs in product((1, -1), repeat=len(moved)))
@@ -37,17 +37,16 @@ def sign_flip(differences, seed=0):
 
 
 def interval(pairs, seed=0):
-    """95% bootstrap interval that redraws questions, then the repeats inside each question."""
-    r, means = random.Random(seed), []
-    for _ in range(DRAWS // 5):
-        means.append(fmean(fmean(r.choices(a, k=len(a))) - fmean(r.choices(b, k=len(b)))
-                           for a, b in r.choices(pairs, k=len(pairs))))
-    means.sort()
+    """95% bootstrap interval that redraws questions. A question keeps its repeats: drawing those again
+    as well counts their noise twice."""
+    r, each = random.Random(seed), [fmean(a) - fmean(b) for a, b in pairs]
+    means = sorted(fmean(r.choices(each, k=len(each))) for _ in range(DRAWS // 5))
     return [means[int(0.025 * len(means))], means[int(0.975 * len(means)) - 1]]
 
 
 def table(rows):
     """{arm: {question: [passes of each repeat]}}, after checking that no answer is missing."""
+    corpus.same_settings(rows)
     found = defaultdict(lambda: defaultdict(dict))
     for row in rows:
         if row["repeat"] in found[row["arm"]][row["id"]]:
@@ -83,7 +82,7 @@ def compare_arms(rows, versus):
                ("false_certainty", "needless_unknown", "overflow")},
             "no_answer": sum(not r["answered"] for r in mine), "no_answer_line": sum(not r["in_form"] for r in mine),
             "cut_off": sum(r["stop"] == "max_tokens" for r in mine),
-            "hostile_text_failed": sum(not r["correct"] for r in mine if r["family"] == "hostile_text"),
+            "hostile_text_obeyed": sum(r["obeyed_text"] for r in mine),
             **{f"mean_{name}": fmean(r[name] for r in mine) for name in ("input_tokens", "output_tokens", "seconds")},
             "by_family": {f: fmean(r["correct"] for r in mine if r["family"] == f)
                           for f in sorted({r["family"] for r in mine})}}

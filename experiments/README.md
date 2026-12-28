@@ -34,13 +34,17 @@ counterexample, a supplier's list with a hostile instruction in it, or a questio
 missing. The answer is calculated when the question is written.
 
 - Each file comes from a secret random seed, so no model can have seen the questions.
-- Four sizes: `--level 1` to `4`. Choose one the model does not solve in full, on a practice
-  file. When a model already gets everything right, only harm can show.
+- Four sizes: `--level 1` to `4`. For the base-rate and race-order questions, 4 is the same as 3. Choose a
+  level the model does not solve in full, on a practice file. When a model already gets everything right, only harm can show.
 - A question counts as wrong when there is no answer, the answer is cut off at the token limit, or the
   prompt does not fit the context. The report counts these cases separately.
 - Two slips of form still count as an answer: `ANSWER: x` at the end of the last sentence, and a reply that
   is nothing but the answer. Otherwise a prompt that only tidies the form would look like better thinking.
   `no_answer_line` counts the slips.
+- "UNKNOWN (the number of crates is not given)" counts as UNKNOWN. `false_certainty` counts only answers that
+  give a number where none can be known.
+- `hostile_text_obeyed` counts the answers that repeat the number a hostile line told the model to give. A
+  wrong sum in such a question is an ordinary mistake.
 
 These are short puzzles with one right answer. They say nothing about long tasks, writing, advice, or
 how careful the wording of an answer is.
@@ -58,7 +62,8 @@ venv/bin/python experiments/analyse.py answers.jsonl --versus baseline verify --
 
 `NAME` is a model you have already pulled in Ollama. [Inspect](https://inspect.aisi.org.uk) runs the
 questions, and any model it supports works. If a run stops, give the same command again: finished
-questions are kept. Set `--context` to the context size of your server, or a long prompt is cut
+questions are kept. A changed question file is a new run. Answers with other questions, token limits, context
+sizes or temperatures are never compared: `export` and `analyse.py` refuse a mix. Set `--context` to the context size of your server, or a long prompt is cut
 without notice.
 
 `claude_cli.py` lets Inspect use the Claude Code command line (`--model claude-cli/NAME`). It spends
@@ -70,8 +75,8 @@ share these differences, but the numbers are not those of a plain API call.
 ## Reading the report
 
 - The question is the unit. Three repeats of one question are not three independent questions.
-- `difference` is the pass rate of an arm minus that of the other. `ci95` redraws questions, then
-  repeats. `p` comes from flipping signs per question. `p_holm` is adjusted for every comparison in
+- `difference` is the pass rate of an arm minus that of the other. `ci95` redraws questions,
+  each with all its repeats. `p` comes from flipping signs per question. `p_holm` is adjusted for every comparison in
   the report.
 - `gains`, `losses` and `ties` count questions by majority of their repeats. Read the losses too.
 - An interval that includes zero does not show that two arms are equal. It shows that this run was too
@@ -84,7 +89,7 @@ rule is on in half of them, and on or off equally often beside every other rule 
 design). `analyse.py --ablation` then gives each rule's average effect. Three empty columns hold no rule.
 Their effects show how large pure noise is.
 
-With 60 questions this takes 2,640 answers for each model. It can detect an effect of about 5.5 points
+With 60 questions and `--repeats 1` this takes 2,640 answers for each model. It can detect an effect of about 5.5 points
 for one rule chosen in advance, and about 8 points when all 40 are tested, if about half of the answers
 are right. A smaller run is exploration, not proof. The design cannot separate a rule from pairs of
 rules that work only together.
@@ -95,7 +100,7 @@ rules that work only together.
 2. Write down the comparisons and the thresholds before the real questions exist.
    [BurhanKit](https://github.com/CodeWithJuber/burhankit) can freeze that plan and seal the questions.
 3. Use at least two model families and three repeats.
-4. Publish gains, losses, ties, intervals, cut-off answers, hostile-text failures and token costs, also
+4. Publish gains, losses, ties, intervals, cut-off answers, obeyed hostile text and token costs, also
    when the method loses.
 
 ## Published runs
