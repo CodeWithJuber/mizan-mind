@@ -1,0 +1,9 @@
+This is a note from burhan. The data that was here is sealed.
+
+File: data/rules.jsonl
+Size: 39817 bytes
+sha256: 8c25eb68441aedc13365a5f04a30b48685720049a4aa8b2b8c9360bb28e153d5
+Sealed: 2026-12-28T02:48:10Z
+
+`burhan eval` puts it back here just before the frozen evaluation runs, and it stays.
+Until then nobody should look at it: a test shaped by its own answers shows nothing.

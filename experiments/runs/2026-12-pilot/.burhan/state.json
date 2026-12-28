@@ -1,0 +1,151 @@
+{
+ "assumptions": [
+  {
+   "id": "A1",
+   "status": "open",
+   "text": "the hosted model that answers is the same model for the whole run",
+   "time": "2026-12-28T02:48:09Z"
+  },
+  {
+   "id": "A2",
+   "status": "open",
+   "text": "each part of the local runs fits the 6,144-token context, so that nothing is cut without notice",
+   "time": "2026-12-28T02:48:09Z"
+  }
+ ],
+ "checkpoints": [
+  {
+   "auto": true,
+   "id": "CP1",
+   "manifest_sha": "ae9074951c63fae36f74ff13f3b07b742726a703c170b9db8817b6f4cd9c0836",
+   "note": "before the freeze",
+   "time": "2026-12-28T03:04:38Z"
+  }
+ ],
+ "created": "2026-12-28T02:48:09Z",
+ "deviations": [],
+ "dry": [
+  {
+   "cmd": [
+    "python3",
+    "evaluate.py",
+    "data/practice_small.jsonl",
+    "data/practice_local.jsonl",
+    "data/practice_rules.jsonl",
+    "practice"
+   ],
+   "exit": 0,
+   "files": {
+    "evaluate.py": "16ffaad8cc71fe771cb12a117043214544d4d1a1a2b34e87853b5a0b788de633",
+    "pinned.json": "70e3e48a172c2859eedb0d208ce138396d8c8fc40913bf1663d5ea4ba4cef694"
+   },
+   "log": ".burhan/dry_1.txt",
+   "n": 1,
+   "seconds": 793.0,
+   "time": "2026-12-28T03:01:29Z"
+  }
+ ],
+ "evals": [],
+ "freeze": {
+  "command": [
+   "python3",
+   "evaluate.py",
+   "data/hosted.jsonl",
+   "data/local.jsonl",
+   "data/rules.jsonl",
+   "results"
+  ],
+  "files": {
+   "card.md": {
+    "first_sha": "4f5120b4b444555b863c64aeb767ff2cdca5b7b32b238142e43822231bc520b4",
+    "sha": "4f5120b4b444555b863c64aeb767ff2cdca5b7b32b238142e43822231bc520b4",
+    "unlocked": false
+   },
+   "evaluate.py": {
+    "first_sha": "16ffaad8cc71fe771cb12a117043214544d4d1a1a2b34e87853b5a0b788de633",
+    "sha": "16ffaad8cc71fe771cb12a117043214544d4d1a1a2b34e87853b5a0b788de633",
+    "unlocked": false
+   },
+   "pinned.json": {
+    "first_sha": "70e3e48a172c2859eedb0d208ce138396d8c8fc40913bf1663d5ea4ba4cef694",
+    "sha": "70e3e48a172c2859eedb0d208ce138396d8c8fc40913bf1663d5ea4ba4cef694",
+    "unlocked": false
+   }
+  },
+  "files_present": 105,
+  "tests": {
+   "K1": "we are wrong if lite is worse than no prompt on the hosted model at 900 tokens, with the whole interval below zero. {pass if E3 >= 0}",
+   "K2": "we are wrong if lite is worse than no prompt on the two local models together, with the whole interval below zero. {pass if E7 >= 0}",
+   "M1": "on the hosted model at 2,700 tokens, lite loses no more than 5 points. {pass if E4 >= -5}",
+   "P1": "on the hosted model at 900 tokens, `consistency` is worse than no prompt, because each of its calls gets a third of the limit. {pass if E9 < 0}",
+   "P2": "no single rule has a detectable effect in the rule-by-rule run after correction for 40 rules. That run allows 1,100 tokens, because about half the answers are finished then. So it shows which rules make answers longer or shorter, not which make them wiser. {pass if E10 >= 0.05}",
+   "S1": "on the hosted model at 900 tokens, lite is better than no prompt: the lower end of the interval is above zero. {pass if E2 > 0}",
+   "S2": "on the two local models together, lite is better than no prompt: the lower end of the interval is above zero. {pass if E6 > 0}",
+   "S3": "on the two local models together, lite is better than `consistency`: the lower end of the interval is above zero. {pass if E8 > 0}"
+  },
+  "time": "2026-12-28T03:04:38Z"
+ },
+ "gates": {},
+ "lens": "quranic",
+ "lens_log": [
+  {
+   "action": "Publish the results that speak against our own method in the same place and in the same detail as those that speak for it.",
+   "at": "",
+   "passage": "4:135",
+   "skip": "",
+   "source": "Abdel Haleem and Saheeh International; tafsir Ibn Kathir (abridged), quran.com",
+   "state": "S0",
+   "time": "2026-12-28T02:48:09Z"
+  }
+ ],
+ "log": {
+  "head": "2c7a20cdb3cceef90c378527fb7129687f17cac707beed7c3c348e69f4e82056",
+  "lines": 8
+ },
+ "loops": 0,
+ "mode": "validation",
+ "schema": 3,
+ "seal_times": {
+  "data/hosted.jsonl": {
+   "sealed": "2026-12-28T02:48:10Z",
+   "seconds_unsealed": 0
+  },
+  "data/local.jsonl": {
+   "sealed": "2026-12-28T02:48:10Z",
+   "seconds_unsealed": 0
+  },
+  "data/rules.jsonl": {
+   "sealed": "2026-12-28T02:48:10Z",
+   "seconds_unsealed": 0
+  }
+ },
+ "sealed": {
+  "data/hosted.jsonl": "d12caa9e809f855a1d2f95c98cc2db44ff5d121868d8c5b86342a34c7c56c183",
+  "data/local.jsonl": "89a72c41a6890627bcb549fe17d6fa1adfced67da26e40b870bc721197671220",
+  "data/rules.jsonl": "8c25eb68441aedc13365a5f04a30b48685720049a4aa8b2b8c9360bb28e153d5"
+ },
+ "sources": [],
+ "type": "empirical",
+ "vault": {
+  "data/hosted.jsonl": {
+   "blob": "d12caa9e809f855a1d2f95c98cc2db44ff5d121868d8c5b86342a34c7c56c183.gz",
+   "mode": 420,
+   "mtime_ns": 1798426090022010283,
+   "size": 78482
+  },
+  "data/local.jsonl": {
+   "blob": "89a72c41a6890627bcb549fe17d6fa1adfced67da26e40b870bc721197671220.gz",
+   "mode": 420,
+   "mtime_ns": 1798426090069677091,
+   "size": 10348
+  },
+  "data/rules.jsonl": {
+   "blob": "8c25eb68441aedc13365a5f04a30b48685720049a4aa8b2b8c9360bb28e153d5.gz",
+   "mode": 420,
+   "mtime_ns": 1798426090229263660,
+   "size": 39817
+  }
+ },
+ "verdicts": {},
+ "version": "0.2.1"
+}
