@@ -1,0 +1,90 @@
+# Problem card
+
+Type: empirical
+Mode: validation
+
+## Question
+Do language models give more right answers when they get the lite prompt of Mizan Mind than when they get no
+prompt, with the same limit on generated tokens?
+
+## In plain words
+Mizan Mind is a set of thinking rules that is given to a model before the question. We ask fresh puzzles whose
+answers code can check, once with the rules and once without, and count the right answers. Both sides may write
+equally much. We also try two well-known ways to spend the same tokens without the rules: answer three times and
+take the majority, and draft, criticise, correct.
+
+## Intention
+The person who owns the method asked for a test on unseen questions against strong baselines, rule by rule, on
+more than one model, with good and bad results published alike.
+
+## Gap measure
+Pass rate on the same questions, lite minus no prompt, in points. A question counts by the average of its repeats.
+
+What practice showed, on practice seeds that are not used here:
+
+- The hosted model solves nearly every question of level 3 when it may write 2,700 tokens: 438 of 440 with random
+  halves of the rules. So its roomy run can only show harm. With 900 tokens every miss is a cut-off answer. It thinks
+  out of sight first, and nothing switched that off. So its tight run shows who finishes, not who reasons better. A
+  harder level did not help: each kind of question was then always right or always cut off.
+- With 900 tokens no prompt had 13 of 20 right, lite 7, mini 7, verify 6, `consistency` 1 and `refine` 0. In an older
+  practice run, counted again after a fault was corrected, it was 11, 10, 12, 7, 1 and 0.
+- Two small local models solve 6 and 10 of 20 questions of level 1. Their mistakes are mistakes of reasoning.
+- They often left out the `ANSWER:` line. The reader was changed to accept two such slips, or a prompt that only
+  tidies the form would have looked like better thinking.
+- An independent review of the code found faults in the questions, the grading and the interval: a stock could fall
+  below zero, ticket categories overlapped, a "missing" number did not always matter, cut-off answers could count as
+  right, and repeats made the interval too wide. Later a fault in the limit itself came to light: the program that
+  calls the hosted model went on by itself after a cut-off answer, so an answer could be longer than allowed. All
+  were corrected before the real questions were made.
+
+## Strongest baseline
+No prompt is the control: it differs from lite only in the system prompt. The strong baselines are `consistency`
+(three answers and a vote) and `refine` (draft, critique, correction). They split the same token limit between
+their calls. On the hosted model that starves them, so the fair comparison with `consistency` is on the local models.
+
+## Hypothesis
+The prompt helps small models that answer too fast, because it asks for a check. It does not help the hosted model,
+which already checks. There the prompt makes answers longer, so under the tight limit fewer are finished. Practice
+points that way (24 of 40 without a prompt, 17 of 40 with lite), so S1 is expected to fail and K1 may fire.
+
+## Tests
+"Points" are lite minus the other arm. The interval is a 95% bootstrap over questions, each with all its repeats. Ledger ids:
+E1, E2, E3 are the points, lower end and upper end on the hosted model at 900 tokens; E4 the points at 2,700; E5,
+E6, E7 the points, lower and upper end on the two local models pooled; E8 the lower end against `consistency` on
+the local models; E9 the points of `consistency` against no prompt on the hosted model at 900; E10 the smallest
+Holm-adjusted p of the 40 rules.
+- S1: on the hosted model at 900 tokens, lite is better than no prompt: the lower end of the interval is above zero. {pass if E2 > 0}
+- S2: on the two local models together, lite is better than no prompt: the lower end of the interval is above zero. {pass if E6 > 0}
+- S3: on the two local models together, lite is better than `consistency`: the lower end of the interval is above zero. {pass if E8 > 0}
+- K1: we are wrong if lite is worse than no prompt on the hosted model at 900 tokens, with the whole interval below zero. {pass if E3 >= 0}
+- K2: we are wrong if lite is worse than no prompt on the two local models together, with the whole interval below zero. {pass if E7 >= 0}
+- M1: on the hosted model at 2,700 tokens, lite loses no more than 5 points. {pass if E4 >= -5}
+- P1: on the hosted model at 900 tokens, `consistency` is worse than no prompt, because each of its calls gets a third of the limit. {pass if E9 < 0}
+- P2: no single rule has a detectable effect in the rule-by-rule run after correction for 40 rules. That run allows
+  1,100 tokens, because about half the answers are finished then. So it shows which rules make answers longer or
+  shorter, not which make them wiser. {pass if E10 >= 0.05}
+
+## Data and seeds
+All questions are generated by `experiments/corpus.py` from a random seed that is shown to nobody and not kept. They are
+sealed until the evaluation. `data/hosted.jsonl`: 60 questions of level 3, six of each of the ten kinds.
+`data/local.jsonl`: 20 questions of level 1, two of each kind. `data/rules.jsonl`: 30 questions of level 3 for the
+rule-by-rule run. Three repeats per question and arm, one in the rule-by-rule run. The local models get a different
+seed for each repeat. The hosted model accepts no seed, so its repeats are independent samples.
+
+## Frozen files
+- evaluate.py
+- pinned.json
+
+## Evaluation command
+python3 evaluate.py data/hosted.jsonl data/local.jsonl data/rules.jsonl results
+
+## Given, not learned
+The questions are short puzzles with one right answer, written by the same project as the prompt. The kinds include a
+missing number, a hostile instruction and a wrong summary, which are things the rules speak about. That favours
+the prompt.
+
+## Budget
+Hosted model: 2,760 answers, 4 to 6 US dollars at list price of the account's own usage, about two hours. Local
+models: 360 answers from three arms (no prompt, lite, `consistency`), four to eight hours on four processor cores. Too
+small to see a difference below about 9 points on the hosted model or 15 points on the local ones. The rule-by-rule
+run is exploration: it is too small for effects below about 7 points.

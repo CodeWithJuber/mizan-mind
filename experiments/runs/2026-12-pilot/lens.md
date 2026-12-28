@@ -49,3 +49,4 @@ with a tafsir before using it. Recorded lines are appended below the reference r
 | S9 Claim | Am I claiming more than I know? | 17:85, 12:76 | | |
 | S10 Hand off | Have I returned the trust? | 4:58 | | |
 | S0 | recorded | 4:135 | Abdel Haleem and Saheeh International; tafsir Ibn Kathir (abridged), quran.com | Publish the results that speak against our own method in the same place and in the same detail as those that speak for it. |
+| stuck at S6 | recorded | 12:87 | Abdel Haleem and Saheeh International; tafsir Ibn Kathir (abridged), quran.com | Name the likely cause of each loss and the next test in the claim, so that the prompt gets corrected, and is neither defended nor dropped. |
