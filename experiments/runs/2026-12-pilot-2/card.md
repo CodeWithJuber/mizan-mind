@@ -23,7 +23,16 @@ one observation. In the first run lite stood 17.5 points below no prompt, with a
 
 What practice showed, on practice seeds that are not used here:
 
-TODO: a second practice run is under way. The figures of both come here before the freeze.
+- Twenty questions, each asked once per version on both models, so 40 answers for each version. Right answers: no prompt 20, `mini`
+  14, `open` 12, `neutral` 11, `lite` 9. That is too few to conclude anything, and enough to show where to look.
+- No answer was cut off at 900 tokens. The longest had 778. The longest prompt has 2,621 tokens, so with the answer it needs
+  3,521 of the 6,144 tokens of context.
+- The first wording of `open` only allowed written working. It changed nothing: half of its answers had three tokens or fewer, and 19 of
+  40 were the same text as with `lite`. So it was turned into a request. The change was judged by the length of the answers and not by
+  the score.
+- The request is followed only in part. Answers of 15 tokens or fewer: `lite` 27 of 40, `open` 21, no prompt 19. It was not
+  reworded a second time. Instead the evaluation measures the share of such brief answers (`brief`).
+- Wrong answers with `neutral` are real mistakes in sums or a needless UNKNOWN, not slips of form.
 
 ## Strongest baseline
 No prompt is the control for `lite`, `neutral` and `mini`. `neutral` is the control for length: within one percent of the
@@ -64,6 +73,8 @@ How the results will be read, written down before they exist:
   its words are discussed. If M1 passes too, `mini` is the version to give them.
 - K2 fires: the words add harm beyond the length. The next run looks for which ones.
 - S3 passes: the request for written working is proposed for lite, and tested again before anyone is told that it helps.
+- S3 fails, and `open` has about as many brief answers as `lite`: the request was not followed. Then the run says that such a request inside a
+  long prompt does not work on these models. It says nothing about whether written working would help.
 - S2 and S3 both fail: the cause is still open, and the claim says so.
 - K1 and M1 go by the points themselves and not by their intervals, so luck can tip them when the points lie near the line. The
   claim gives the intervals beside them.
@@ -90,4 +101,6 @@ other things, so a difference between them is not proof about length. granite4 h
 system prompt replaces, so on that model every version with a prompt shares one more difference from no prompt.
 
 ## Budget
-TODO: from the timed practice runs. First estimate: 1,200 answers in five to six hours. No money is spent: both models run on this computer.
+1,200 answers: 120 questions, five versions, two models. One question took 156 seconds for all ten answers in practice, so
+about 5.2 hours on four processor cores. With the spread seen in practice, a difference of 8 to 9 points is found in four of five
+cases. The first run found 17.5. A run that stops goes on with the same command. No money is spent: both models run on this computer.

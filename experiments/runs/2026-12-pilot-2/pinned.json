@@ -2,7 +2,7 @@
  "files": {
   "experiments/corpus.py": "f0e3bca2061a95c0c4c1e72feee8b1baa4ac1a5877e3bcc75b12eeb929b1c83d",
   "experiments/harness.py": "93c4ed03b11934115847b26a680383f3b1d4a9a243c68d40d96e2820dc988f53",
-  "experiments/arms.py": "70317d1f7f6e4096a33e90d17632838fcc9b04ff45c9dfb484e51687f742bc6b",
+  "experiments/arms.py": "680dc26b52603bef87c43961a52201319561f71267041c51731f22c13c853e54",
   "experiments/analyse.py": "8966fcc64f3c9f9526e3846ae839f8861fdb813bb3cda6eb2fe6b1ab5fb89da7",
   "experiments/claude_cli.py": "3e91be807a3b1bb61c95efa219d8e8f0536b0aafb0231892c4d50f11b6eb0ede",
   "experiments/neutral.txt": "aff59e988f9155543f571bc35d2920a849bac90e4d6e22f21ebd8c3fd8d3bd85",

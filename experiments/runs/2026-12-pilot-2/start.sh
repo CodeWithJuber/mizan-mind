@@ -8,7 +8,11 @@ cd "$(dirname "$0")"
 [ ! -e data/questions.jsonl ] || { echo "the questions exist already"; exit 1; }
 mkdir -p data
 python3 pin.py
-[ -e data/practice.jsonl ] || python3 ../../corpus.py data/practice.jsonl --per-family 1 --level 1 --seed second-pilot-rehearsal
+if [ ! -e data/practice.jsonl ]; then                                          # two questions are enough to try every step
+  python3 ../../corpus.py data/all.jsonl --per-family 1 --level 1 --seed second-pilot-rehearsal
+  head -2 data/all.jsonl > data/practice.jsonl
+  rm data/all.jsonl
+fi
 python3 ../../corpus.py data/questions.jsonl --per-family 12 --level 1          # a random seed that nobody sees
 python3 "$BURHAN" seal data/questions.jsonl
 python3 "$BURHAN" dry -- python3 evaluate.py data/practice.jsonl practice
