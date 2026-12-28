@@ -74,6 +74,7 @@ def ask(out, model, questions, arms):
             if done.returncode == 0:
                 break
         half = answers.with_suffix(".half")                                        # an export that stops leaves no answers file
+        half.unlink(missing_ok=True)
         subprocess.run([*harness, "export", str(out / f"logs_{name}"), str(half)], env=env, check=True)
         half.rename(answers)
     rows = [json.loads(line) for line in answers.read_text(encoding="utf-8").splitlines()]
@@ -104,6 +105,12 @@ def points(analyse, rows, arm, other, field="correct"):
     pairs = matched(rows, arm, other, field)
     low, high = analyse.interval(pairs)
     return {"points": 100 * fmean(fmean(a) - fmean(b) for a, b in pairs), "low": 100 * low, "high": 100 * high}
+
+
+def both_show_it(alone, name):
+    """Whether both models show a difference: the same direction, and the smaller one at least a quarter of the larger."""
+    small, large = sorted((a[name]["points"] for a in alone.values()), key=abs)
+    return small * large > 0 and abs(small) >= abs(large) / 4
 
 
 def bare_answer(corpus, row, right):
@@ -144,7 +151,7 @@ def main():
         **every_pair(rows), "presence_without_default": alone[NO_DEFAULT]["presence"],
         "cut_off_percent_worst": max(100 * fmean(r["stop"] == "max_tokens" for r in mine if r["arm"] == arm)
                                      for mine in by_model.values() for arm in ARMS),
-        "causes": {name: {"p": p, "p_holm": h, "both_models_same_direction": len({a[name]["points"] > 0 for a in alone.values()}) == 1}
+        "causes": {name: {"p": p, "p_holm": h, "both_models_show_it": both_show_it(alone, name)}
                    for name, p, h in zip(CAUSES, chance, paired.holm(chance), strict=True)},
         "kinder_reading": every_pair(rows, "kinder"), "needless_unknown": every_pair(rows, "needless_unknown"),
         "brief": every_pair(rows, "brief"), "answer_first": every_pair(rows, "answer_first"),

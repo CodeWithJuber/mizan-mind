@@ -35,7 +35,7 @@ What a practice run on 15 throwaway questions showed (folder `tried/`, all seven
 needless UNKNOWN, and not for right answers. It still had the missing input kind, and `related` before two of its sentences were changed.
 
 - One answer was cut off at the token limit, in a kind that is no longer asked. On the four kinds none of 168 was. In the first two runs 3 of 576 such answers were, all
-  three from llama3.2.
+  three from llama3.2. That leaves out the version with three votes, whose answers share one limit.
 - The two long texts shorten the answers on the four kinds: 117 and 121 tokens on average with granite4, against 200 without a prompt, and 68 and 56 with llama3.2, against 187.
 - One answer took 18.5 seconds on average. In the second run it was 27.8 on the same kinds.
 
@@ -70,26 +70,30 @@ is one_line against no prompt on llama3.2 alone. E43 is the largest share of ans
 - K3: we are wrong that length and those calls are enough to explain mini if mini_open is still worse than a text of its length without advice, with the whole interval below zero. {pass if E18 >= 0}
 - M1: the token limit is not what we measure: no version has more than 4% of its answers cut off on either model. {pass if E43 <= 4}
 
-The limit in M1 is 4 of 120 answers. That can move a difference by 2 points at most, and at the rate seen so far chance alone rarely passes it.
+The limit in M1 is 4 of 120 answers. Reached on one model, that moves a difference over both by 1.7 points at most, and reached on both, or in
+K1, by 3.3. At the rate seen so far chance alone rarely passes it.
 
 K1 is tested on llama3.2 alone. Where there is no prompt, granite4 puts in a line of its own, so on granite4 `one_line` does not add a line but changes it.
 
 ## How the results will be read
 Written down before they exist.
 
-Three rules hold for every line below.
+Four rules hold for every line below.
 
 - **A cause is named only if it survives the count.** Five tests look for a cause (K1, S2, K2, S3, K3). If nothing were true, one of them would still show something
   in about one of seven runs. So a cause is named only when its p-value, adjusted for five tests after Holm, is below 0.05 as well. A test that passes
   or fires without that is called a hint.
-- **Both models must agree.** If a difference has opposite signs in the two models, no cause is named for both, and each model is reported alone.
+- **Both models must show it.** A cause is named for both models only if their own differences have the same direction and the smaller is at least a quarter of the larger. Otherwise
+  it is named for the pair of models only, with the figure of each. In the second run `mini` was 27.1 points better than the licence text with granite4 and
+  0.0 with llama3.2, on these four kinds. K1 is about llama3.2 alone, so this rule does not touch it.
+- **A clear difference in a direction that no test expects** (E9, E15 below zero, E17, E41 above zero) is reported as unexpected. No cause is named from it.
 - **No difference found is not "no difference".** The claim then gives the interval, as the most that is still possible.
 
 What each outcome means:
 
 - S1 fails: a loss with this text was not shown. Then S2 and K2 have nothing to explain, and nothing general is said about unrelated texts.
 - S2 passes: less text that is no advice does less harm. Then a shorter prompt is worth trying first. It does not show that less advice does less harm.
-- S2 fails: no gain from a shorter text was shown, and up to E9 points are still possible. If the short text is also worse than no prompt (E21 below zero), a good part of
+- S2 fails: no gain from a shorter text was shown, and up to E9 points are still possible. If the short text is also worse than no prompt (E21 below zero), some of
   the harm is already there at that length. If not, this run cannot say where the harm sets in.
 - K1 fires: on llama3.2 one line of any kind already costs answers. Then the two texts are also read against that line (E31 to E36), which shows what more text adds.
   K1 does not fire: one line costs at most as much as the lower end E41 allows.
@@ -100,8 +104,9 @@ What each outcome means:
   nothing about background that fits one question.
 - S3 passes: those calls are proposed for removal from `mini`, all three together, and that is tested again before anyone is told that it helps.
 - S3 fails: a cost of those calls was not shown, and up to E15 points are still possible.
-- K3 fires: some of the advice left in `mini` does harm beyond its length. The next run looks for which.
-- S1, S2 and S3 pass and no K fires: the hypothesis stands for these two models and four kinds of question, within the intervals, and is not proven.
+- K3 fires: some of the advice left in `mini` does harm beyond its length. The next run looks for which. K3 does not fire: the remaining advice costs at most as much as the
+  lower end E17 allows.
+- S1, S2 and S3 pass and no K fires: the hypothesis was not refuted for these two models and four kinds of question. K1 to K3 then only set limits, and nothing is proven.
 - S1 passes and no cause can be named: the harm is there again, and this run does not explain it.
 - M1 fails: the cut-off answers are counted per version, and no cause is named that they could explain as well.
 
@@ -129,6 +134,7 @@ template ("You are a helpful assistant. Please ensure responses are professional
 
 ## Budget
 1,680 answers: 120 questions, seven versions, two models. That is about 8.6 hours at the speed of the practice, and 13 at the speed of the second run. With the spread of the second
-run on the four kinds, a difference of 10.8 points (S2) or 11.9 points (S3) is found in four of five cases, and smaller ones often are not. If the gain of a short text is
-only the 7.3 points that the kinds picked by the first run alone suggest, S2 fails in about half of all runs. K1 rests on one model, so it finds only larger differences still.
+run on the four kinds, a test passes in four of five cases if the difference is 10.8 points (S2) or 11.9 points (S3). To be named as a cause it must also survive the count
+of five tests, and that takes about 13.2 and 14.5. If the gain of a short text is only the 7.3 points that the kinds picked by the first run alone suggest, S2 fails in about half
+of all runs. K1 rests on one model, so it finds only larger differences still, about 13 to 15 points.
 No money is spent: both models run on this computer. A run that stops goes on with the same command.

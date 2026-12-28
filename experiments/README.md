@@ -34,19 +34,19 @@ without this method. They split the limit between their calls.
 not needed to explain it. If `open` gets answers back, a request for written working belongs in the prompt.
 `open` is made from `lite` when it runs, and stops with an error if `lite` has changed underneath it.
 
-The last five versions ask why a text in front of the question costs answers. Each comparison changes one thing:
+The last five versions ask why a text in front of the question costs answers. Each comparison is made to change one thing:
 
 | Compared | What it tells |
 | --- | --- |
-| `one_line` with `baseline` | whether it is enough that there is a system prompt |
+| `one_line` with `baseline` | whether it is enough that there is a system prompt. Use a model that puts in no line of its own; `granite4` does |
 | `unrelated_short` with `unrelated` | whether the length matters |
-| `related` with `unrelated` | whether it matters that the text has nothing to do with the question |
-| `mini_open` with `mini` | whether the calls for silence cost answers |
-| `mini` with `unrelated_short` | whether the words of `mini` cost more than any text of that length |
+| `related` with `unrelated` | whether a text that mixes the subjects of the questions costs less than one about other things |
+| `mini_open` with `mini` | whether the calls for silence, brevity and an early result cost answers |
+| `mini_open` with `unrelated_short` | whether the rest of the advice in `mini` costs more than a text of that length without advice |
 
 `unrelated.txt` and `related.txt` were written for this experiment by an AI agent. Paragraph by paragraph they have the same number of
 sentences. Neither holds a digit or advice about thinking or answering. A test checks this, and that the unrelated text names none of the
-subjects of the questions.
+subjects of the questions. `related` mixes the subjects of four kinds: stock, base rate, counterexample and hostile text.
 
 `neutral.txt` is the legal code of the Creative Commons Attribution 4.0 licence from its title to section 8(a), with its
 line breaks changed. It is here only as a long text without advice, and licenses nothing in this repository. Creative
