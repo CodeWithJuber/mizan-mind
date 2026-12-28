@@ -47,7 +47,7 @@ python3 scripts/build.py generate
 python3 scripts/build.py check
 ```
 
-`lite` remains an alias for `generate`. The mini prompt must remain within 1,500 characters; edit its `MINI` block in the canonical `SKILL.md`, not the generated prompt.
+`lite` remains an alias for `generate`. The mini prompt must stay within 1,400 characters, which leaves 100 free for hosts with a 1,500 limit; edit its `MINI` block in the canonical `SKILL.md`, not the generated prompt.
 
 ## Tests and packages
 
@@ -82,8 +82,8 @@ If you have a relevant official host validator or CLI, run it and record the exa
 4. **Preserve grading attribution.** Show the hadith grade and grader as the page presents them, including disagreement.
 5. **Label analogy.** Say “weak fit” when the shared cause is weak or absent.
 6. **No rulings.** The generic method does not declare things lawful or unlawful.
-7. **Keep sources separate.** The operating method remains religion-neutral; source detail belongs in Basis.
-8. **Credit QuranEnc and HadeethEnc in the row.** Fill the "Exact text" column beside each verse or hadith, in the form the other rows use. Write "Not found in HadeethEnc." when a search finds no match, and do not treat that as a grade.
+7. **Keep sources separate.** The method comes from religious sources and says so. Source detail belongs in Basis.
+8. **Credit QuranEnc and HadeethEnc in the row.** Use "Exact text" for QuranEnc verse links and "HadeethEnc" for hadith entries. Label any parallel or related report and identify its collection and number when verified. Write "No exact HadeethEnc match found." when a catalog search finds no exact match. Use the cited collection for grading and exact wording.
 9. **Keep their texts out of the repository.** Link to them. Do not commit their translations, explanations or downloads as data files. See [NOTICE.md](NOTICE.md).
 10. **Keep the version current.** Before a release, compare the translation version in the Basis with the one QuranEnc.com shows. If it changed, update every row, NOTICE.md and the preservation hash together.
 
@@ -100,3 +100,14 @@ If you have a relevant official host validator or CLI, run it and record the exa
 ## Versioning
 
 The project uses [semantic versioning](https://semver.org). Below 1.0, changed rule meaning or renumbering is a minor change; wording and source fixes may be patch changes. Record changes in [CHANGELOG.md](CHANGELOG.md) and keep versions synchronized across `plugin.json`, native manifests, marketplace metadata where version fields are present, `CITATION.cff`, and the README badge.
+
+### Releasing
+
+Only a maintainer releases. In one commit on `main`:
+
+1. Put the date into the changelog heading, `## [0.3.0] - 2027-01-15`, and remove the sentence that no version has a tag yet.
+2. Add the same date to `CITATION.cff` as `date-released: 2027-01-15`.
+3. In `SECURITY.md`, replace the two paragraphs under "Supported versions" with what is supported now.
+4. Run `python3 scripts/build.py generate` and then `python3 scripts/build.py release-check v0.3.0`. It names anything that still disagrees.
+
+Then start the Release workflow by hand with the tag. That is a dry run: it checks and builds, and publishes nothing. When it passes, publish a GitHub release with that tag. The workflow attaches the ZIPs, the checksums and the provenance, and creates the attestation.

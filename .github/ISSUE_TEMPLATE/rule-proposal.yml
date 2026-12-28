@@ -7,7 +7,7 @@ body:
     id: rule
     attributes:
       label: The rule, in plain words
-      description: One bold title and one to three sentences, religion-neutral.
+      description: One bold title and one to three sentences, in everyday words.
     validations:
       required: true
   - type: textarea

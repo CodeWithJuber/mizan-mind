@@ -17,7 +17,13 @@ For team work, select the relevant [specialist prompts](scientific-research-agen
 
 The [starter message](scientific-research-agent-prompts.md#starter-message-for-a-research-task) takes a question, observations, hypothesis, constraints and desired output. The word-count example that follows it demonstrates a counterexample and leaves the proposed parser comparison open. The [reading list](scientific-research-agent-prompts.md#sources-and-further-reading) groups research methods, historical records, and Qur’an and tafsir. Open the relevant sources before drawing a claim from them.
 
-When a necessary step is blocked, use [the recursive procedure in the master prompt](scientific-research-agent-prompts.md#when-a-blocker-becomes-the-research-question). Its method table spans ancient dialogue, mathematical proof, comparative observation, experimental design and AI-assisted discovery. Each child is a full investigation with its own local tafsir inquiry and a result the parent can test.
+When a necessary step is blocked, use [the recursive procedure in the master prompt](scientific-research-agent-prompts.md#when-a-blocker-becomes-the-research-question). Its method table spans ancient dialogue, mathematical proof, comparative observation, experimental design and AI-assisted discovery. Each child gets its own evidence, its own test and a result the parent can use. Set the limits in that procedure before the first child: `max_depth`, `max_questions`, `source_budget` and `time_budget`. They cover the whole tree, not each child.
+
+## The Quranic lens
+
+The lens is on by default in an open investigation, and it is bounded. Use it once at the root question, and again only at a real stuck point: a blocker that remains after one change of method. A child question reuses the root reading and does not repeat the inquiry. `lens=none` turns it off. Then use a passage only if the user asks for one.
+
+When the lens is used, consult the passage and its tafsir for their original context. For example, Qur’an 4:135 calls for justice even when testimony counts against oneself, and 5:8 calls for justice despite hostility. A research question inspired by these passages is “Would I accept this same test if the results favored my rival?” Record the outcome using the standards of the field. The lens suggests a question. It does not decide the result, and it gives no religious ruling. [Ibn Kathir on 4:135](https://quran.com/an-nisa/135/tafsirs/en-tafisr-ibn-kathir) · [Ibn Kathir on 5:8](https://quran.com/al-maidah/8/tafsirs/en-tafisr-ibn-kathir)
 
 ## Research protocol
 
@@ -59,7 +65,9 @@ Conclude with the range where each account works, the observation that changed t
 
 Use the same 36 angle IDs as Universal Frontier Research so the two methods can share an experiment record. Choose an angle that could change an observable prediction. Each angle is a prompt and carries no statistical weight.
 
-| Perspective | Ten-degree prompts |
+One turn is one small, recorded change. The degree is only the label of one of the 36 views. It does not say how big the change is: 200° is not a bigger change than 10°. In a Burhan run, record one turn as one `burhan adjust` entry, normally with step +10, which Burhan calls the smallest change that still means something. Burhan also gives that step in degrees of a full turn, but there it is a size. Write the view's label in the text of the change, and do not convert one number into the other.
+
+| Perspective | Views, with their labels |
 | --- | --- |
 | Frame | 10° remove names · 20° change the unit of analysis · 30° ask the inverse question · 40° distinguish existence from construction · 50° separate one answer from a set of answers · 60° change the cost of an error |
 | Evidence | 70° change the observer · 80° hide one recorded fact · 90° measure an intermediate step · 100° perturb the instrument · 110° compare independent evidence · 120° revisit a negative or missing case |
@@ -82,8 +90,6 @@ Build a case record with the date, original question, available observations, ob
 | Ibn al-Haytham, eleventh century. He revisited his own earlier optical account. In a separate demonstration he screened and uncovered one lamp at a time while several illuminated the same aperture. [Optics, I.1 §8 and I.6 §§85–87, Sabra translation](https://commons.warburg.sas.ac.uk/downloads/z603qx40z?locale=it) | Change one contributor, observe the local effect, then restore it and check whether the effect returns. | Establish that a single intervention leaves the other contributors observable and stable. |
 | John Snow, 1854 investigation, published 1855. Nearby London houses used different water suppliers. Snow traced the actual supplier at the house where an illness began. [Snow's account, “Grand Experiment”](https://epi-snow.ph.ucla.edu/Stream3_GrandExperiment_a.html) | Compare similar cases whose relevant exposure differs and verify which exposure each received. | Check comparable denominators, selection and other differences that could explain the result. |
 | Einstein, November 1915. His Mercury calculation explained a previously known discrepancy. His final field equations followed in a separate paper. [Einstein Papers Project chronology](https://www.einstein.caltech.edu/news/one-hundred-years-of-einsteins-field-equations-and-of-the-explanation-of-mercurys-perihelion) | Identify a persistent residual, recover the old result where it works, and test the extension on another observable. | Check that the residual exceeds measurement uncertainty. Distinguish the anomaly used in development from fresh evidence. |
-
-When the user requests Qur’anic reflection, consult the passage and its tafsir for their original context. For example, Qur’an 4:135 calls for justice even when testimony counts against oneself, and 5:8 calls for justice despite hostility. A research question inspired by these passages is “Would I accept this same test if the results favored my rival?” Record the outcome using the standards of the field. [Ibn Kathir on 4:135](https://quran.com/an-nisa/135/tafsirs/en-tafisr-ibn-kathir) · [Ibn Kathir on 5:8](https://quran.com/al-maidah/8/tafsirs/en-tafisr-ibn-kathir)
 
 ## Evidence fit
 
@@ -113,12 +119,12 @@ When sources conflict, show the unresolved material disagreement rather than sel
 
 Use only the sections that help:
 
-- direct conclusion and confidence;
+- direct conclusion and confidence, with any failure or unknown that would change it;
+- other failures, unresolved gaps and verification limits;
 - scope and as-of date;
 - key findings with immediate claim-level citations;
 - evidence and counter-evidence;
-- decision implications or next actions;
-- unresolved gaps and verification limits.
+- decision implications or next actions.
 
 Numeric confidence requires a defensible basis; otherwise use qualitative terms such as high, moderate, low, or undetermined and explain why. Never invent citations, publication metadata, quotations, access dates, or search coverage.
 

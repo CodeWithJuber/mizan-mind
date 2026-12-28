@@ -4,8 +4,7 @@ title: "mizan-mind: an adaptive plain-language thinking and verification method 
 type: software
 authors:
   - name: "Juber Shaikh"
-version: 0.2.0
-date-released: 2026-12-01
+version: 0.3.0
 license: MIT
 repository-code: "https://github.com/CodeWithJuber/mizan-mind"
 keywords:

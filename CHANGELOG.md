@@ -2,15 +2,67 @@
 
 All notable changes are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [semantic versioning](https://semver.org).
 
-## [Unreleased]
+No version has a Git tag or a GitHub release yet. The dates on 0.1.0 and 0.2.0 are changelog dates, not release dates.
+
+## [0.3.0] - Unreleased
+
+### Packaging and release
+
+- Package only the files on a fixed list. An unlisted file, a missing file or any symlink now stops `generate`, `check` and `zip`. Before this, the skill ZIP took every file in the folder and followed symlinks out of it.
+- Rebuild the Codex mirror from an empty folder each time. `check` fails if the mirror holds an extra file.
+- Give the same ZIP bytes for the same sources: sorted entries, one fixed time, mode 0644 and no compression.
+- Write `SHA256SUMS` and `provenance.json` beside the ZIPs. The record holds the version, source commit, dirty flag, package hashes and manifest schema.
+- Add `kimi.plugin.json` for Kimi Code CLI. It was written from [Kimi's plugin documentation](https://www.kimi.com/code/docs/en/kimi-code-cli/customization/plugins.html) and has not been tested in a running Kimi host.
+- Check every version field, the citation date and the changelog heading against each other. Remove links to releases that do not exist, and the release date from `CITATION.cff`.
+- Refuse a skill, hook, agent or server in a place where a host would load it from the repository. Refuse a packaged page that links to a file outside the package; six links in the README did.
+- Add `build.py release-check TAG`, which says whether a commit is ready to release.
+
+### Breaking
+
+- Checklist evidence must be a pointer: `file:`, `cmd:` or `url:`. A full stop or "done" is refused.
+- Finished checks exit 0, including `no_checks` and `reported_refuted`. Exit 1 means pending, blocked, unfinished or a budget that is too small. Exit 2 means invalid input.
+- `scripts/evaluate.py` binds every label to its rubric, prompt and response. Old label files no longer score. The arm `full_context` is now `full`.
+- Replay logs use `mizan.replay/v2`. `mind.py migrate` converts older ones.
+
+### Router, signals and replay
+
+- Add `mind.py signals`, which suggests signals from a request and shows the exact words behind each one. A host may add signals. Dropping a risk signal needs a reason. It asks a yes-or-no question for each risk signal it did not find; answer with `--add` or `--no`. On 160 blind requests the words alone find 0.58 of the risks in English and 0.56 in Hinglish. With the questions answered by a model it is 0.98 and 0.96, at the price of about as many false alarms as hits.
+- Read a request as if its greeting were not there. "Hi, my dad fell and is not waking up" was taken for small talk and got the lightest route.
+- Say in every prompt that carries the rules what to do when waiting could cost a life. Before, that page loaded only when the router had recognised the case, and R23 alone says to wait.
+- Leave the Quranic lens out of the whole prompt with `--lens none`. The core and one reference page still said that it is on.
+- Allow a read-only retry with an attempt cap. Send an exact text lookup to a light route. Separate a missing input, capability, source and image.
+- Fit a prompt to a size with `--budget`: the core and the required checks stay, and what was left out is listed. If the minimum does not fit, it stops.
+- Let a replay switch branches, pause and resume, number its attempts and keep its limits on depth, questions and attempts.
+
+### Working with BurhanKit
+
+- Add `scripts/contract.py`. It writes a question record or a replay log as an evidence statement that `burhan import` reads. The standing is always `reported`.
+- Add `contracts/`: one schema with valid and invalid examples, the same files in both repositories. A pinned hash fails the tests of either one if the copies drift apart.
+
+### Checks
+
+- Run the official Agent Plugins schema check and both `skills-ref` checks in CI, with every tool pinned. CI also builds the packages twice, the second time from a clean clone, and compares them.
+- Add a manual dry run to the release workflow. It runs every check and build and publishes nothing. A real release also attaches the checksums and provenance and creates a GitHub build attestation. That part has not run yet.
+- Make a label stale when its scenario moves to another split, category or mode. Compare reviewer names without spaces or letter case, and refuse a review dated before the response.
+- Refuse to resume a collection with another seed at temperature 0.
+- Run the experiment harness in CI against a mock model, with its packages pinned by hash.
+- Read quoted and block values in the skill frontmatter, and refuse YAML that the checker cannot read.
+- Count table columns the way GitHub does: skip fenced code and escaped pipes, and split at a bare pipe even inside a code span.
+- Count a rule as sourced only when a Basis row that links a source names it in its Rules column.
+
+### Explorer
+
+- Show each angle's own prompt, a question about the chosen scenario, the evidence to expect and the next action.
+- Make the slider 44 pixels high and show a clear outline on the control that has keyboard focus.
+
+### Method, sources and tools
 
 - Credit QuranEnc.com and HadeethEnc.com beside each verse and hadith in the Basis. Add NOTICE.md, which keeps their texts outside the MIT licence, and rules for showing those texts word for word.
-
+- Verify five hadith references in the Basis, identify parallel and related narrations, and attribute the differing assessments of Tirmidhi 2517.
 - Add an optional offline router, prompt builder, evidence checklists and research replay. Preserve workflow checks when a case also needs research.
 - Illustrate the README and guide with three WebP illustrations and eleven accessible SVG diagrams. Bundle the images with the offline explorer in the plugin archive.
-- Separate annotated route checks from a four-condition export, optional local model collection and paired scoring of reviewed responses.
+- Separate annotated route checks from a six-condition export, optional local model collection and paired scoring of reviewed responses.
 - Exercise unit tests, routing and ZIP construction in CI. Include the guide and explorer in the plugin archive. Keep the skill archive text-only.
-
 - Investigate scientific blockers as child questions, consult deep tafsir about the specific obstacle, select historical or modern methods and retest the original claim with the returned evidence.
 - Add a research workflow for challenging an incumbent and a proposed alternative, revisiting stalled investigations and transferring documented discoveries across fields.
 - Add a small-case check that preserves the user's deciding constraint, a rule for when clarification changes an answer, and guidance for reusing verified workflow steps.
@@ -40,7 +92,7 @@ All notable changes are recorded here. The format follows [Keep a Changelog](htt
 
 ## [0.1.0] - 2026-11-29
 
-First public release.
+First public version.
 
 ### Added
 
@@ -51,6 +103,3 @@ First public release.
 - Setup guide for ChatGPT, Claude, Gemini, Copilot, Cursor, Codex, Ollama, local apps and APIs, and a social preview image.
 - Claude Code plugin and marketplace files.
 - Checks, generated-file builds and a ZIP build in `scripts/build.py`, run on every push.
-
-[0.2.0]: https://github.com/CodeWithJuber/mizan-mind/releases/tag/v0.2.0
-[0.1.0]: https://github.com/CodeWithJuber/mizan-mind/releases/tag/v0.1.0

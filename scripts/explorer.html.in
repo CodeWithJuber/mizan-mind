@@ -14,16 +14,18 @@ header,section{border-bottom:1px solid var(--rule);padding:22px 0}header{padding
 h1,h2,p,blockquote{margin:0 0 12px}h1{font-size:clamp(30px,5vw,44px);line-height:1.12;letter-spacing:-.04em}
 h2{font-size:1.32rem;letter-spacing:-.02em}p,footer,small{color:var(--muted)}
 b,output{color:var(--accent)}header b,small{font:600 .86rem ui-monospace,monospace;display:block;margin-bottom:12px}
-select,button{font:inherit;color:var(--ink);border:1px solid var(--rule);border-radius:7px;padding:10px;background:var(--paper);max-width:100%}
+select,button{min-height:44px;font:inherit;color:var(--ink);border:1px solid var(--rule);border-radius:7px;padding:10px;background:var(--paper);max-width:100%}
 button,select,input{cursor:pointer}select{width:100%} button:hover,button[aria-pressed=true]{background:var(--wash);color:var(--accent);border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 label{display:block;margin:6px 0;font-weight:600}blockquote{border-left:3px solid var(--accent);padding:0 16px;margin-top:18px}
 .flow{display:grid;grid-template-columns:1fr auto 1fr auto 1.3fr;align-items:center;gap:12px;margin:22px 0}
 .flow div{background:var(--wash);border-radius:8px;padding:14px;overflow-wrap:anywhere}
 .flow small{margin:0 0 5px}.flow>span{text-align:center;color:var(--accent)}
 #checks{display:flex;gap:6px;flex-wrap:wrap;padding:0;list-style:none;margin:6px 0 12px}
 li{padding:3px 10px;border:1px solid var(--rule);border-radius:20px}#block{color:var(--warn);font-weight:600}
-#stage{width:100%;accent-color:var(--accent);margin:16px 0}#status{display:block;font-weight:700;margin-bottom:6px}
-footer{padding:20px 0;font-size:.9rem}button{margin:0 3px 8px 0}#angle{display:block;margin:14px 0 0;font-weight:600}
+#stage{width:100%;height:44px;accent-color:var(--accent);margin:4px 0}#status{display:block;font-weight:700;margin-bottom:6px}
+footer{padding:20px 0;font-size:.9rem}button{margin:0 3px 8px 0}#angle{margin:14px 0 8px;color:var(--accent);font-weight:600}
+dl{margin:0}dt{font-weight:600}dd{margin:0 0 10px;overflow-wrap:anywhere}
 @media(max-width:650px){.flow{grid-template-columns:1fr;gap:4px}.flow>span{transform:rotate(90deg);justify-self:center}.flow div{padding:10px 14px}}
 </style>
 <main>
@@ -44,14 +46,17 @@ footer{padding:20px 0;font-size:.9rem}button{margin:0 3px 8px 0}#angle{display:b
 </section>
 <section>
 <h2>2. Can a child result settle its parent?</h2>
-<p>Test the claim that the first name always tells us who helped. Move through the recorded investigation to see when the original claim can be judged.</p>
-<label for="stage" id="step"></label><input id="stage" type="range" min="1" max="4" value="3">
+<p id="root"></p>
+<p>Move through the recorded investigation to see when the original question can be judged.</p>
+<label for="stage" id="step"></label><input id="stage" type="range" min="1">
 <div aria-live="polite"><output id="status" for="stage"></output><div id="event"></div><p id="next"></p></div>
 </section>
 <section>
 <h2>3. Try a different perspective</h2>
-<p>Pick a prompt that changes a prediction. The angles are labels for questions, with no statistical weight.</p>
-<label for="anglePick">Research angle</label><select id="anglePick"></select><output for="anglePick" id="angle"></output>
+<p>Pick an angle that could change a prediction. The question uses the scenario chosen in part 1. The angles are labels for questions, with no statistical weight.</p>
+<label for="anglePick">Research angle</label><select id="anglePick"></select>
+<div aria-live="polite"><p id="angle"></p>
+<dl><dt>Question to ask</dt><dd id="angleQuestion"></dd><dt>Evidence to expect</dt><dd id="angleEvidence"></dd><dt>Next action</dt><dd id="angleNext"></dd></dl></div>
 </section>
 <section>
 <h2>4. Can a shortcut identify the helper?</h2>
@@ -63,10 +68,48 @@ footer{padding:20px 0;font-size:.9rem}button{margin:0 3px 8px 0}#angle{display:b
 </section>
 </main>
 <footer>All computations are local examples. No model was evaluated by this page. Records describe reported observations and grant no permission to act.</footer>
+<script type="application/json" id="guide">{
+"10":["If neutral labels replaced every name here, would the right answer change?", "The same answer with labels as with names, or the one name that changes it.", "Rewrite the request with labels such as A and B, answer both versions and compare."],
+"20":["Would the answer change if you judged each item, person or event instead of the whole?", "One count or result per item, next to the overall figure.", "Pick the smaller unit, list its cases and see whether the overall answer still fits them."],
+"30":["What would you expect to see if the opposite answer were the right one?", "An observation that fits the opposite answer and does not fit yours.", "Write the opposite claim in one sentence and look for its best support."],
+"40":["Do you only know that a solution exists, or can you show one that works?", "A worked instance that someone else can run or inspect.", "Build the smallest instance. If you cannot, report only that one may exist."],
+"50":["Could several answers be right, and does the request want one of them or all of them?", "A list of the acceptable answers, or the condition that leaves only one.", "Find a second acceptable answer, or name the condition that rules it out."],
+"60":["Would you give the same answer if a mistake here cost ten times as much?", "The cost of acting wrongly and the cost of waiting wrongly, side by side.", "Name the more costly mistake and add one check that would catch it."],
+"70":["Who else can see this situation, and what would they report that you cannot see?", "A second account from someone with a different view of the same event.", "Ask that person, or read that system's own record, before deciding."],
+"80":["Which single fact, if nobody had told you, would change your answer?", "The answer with that fact hidden, beside the answer with it.", "Hide one fact at a time, then confirm the source of the one that matters most."],
+"90":["What happens between the first step and the final result?", "A reading taken halfway, such as a log line, a partial total or a draft.", "Choose one middle step and record its value before looking at the end result."],
+"100":["Would the reading stay the same if you changed the tool that produced it?", "Two readings of the same thing from different tools or settings.", "Repeat one observation with another tool and note any difference."],
+"110":["Which two sources support this without relying on each other?", "Two sources with separate origins that agree or disagree on one stated point.", "Trace each source to its origin and count a shared origin once."],
+"120":["Which expected case is absent, failed or never recorded?", "The missing record itself, or proof that your search would have found it.", "List the cases you expected and look up the first one with no result."],
+"130":["Which limit are you assuming, and what becomes possible without it?", "The source of the limit, and one option that it rules out today.", "Ask whether the limit is real. If it is, keep it and say where it comes from."],
+"140":["If your main assumption were certain, would the conclusion follow?", "Each step from the assumption to the conclusion, with any gap marked.", "Treat the assumption as true and look for a step that still fails."],
+"150":["Would the answer still seem fair if the two sides changed places?", "The same rule applied to both sides, with the result for each.", "Rewrite the case from the other side and apply the same rule."],
+"160":["What happens if the same request or item arrives twice?", "The state after one arrival, and the state after two.", "Find out how a repeat is recognised before you allow one."],
+"170":["Which two conditions always change together here, and what if only one of them changed?", "A case where one condition changes while the other holds still.", "Find or build that case and record which condition the result follows."],
+"180":["Could two different situations look exactly like this one?", "Two situations with the same visible record and different right answers.", "Write both down and name one observation that separates them."],
+"190":["What is the smallest version of this that is still hard?", "A result for one item, one user or one step.", "Solve the smallest version first and check it by hand."],
+"200":["What should happen when a quantity here is zero, or as large as it can be?", "The result at zero and the result at the largest allowed value.", "Predict both results before testing them."],
+"210":["Does the answer hold for everyone and everything it will be applied to?", "Results from cases outside the group you started with.", "Name one group you left out and check a case from it."],
+"220":["Would the outcome differ if the same events happened in the opposite order?", "The final state for each order.", "Write the events in both orders and compare where they end."],
+"230":["Would you reach the same view after an hour, a month or a year?", "The same measure taken over a shorter period and a longer one.", "Choose a later time to look again and write down what you expect to see."],
+"240":["What happens if one part fails halfway through?", "The state the failure leaves behind, and how someone would notice it.", "Choose one likely fault and list what would need repair."],
+"250":["Could a simple rule or a remembered answer explain this just as well?", "The simple rule's result on the same cases.", "Write the simplest rule you can and see where it fails."],
+"260":["If you change only the cause you suspect, does the result change?", "Results at two levels of that cause, with everything else the same.", "Change that one thing in a safe copy and record the result."],
+"270":["If the suspected cause stays the same, can the result still change?", "Any change in the result while that cause is constant.", "Keep the cause constant, change something else and watch the result."],
+"280":["What other explanation fits what you already know?", "One prediction on which the two explanations disagree.", "State the rival in one sentence and check that prediction."],
+"290":["Which part could you take away without changing the outcome?", "The outcome with the part, and the outcome without it.", "Remove one part in a safe copy and compare the outcomes."],
+"300":["Has this worked before, and can you get that result again?", "The known result, repeated under its original conditions.", "Repeat the known success first, then change one thing."],
+"310":["Who solved a problem of this shape before, and which step did they use?", "A record you opened that shows the step and its result.", "Name the borrowed step and what it has to do here."],
+"320":["How is this case unlike the one you are comparing it with?", "One difference that could make the borrowed step fail.", "Test the step at that difference before relying on it."],
+"330":["Would the verdict change if you measured success another way?", "The same cases scored by both measures.", "Choose the measure the person cares about and say why."],
+"340":["Does the answer hold on a case that played no part in forming it?", "A result from a case you had not looked at before.", "Write your prediction, then open one untouched case."],
+"350":["Which single observation would settle this between the answers that remain?", "An observation that each remaining answer predicts differently.", "Get that observation first and leave the rest."],
+"360":["After all this, what does the original request still need?", "A direct answer to the original words, with what is now known and what is still open.", "Reread the request and answer it in one or two sentences."]
+}</script>
 <script type="application/json" id="examples">__MIZAN_DATA__</script>
 <script>
 const $ = id => document.getElementById(id);
-const {cases, stages, angles, sentences} = JSON.parse($('examples').textContent);
+const {cases, stages, angles, sentences, pairs} = JSON.parse($('examples').textContent);
 const label = value => value.replaceAll('_', ' ').replaceAll('-', ' ');
 const set = (key, value) => { $(key).textContent = value; };
 cases.forEach(({id}, i) => $('case').add(new Option(label(id), i)));
@@ -85,7 +128,6 @@ function displayCase(){
   set('block', plan.blockers.length ? 'Pending resolution of ' + plan.blockers.map(label).join(', ') : '');
 }
 $('case').value=String(cases.findIndex(c=>c.id==='duplicate-order-prevention'));
-$('case').onchange = displayCase;
 displayCase();
 function displayStep(){
   const number=Number($('stage').value);
@@ -94,34 +136,36 @@ function displayStep(){
   set('step', 'Step '+ number + ' of ' + stages.length);
   set('status', label(state.status));
   set('event', event.question || event.evidence);
-  set('next', active ? 'Active test · ' + active.test : 'The third sentence disproves the shortcut.');
+  set('next', active ? 'Active test · ' + active.test : 'No question is open. The record is reported, not independently checked.');
 }
+set('root', 'Original question · ' + stages[0].event.question);
 $('stage').max=stages.length;
+$('stage').value=stages.length-1;
 $('stage').oninput=displayStep;
 displayStep();
-angles.forEach(([angle,title], i)=>$('anglePick').add(new Option(angle+'° · '+title,i)));
-$('anglePick').onchange=()=>{
-  const index=$('anglePick').selectedIndex;
-  const tips=[
-    'Frame · What would count as a different answer to this question?',
-    'Evidence · Which observation could rule out your current explanation?',
-    'Assumptions · What changes when you relax one condition and hold the rest fixed?',
-    'Conditions · Which boundary case could expose a failure?',
-    'Explanations · What would a competing mechanism predict here?',
-    'Transfer · What must still hold when you return to the original problem?'
-  ];
-  set('angle', angles[index][0]+'° — '+tips[Math.floor(index/6)]);
-};
+angles.forEach(([degrees, , prompt], i)=>$('anglePick').add(new Option(degrees+'° · '+prompt,i)));
+const shorten = text => text.length > 120 ? text.slice(0, text.lastIndexOf(' ', 120) + 1 || 120).trim() + '…' : text;
+function displayAngle(){
+  const [degrees, family, prompt, question, evidence, next] = angles[$('anglePick').selectedIndex];
+  const {prompt: request, plan} = cases[$('case').selectedIndex];
+  set('angle', family + ' · ' + degrees + '° ' + prompt);
+  set('angleQuestion', '“' + shorten(request) + '” ' + question);
+  set('angleEvidence', evidence);
+  set('angleNext', (plan.blockers.length ? 'First resolve ' + plan.blockers.map(label).join(', ') + '. ' : '') + next);
+}
 $('anglePick').value='17';
-$('anglePick').onchange();
+$('anglePick').onchange=displayAngle;
+$('case').onchange=()=>{ displayCase(); displayAngle(); };
+displayAngle();
 function shortcut(first){
-  const pair=sentences.slice(first?1:0,first?3:2);
+  const pair=pairs[first?'first':'counts'].map(i=>sentences[i]);
   for(const [i,id] of ['a','b'].entries()){
     set(id,pair[i][0]);
     set(id+'Label','Helper · '+pair[i][1]);
   }
   const words=pair[0][0].toLowerCase().split(' ').sort();
-  set('same',first?pair[0][0].split(' ')[0]:words.map(w=>w+' × 1').join(', '));
+  const count=word=>word + ' × ' + words.filter(w=>w===word).length;
+  set('same',first?pair[0][0].split(' ')[0]:[...new Set(words)].map(count).join(', '));
   $('counts').setAttribute('aria-pressed',String(!first));
   $('first').setAttribute('aria-pressed',String(first));
 }

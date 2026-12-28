@@ -5,13 +5,13 @@
   },
   "metadata": {
     "description": "Adaptive Mizan Mind thinking, workflow, and research plugin for Cursor.",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   "plugins": [
     {
       "name": "mizan-mind",
       "source": ".",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "description": "Adaptive 7-step, 40-rule thinking and verification method for decisions, research, workflows, and AI agents, with progressive references and portable fallbacks.",
       "author": {
         "name": "Juber Shaikh"
