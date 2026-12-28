@@ -13,9 +13,73 @@
    "time": "2026-12-28T07:09:22Z"
   }
  ],
+ "checkpoints": [
+  {
+   "auto": true,
+   "id": "CP1",
+   "manifest_sha": "3194b1bb4a17e5c9e58a4c93f1eda645b230be776b0b518e1c844c3687932419",
+   "note": "before the freeze",
+   "time": "2026-12-28T10:07:51Z"
+  }
+ ],
  "created": "2026-12-28T07:09:21Z",
  "deviations": [],
+ "dry": [
+  {
+   "cmd": [
+    "python3",
+    "evaluate.py",
+    "data/practice.jsonl",
+    "practice"
+   ],
+   "exit": 0,
+   "files": {
+    "evaluate.py": "4b23643dacb333ab4f4c5d9b3826e13dd86d24fbacac443af4b85cd786f23926",
+    "pinned.json": "8742a946c205aef949c4dcf73f361c2cbd0d8fa91ed9b9eceeaac5aa7cda14b7"
+   },
+   "log": ".burhan/dry_1.txt",
+   "n": 1,
+   "seconds": 1094.1,
+   "time": "2026-12-28T10:07:51Z"
+  }
+ ],
  "evals": [],
+ "freeze": {
+  "command": [
+   "python3",
+   "evaluate.py",
+   "data/questions.jsonl",
+   "results"
+  ],
+  "files": {
+   "card.md": {
+    "first_sha": "09e5fde78639493d354a34cc0f41d42333aa6dab62399da7512e2318299cc2e3",
+    "sha": "09e5fde78639493d354a34cc0f41d42333aa6dab62399da7512e2318299cc2e3",
+    "unlocked": false
+   },
+   "evaluate.py": {
+    "first_sha": "4b23643dacb333ab4f4c5d9b3826e13dd86d24fbacac443af4b85cd786f23926",
+    "sha": "4b23643dacb333ab4f4c5d9b3826e13dd86d24fbacac443af4b85cd786f23926",
+    "unlocked": false
+   },
+   "pinned.json": {
+    "first_sha": "8742a946c205aef949c4dcf73f361c2cbd0d8fa91ed9b9eceeaac5aa7cda14b7",
+    "sha": "8742a946c205aef949c4dcf73f361c2cbd0d8fa91ed9b9eceeaac5aa7cda14b7",
+    "unlocked": false
+   }
+  },
+  "files_present": 37,
+  "tests": {
+   "K1": "we are wrong that length explains at least half of the loss if neutral loses less than half as many points as lite. {pass if E19 <= 0}",
+   "K2": "we are wrong that length is the main cause if the words of lite clearly add harm: lite is worse than neutral, with the whole interval below zero. {pass if E9 >= 0}",
+   "M1": "the short version is safe on these models: mini loses no more than 5 points against no prompt. {pass if E13 >= -5}",
+   "P1": "the short version loses less than lite: mini is better than lite, with the whole interval above zero. {pass if E17 > 0}",
+   "S1": "the loss shows again: lite is worse than no prompt, with the whole interval below zero. {pass if E3 < 0}",
+   "S2": "length alone does harm: neutral is worse than no prompt, with the whole interval below zero. {pass if E6 < 0}",
+   "S3": "a request for written working gets answers back: open is better than lite, with the whole interval above zero. {pass if E11 > 0}"
+  },
+  "time": "2026-12-28T10:07:51Z"
+ },
  "gates": {},
  "lens": "quranic",
  "lens_log": [
@@ -30,13 +94,21 @@
   }
  ],
  "log": {
-  "head": "4b5ae3f8ea6ea896b55b8ac542260b2914a2a44dd22272469c4b8a58333ca0e8",
-  "lines": 9
+  "head": "40ef020cb1d5b7f7c2c20813f2e0eb23d8297e9be7e9eee3cfb4209dca4930a0",
+  "lines": 13
  },
  "loops": 0,
  "mode": "validation",
  "schema": 3,
- "sealed": {},
+ "seal_times": {
+  "data/questions.jsonl": {
+   "sealed": "2026-12-28T09:49:36Z",
+   "seconds_unsealed": 0
+  }
+ },
+ "sealed": {
+  "data/questions.jsonl": "e7ee4fa6c8aff069f85a3668d6a1f908752ab7e7af87827753f9a854849cea43"
+ },
  "sources": [
   "arXiv:2603.13351",
   "arXiv:2510.05381",
@@ -45,6 +117,14 @@
   "arXiv:2405.20902"
  ],
  "type": "empirical",
+ "vault": {
+  "data/questions.jsonl": {
+   "blob": "e7ee4fa6c8aff069f85a3668d6a1f908752ab7e7af87827753f9a854849cea43.gz",
+   "mode": 420,
+   "mtime_ns": 1798451376835090379,
+   "size": 61989
+  }
+ },
  "verdicts": {},
  "version": "0.2.1"
 }
