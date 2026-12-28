@@ -20,7 +20,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path[:0] = [str(ROOT), str(ROOT / "experiments")]
 ARMS = ("baseline", "mini", "lite", "neutral", "open")
-LIMIT, CONTEXT = 900, 6144
+LIMIT, CONTEXT, BRIEF = 900, 6144, 15                      # tokens; an answer of BRIEF or fewer shows no working
 PAIRS = {"loss": ("lite", "baseline"), "length": ("neutral", "baseline"), "content": ("lite", "neutral"),
          "working": ("open", "lite"), "short": ("mini", "baseline"), "shorter": ("mini", "lite"), "repaired": ("open", "baseline")}
 
@@ -81,10 +81,14 @@ def main():
     import analyse
     out.mkdir(exist_ok=True)
     rows = [row for model in models for row in ask(out, model, questions)]
+    for row in rows:
+        row["brief"] = row["output_tokens"] <= BRIEF
     found = {name: points(analyse, rows, *pair) for name, pair in PAIRS.items()}
     results = {
         **found, "length_minus_half_loss": found["length"]["points"] - found["loss"]["points"] / 2,
         "needless_unknown": {name: points(analyse, rows, *pair, "needless_unknown") for name, pair in PAIRS.items()},
+        "brief": {name: points(analyse, rows, *pair, "brief") for name, pair in PAIRS.items()},
+        "brief_answers": {arm: sum(r["brief"] for r in rows if r["arm"] == arm) for arm in ARMS},
         "reports": {m: analyse.compare_arms([r for r in rows if r["model"] == m], ["baseline", "lite", "neutral"]) for m in models},
         "answers": len(rows)}
     (HERE / ("results.json" if out.name == "results" else f"results_{out.name}.json")).write_text(
