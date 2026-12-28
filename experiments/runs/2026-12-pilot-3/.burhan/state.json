@@ -1,14 +1,20 @@
 {
  "assumptions": [
   {
+   "covers": "the second run; the first run kept only the names of the models",
+   "evidence": "pin.py read the digests of both models: the same as in pinned.json of the second run",
    "id": "A1",
-   "status": "open",
+   "resolved": "2026-12-28T20:34:43Z",
+   "status": "measured",
    "text": "Both models are the same builds as in the first two runs, so their published answers can set the number of questions",
    "time": "2026-12-28T19:24:57Z"
   },
   {
+   "covers": "210 answers of both models in all seven versions, and evaluate.py stops when the server gives less than 6144",
+   "evidence": "practice: the longest input was 2568 tokens, and 900 more may be written",
    "id": "A2",
-   "status": "open",
+   "resolved": "2026-12-28T20:34:43Z",
+   "status": "measured",
    "text": "The longest prompt, the question and the full answer budget fit into the 6,144 tokens of context",
    "time": "2026-12-28T19:24:57Z"
   }
@@ -30,8 +36,8 @@
   }
  ],
  "log": {
-  "head": "1dc919569e4cadf167beb31bb8ebbb2d3aab5b290200fb3db82023b6e010bece",
-  "lines": 13
+  "head": "0a2a7f75dad5f1b4009cc828ebb7418e42f7095a32e19919e3614f137bc2386f",
+  "lines": 15
  },
  "loops": 0,
  "mode": "validation",

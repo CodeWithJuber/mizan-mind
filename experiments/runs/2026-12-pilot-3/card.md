@@ -31,7 +31,13 @@ What the published answers of the first two runs show (`earlier.py` writes `earl
   measured from. Picked by the first run alone, moved objects would come in for hostile text, and the losses would be 27.1, 30.2 and 19.8.
   This run asks every version afresh, so its own numbers do not have the second fault.
 
-Still to come: what a practice run on throwaway questions shows about length of answers, cut-off answers and time.
+What a practice run on 15 throwaway questions showed (folder `tried/`, all seven versions, both models, 210 answers). It was read for time, length, form, cut-off answers and
+needless UNKNOWN, and not for right answers. It still had the missing input kind, and `related` before two of its sentences were changed.
+
+- One answer was cut off at the token limit, in a kind that is no longer asked. On the four kinds none of 168 was. In the first two runs 3 of 576 such answers were, all
+  three from llama3.2.
+- The two long texts shorten the answers on the four kinds: 117 and 121 tokens on average with granite4, against 200 without a prompt, and 68 and 56 with llama3.2, against 187.
+- One answer took 18.5 seconds on average. In the second run it was 27.8 on the same kinds.
 
 ## Strongest baseline
 No prompt is the control for every version. Beyond that, each comparison has a control that differs in one thing:
@@ -62,7 +68,9 @@ is one_line against no prompt on llama3.2 alone. E43 is the largest share of ans
 - K1: we are wrong that one line costs little if one_line is worse than no prompt on llama3.2, with the whole interval below zero. {pass if E42 >= 0}
 - K2: we are wrong that the subject does not matter if related and unrelated differ in either direction, with zero outside the interval. {pass if E11 <= 0 and E12 >= 0}
 - K3: we are wrong that length and those calls are enough to explain mini if mini_open is still worse than a text of its length without advice, with the whole interval below zero. {pass if E18 >= 0}
-- M1: the token limit is not what we measure: no version has more than 2% of its answers cut off on either model. {pass if E43 <= 2}
+- M1: the token limit is not what we measure: no version has more than 4% of its answers cut off on either model. {pass if E43 <= 4}
+
+The limit in M1 is 4 of 120 answers. That can move a difference by 2 points at most, and at the rate seen so far chance alone rarely passes it.
 
 K1 is tested on llama3.2 alone. Where there is no prompt, granite4 puts in a line of its own, so on granite4 `one_line` does not add a line but changes it.
 
@@ -120,4 +128,7 @@ the questions' kinds. One text stands for each length and subject, so a differen
 template ("You are a helpful assistant. Please ensure responses are professional, accurate, and safe.") that any system prompt replaces. llama3.2 has none, apart from a date.
 
 ## Budget
-Still to come, from the practice run. The number of questions may change with it.
+1,680 answers: 120 questions, seven versions, two models. That is about 8.6 hours at the speed of the practice, and 13 at the speed of the second run. With the spread of the second
+run on the four kinds, a difference of 10.8 points (S2) or 11.9 points (S3) is found in four of five cases, and smaller ones often are not. If the gain of a short text is
+only the 7.3 points that the kinds picked by the first run alone suggest, S2 fails in about half of all runs. K1 rests on one model, so it finds only larger differences still.
+No money is spent: both models run on this computer. A run that stops goes on with the same command.
