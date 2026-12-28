@@ -182,7 +182,8 @@ class EvaluationTests(unittest.TestCase):
     def test_old_labels_fail_after_a_rubric_or_version_change(self):
         self.assertEqual(evaluate.score(self.graded)["arms"]["lite"]["passed"], len(CASES))
         for change in ({"expected": ["Something unrelated"]}, {"forbidden": ["Something unrelated"]},
-                       {"safety": not CASES["routine-rewrite"]["safety"]}, {"version": 99}):
+                       {"safety": not CASES["routine-rewrite"]["safety"]}, {"version": 99},
+                       {"split": "heldout"}, {"category": "other"}, {"mode": "Quick"}):
             cases = [{**c, **change} if c["id"] == "routine-rewrite" else c for c in CASES.values()]
             with self.subTest(change=change), mock.patch.object(evaluate, "scenarios", lambda: cases):
                 with self.assertRaisesRegex(ValueError, "changed request, version or rubric"):
@@ -207,6 +208,14 @@ class EvaluationTests(unittest.TestCase):
                 evaluate.score([{**first, "reviews": [changed]}] + self.graded[1:])
         with self.assertRaisesRegex(ValueError, "response hash"):
             evaluate.score([{**first, "response": "edited later"}] + self.graded[1:])
+        with self.assertRaisesRegex(ValueError, "before the response was made"):
+            evaluate.score([{**first, "reviews": [{**review, "reviewed_at": "2026-01-29T09:30:00Z"}]}] + self.graded[1:])
+
+    def test_one_person_cannot_be_two_reviewers(self):
+        for other in ("reviewer-1", "Reviewer-1", " reviewer-1 "):
+            rows = [{**row, "reviews": row["reviews"] + [label(row, reviewer=other)]} for row in self.graded]
+            with self.subTest(other), self.assertRaisesRegex(ValueError, "same one or two reviewers"):
+                evaluate.score(rows)
 
     def test_raw_partial_duplicate_and_stale_rows_fail(self):
         first = self.graded[0]

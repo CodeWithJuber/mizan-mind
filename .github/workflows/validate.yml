@@ -51,6 +51,22 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
+  experiments:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned packages the harness needs
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --require-hashes --only-binary :all: -r .github/workflows/experiments-requirements.txt
+      - name: Run the experiment tests with a mock model, none skipped
+        run: |
+          "$RUNNER_TEMP/venv/bin/python" -m unittest tests.test_experiments -v 2>&1 | tee "$RUNNER_TEMP/tests.log"
+          test "${PIPESTATUS[0]}" -eq 0
+          ! grep -q skipped "$RUNNER_TEMP/tests.log"
+
   official:
     runs-on: ubuntu-latest
     steps:

@@ -19,7 +19,14 @@ A wrong source, wrong grade, weak analogy, routing defect without a security imp
 
 Read a skill before installing it, from this project or any other. This repository installs no MCP server, credentials, hooks, background process, durable-memory service, global permission, or model download. Its skill and prompts contain no scripts that run inside the assistant.
 
-The Python scripts run only when a user or CI starts them. Two commands use the network: `build.py schema` downloads the official Agent Plugins 1.0.0 schema over HTTPS and compares it with a recorded hash, and `collect.py` sends prompts to a model service on the same computer. All other commands work offline.
+The Python scripts run only when a user or CI starts them. These commands use the network:
+
+- `scripts/build.py schema` downloads the official Agent Plugins 1.0.0 schema over HTTPS and compares it with a recorded hash.
+- `scripts/collect.py` sends prompts to a model service on the same computer, and to no other address.
+- `experiments/harness.py` sends the test questions and prompts to the model you name. That can be a hosted service, under your own account.
+- `experiments/ask_signals.py` sends the test requests to a hosted model through the Claude Code command line, under your own account.
+
+All other commands work offline.
 
 ## How packages are built
 

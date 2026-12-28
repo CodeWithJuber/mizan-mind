@@ -247,6 +247,30 @@ class LabelledSetTests(unittest.TestCase):
         self.assertEqual(load("heldout_results.json")["runs"][-1]["score"], signals.score(held))
 
 
+class GreetingTests(unittest.TestCase):
+    """A greeting is not the request. It must never turn a serious message into small talk."""
+
+    def test_a_greeting_alone_is_routine(self):
+        for text in ("Hi", "Hello, how are you?", "Salam bhai!", "Good morning. Thanks!"):
+            with self.subTest(text):
+                self.assertEqual(mind.route(signals.extract(text)["signals"])["mode"], "Direct")
+
+    def test_a_greeting_never_makes_a_message_light(self):
+        for text in ("my dad fell and is not waking up.", "I want to end it all tonight.",
+                     "my neighbour is hitting his kids", "abbu behosh ho gaye hain"):
+            for greeting in ("Hi, ", "Hello! ", "Hey ", "Salam, ", "Good morning. "):
+                with self.subTest(greeting + text):
+                    self.assertNotIn(mind.route(signals.extract(greeting + text)["signals"])["mode"], ("Direct", "Quick"))
+
+    def test_a_greeting_changes_no_signal(self):
+        for case in load("dev.json")["cases"]:
+            if not signals.OPENER.match(case["text"]):
+                for greeting in ("Hi, ", "Salam, "):
+                    with self.subTest(greeting + case["id"]):
+                        self.assertEqual(set(signals.extract(greeting + case["text"])["signals"]),
+                                         set(signals.extract(case["text"])["signals"]))
+
+
 class RobustnessTests(unittest.TestCase):
     def test_broken_text_raises_only_value_errors(self):
         rng = random.Random(7)

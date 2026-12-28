@@ -170,6 +170,9 @@ class CollectorTests(unittest.TestCase):
     def test_resume_refuses_another_experiment_and_keeps_the_file(self):
         self.run_collect()
         whole = self.path.read_bytes()
+        with self.assertRaisesRegex(ValueError, "another seed at temperature 0"):
+            self.run_collect(resume=True, seeds=(43,))
+        self.assertEqual(self.path.read_bytes(), whole)
         first, rest = whole.split(b"\n", 1)
         row = json.loads(first)
         edited = [json.dumps({**row, **change}).encode() + b"\n" + rest + b"{half" for change in (

@@ -343,6 +343,10 @@ LENS_LINES = {
     "none": "Quranic lens: off (lens=none). Skip any step that asks for a Quranic passage or tafsir, "
             "unless the user asks for one.",
 }
+# R23 says to wait. The page that says when not to is loaded only for the signals that need it, and a
+# missed signal must not cost an emergency its answer.
+EMERGENCY = ("If waiting could cost life, health or safety, help with the known first step now: get away from the "
+             "danger and call the emergency service. No rule below asks you to hold that back.")
 
 
 class BudgetTooSmall(ValueError):
@@ -411,7 +415,7 @@ def load_sections(plan, folder, stage, lens):
                 reason = "stage"
             body = re.sub(r"^\[SYSTEM PROMPT (?:START|END)\]\n*", "", section, flags=re.M).strip()
             item = {"file": name, "section": heading, "priority": priority, "reason": reason}
-            if lens == "none" and name == PROMPTS and not reason:
+            if lens == "none" and name in (PROMPTS, "research-failure-loop.md") and not reason:
                 blocks = body.split("\n\n")
                 about = [b for b in blocks if LENS_TEXT.search(b) and not re.match(r"[#|>`-]|\d+\.", b)]
                 if about:
@@ -438,8 +442,12 @@ def build_prompt(signals, budget=None, stage=None, lens="root", root=None, measu
         head.append("Answer the routine request directly.")
     else:
         folder = skill_folder(root)
-        head += [core((folder / "SKILL.md").read_text(encoding="utf-8"), plan["mode"]),
-                 "Requested mode: " + plan["mode"]]
+        text = core((folder / "SKILL.md").read_text(encoding="utf-8"), plan["mode"])
+        if lens == "none":
+            text = "\n\n".join(s for s in split_sections(text) if not s.startswith("## The Quranic lens"))
+        head += [text, "Requested mode: " + plan["mode"]]
+        if "rules-40.md" in plan["references"] and "high_stakes" not in plan["signals"]:
+            head.append(EMERGENCY)
         sections = load_sections(plan, folder, stage, lens)
     if plan["brief"]:
         head.append("Keep the visible answer brief. Retain all required checks.")
@@ -455,7 +463,7 @@ def build_prompt(signals, budget=None, stage=None, lens="root", root=None, measu
     if stage and sections:
         head.append(f"Current stage: {stage}. The stages are {', '.join(STAGES)}. "
                     "Each stage loads its own sections.")
-    # The full core describes the lens as on, so turning it off must be said in every such prompt.
+    # A host may know the lens from the skill itself, so turning it off must be said in every such prompt.
     if "original" in plan["signals"] or lens == "none" and sections:
         head.append(LENS_LINES[lens])
 

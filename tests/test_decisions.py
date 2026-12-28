@@ -306,6 +306,14 @@ class PromptTests(unittest.TestCase):
             self.assertEqual(out.returncode, 2, bad)
             self.assertNotIn("Traceback", out.stderr)
 
+    def test_an_emergency_is_never_told_to_wait(self):
+        """R23 says to wait. A signal that was missed must not leave that rule standing alone."""
+        for signals in ([], ["write"], ["original"], ["high_stakes"], ["irreversible"], ["multi_source"]):
+            for budget in (None, 60000):
+                with self.subTest(signals=signals, budget=budget):
+                    prompt = mind.build_prompt(signals, budget=budget)["prompt"]
+                    self.assertRegex(prompt, r"call the emergency service")
+
     def test_the_lens_can_be_turned_off(self):
         on = mind.compose(["original"], stage="explore")
         self.assertIn("Quranic lens: on. Use it once at the root question", on)
@@ -314,6 +322,7 @@ class PromptTests(unittest.TestCase):
         for stage in mind.STAGES:
             built = mind.build_prompt(["original", "delegation"], stage=stage, lens="none")
             self.assertIn("Quranic lens: off", built["prompt"])
+            self.assertNotIn("on by default", built["prompt"])
             self.assertNotIn("### 6. ", built["prompt"])
             self.assertNotIn("Consult deep tafsir", built["prompt"])
             self.assertNotIn("quran.com/", built["prompt"])

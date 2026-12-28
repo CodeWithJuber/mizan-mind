@@ -171,6 +171,8 @@ def collect(model, destination, context, limit, call=None, seeds=(42,), temperat
     done = set()
     if resume and destination.exists():
         done, end = completed(destination, {(r["id"], r["arm"]): r for r in requests}, settings)
+        if len({key[2] for key in done} | set(seeds)) > 1 and not temperature:
+            raise ValueError("cannot resume with another seed at temperature 0: it would repeat the same answers")
         if end < destination.stat().st_size:
             print(f"Dropping an unfinished last line from {destination}", file=sys.stderr)
             os.truncate(destination, end)

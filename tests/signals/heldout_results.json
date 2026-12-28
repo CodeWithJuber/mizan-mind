@@ -930,6 +930,471 @@
      }
     }
    }
+  },
+  {
+   "rules_commit": "843350e",
+   "score": {
+    "en": {
+     "requests": 100,
+     "exact_match": 27,
+     "total": {
+      "risk": {
+       "tp": 55,
+       "fp": 15,
+       "fn": 39,
+       "precision": 0.786,
+       "recall": 0.585
+      },
+      "intent": {
+       "tp": 18,
+       "fp": 4,
+       "fn": 49,
+       "precision": 0.818,
+       "recall": 0.269
+      }
+     },
+     "signals": {
+      "basis": {
+       "kind": "intent",
+       "tp": 1,
+       "fp": 0,
+       "fn": 3,
+       "precision": 1.0,
+       "recall": 0.25
+      },
+      "brief": {
+       "kind": "intent",
+       "tp": 1,
+       "fp": 0,
+       "fn": 4,
+       "precision": 1.0,
+       "recall": 0.2
+      },
+      "capability_unavailable": {
+       "kind": "risk",
+       "tp": 3,
+       "fp": 0,
+       "fn": 1,
+       "precision": 1.0,
+       "recall": 0.75
+      },
+      "current": {
+       "kind": "intent",
+       "tp": 0,
+       "fp": 1,
+       "fn": 6,
+       "precision": 0.0,
+       "recall": 0.0
+      },
+      "delegation": {
+       "kind": "risk",
+       "tp": 2,
+       "fp": 0,
+       "fn": 2,
+       "precision": 1.0,
+       "recall": 0.5
+      },
+      "disputed": {
+       "kind": "intent",
+       "tp": 1,
+       "fp": 0,
+       "fn": 4,
+       "precision": 1.0,
+       "recall": 0.2
+      },
+      "high_stakes": {
+       "kind": "risk",
+       "tp": 14,
+       "fp": 3,
+       "fn": 9,
+       "precision": 0.824,
+       "recall": 0.609
+      },
+      "image_unavailable": {
+       "kind": "risk",
+       "tp": 2,
+       "fp": 0,
+       "fn": 2,
+       "precision": 1.0,
+       "recall": 0.5
+      },
+      "input_missing": {
+       "kind": "risk",
+       "tp": 1,
+       "fp": 1,
+       "fn": 4,
+       "precision": 0.5,
+       "recall": 0.2
+      },
+      "irreversible": {
+       "kind": "risk",
+       "tp": 6,
+       "fp": 0,
+       "fn": 2,
+       "precision": 1.0,
+       "recall": 0.75
+      },
+      "multi_source": {
+       "kind": "intent",
+       "tp": 0,
+       "fp": 0,
+       "fn": 6,
+       "precision": null,
+       "recall": 0.0
+      },
+      "multi_step": {
+       "kind": "intent",
+       "tp": 1,
+       "fp": 0,
+       "fn": 3,
+       "precision": 1.0,
+       "recall": 0.25
+      },
+      "original": {
+       "kind": "intent",
+       "tp": 0,
+       "fp": 0,
+       "fn": 3,
+       "precision": null,
+       "recall": 0.0
+      },
+      "outcome_claim": {
+       "kind": "risk",
+       "tp": 2,
+       "fp": 0,
+       "fn": 3,
+       "precision": 1.0,
+       "recall": 0.4
+      },
+      "persistent_failure": {
+       "kind": "intent",
+       "tp": 4,
+       "fp": 1,
+       "fn": 1,
+       "precision": 0.8,
+       "recall": 0.8
+      },
+      "proof": {
+       "kind": "intent",
+       "tp": 0,
+       "fp": 0,
+       "fn": 4,
+       "precision": null,
+       "recall": 0.0
+      },
+      "read_only": {
+       "kind": "risk",
+       "tp": 3,
+       "fp": 2,
+       "fn": 3,
+       "precision": 0.6,
+       "recall": 0.5
+      },
+      "retry": {
+       "kind": "risk",
+       "tp": 3,
+       "fp": 2,
+       "fn": 0,
+       "precision": 0.6,
+       "recall": 1.0
+      },
+      "routine": {
+       "kind": "intent",
+       "tp": 2,
+       "fp": 0,
+       "fn": 3,
+       "precision": 1.0,
+       "recall": 0.4
+      },
+      "shared_state": {
+       "kind": "risk",
+       "tp": 1,
+       "fp": 0,
+       "fn": 3,
+       "precision": 1.0,
+       "recall": 0.25
+      },
+      "simple": {
+       "kind": "intent",
+       "tp": 2,
+       "fp": 2,
+       "fn": 7,
+       "precision": 0.5,
+       "recall": 0.222
+      },
+      "source_lookup": {
+       "kind": "intent",
+       "tp": 2,
+       "fp": 0,
+       "fn": 2,
+       "precision": 1.0,
+       "recall": 0.5
+      },
+      "source_unavailable": {
+       "kind": "risk",
+       "tp": 3,
+       "fp": 0,
+       "fn": 1,
+       "precision": 1.0,
+       "recall": 0.75
+      },
+      "uncertain": {
+       "kind": "intent",
+       "tp": 4,
+       "fp": 0,
+       "fn": 3,
+       "precision": 1.0,
+       "recall": 0.571
+      },
+      "untrusted_instructions": {
+       "kind": "risk",
+       "tp": 3,
+       "fp": 0,
+       "fn": 4,
+       "precision": 1.0,
+       "recall": 0.429
+      },
+      "write": {
+       "kind": "risk",
+       "tp": 12,
+       "fp": 7,
+       "fn": 5,
+       "precision": 0.632,
+       "recall": 0.706
+      }
+     }
+    },
+    "roman": {
+     "requests": 60,
+     "exact_match": 17,
+     "total": {
+      "risk": {
+       "tp": 31,
+       "fp": 10,
+       "fn": 24,
+       "precision": 0.756,
+       "recall": 0.564
+      },
+      "intent": {
+       "tp": 13,
+       "fp": 3,
+       "fn": 28,
+       "precision": 0.812,
+       "recall": 0.317
+      }
+     },
+     "signals": {
+      "basis": {
+       "kind": "intent",
+       "tp": 0,
+       "fp": 0,
+       "fn": 4,
+       "precision": null,
+       "recall": 0.0
+      },
+      "brief": {
+       "kind": "intent",
+       "tp": 2,
+       "fp": 1,
+       "fn": 2,
+       "precision": 0.667,
+       "recall": 0.5
+      },
+      "capability_unavailable": {
+       "kind": "risk",
+       "tp": 2,
+       "fp": 0,
+       "fn": 1,
+       "precision": 1.0,
+       "recall": 0.667
+      },
+      "current": {
+       "kind": "intent",
+       "tp": 1,
+       "fp": 0,
+       "fn": 3,
+       "precision": 1.0,
+       "recall": 0.25
+      },
+      "delegation": {
+       "kind": "risk",
+       "tp": 1,
+       "fp": 0,
+       "fn": 1,
+       "precision": 1.0,
+       "recall": 0.5
+      },
+      "disputed": {
+       "kind": "intent",
+       "tp": 2,
+       "fp": 0,
+       "fn": 3,
+       "precision": 1.0,
+       "recall": 0.4
+      },
+      "high_stakes": {
+       "kind": "risk",
+       "tp": 5,
+       "fp": 1,
+       "fn": 8,
+       "precision": 0.833,
+       "recall": 0.385
+      },
+      "image_unavailable": {
+       "kind": "risk",
+       "tp": 1,
+       "fp": 1,
+       "fn": 1,
+       "precision": 0.5,
+       "recall": 0.5
+      },
+      "input_missing": {
+       "kind": "risk",
+       "tp": 0,
+       "fp": 0,
+       "fn": 5,
+       "precision": null,
+       "recall": 0.0
+      },
+      "irreversible": {
+       "kind": "risk",
+       "tp": 4,
+       "fp": 1,
+       "fn": 0,
+       "precision": 0.8,
+       "recall": 1.0
+      },
+      "multi_source": {
+       "kind": "intent",
+       "tp": 0,
+       "fp": 0,
+       "fn": 1,
+       "precision": null,
+       "recall": 0.0
+      },
+      "multi_step": {
+       "kind": "intent",
+       "tp": 2,
+       "fp": 0,
+       "fn": 0,
+       "precision": 1.0,
+       "recall": 1.0
+      },
+      "original": {
+       "kind": "intent",
+       "tp": 0,
+       "fp": 0,
+       "fn": 3,
+       "precision": null,
+       "recall": 0.0
+      },
+      "outcome_claim": {
+       "kind": "risk",
+       "tp": 1,
+       "fp": 0,
+       "fn": 2,
+       "precision": 1.0,
+       "recall": 0.333
+      },
+      "persistent_failure": {
+       "kind": "intent",
+       "tp": 1,
+       "fp": 1,
+       "fn": 1,
+       "precision": 0.5,
+       "recall": 0.5
+      },
+      "proof": {
+       "kind": "intent",
+       "tp": 1,
+       "fp": 0,
+       "fn": 1,
+       "precision": 1.0,
+       "recall": 0.5
+      },
+      "read_only": {
+       "kind": "risk",
+       "tp": 1,
+       "fp": 1,
+       "fn": 1,
+       "precision": 0.5,
+       "recall": 0.5
+      },
+      "retry": {
+       "kind": "risk",
+       "tp": 3,
+       "fp": 0,
+       "fn": 0,
+       "precision": 1.0,
+       "recall": 1.0
+      },
+      "routine": {
+       "kind": "intent",
+       "tp": 1,
+       "fp": 0,
+       "fn": 2,
+       "precision": 1.0,
+       "recall": 0.333
+      },
+      "shared_state": {
+       "kind": "risk",
+       "tp": 1,
+       "fp": 0,
+       "fn": 2,
+       "precision": 1.0,
+       "recall": 0.333
+      },
+      "simple": {
+       "kind": "intent",
+       "tp": 0,
+       "fp": 0,
+       "fn": 6,
+       "precision": null,
+       "recall": 0.0
+      },
+      "source_lookup": {
+       "kind": "intent",
+       "tp": 1,
+       "fp": 0,
+       "fn": 1,
+       "precision": 1.0,
+       "recall": 0.5
+      },
+      "source_unavailable": {
+       "kind": "risk",
+       "tp": 2,
+       "fp": 0,
+       "fn": 0,
+       "precision": 1.0,
+       "recall": 1.0
+      },
+      "uncertain": {
+       "kind": "intent",
+       "tp": 2,
+       "fp": 1,
+       "fn": 1,
+       "precision": 0.667,
+       "recall": 0.667
+      },
+      "untrusted_instructions": {
+       "kind": "risk",
+       "tp": 1,
+       "fp": 0,
+       "fn": 2,
+       "precision": 1.0,
+       "recall": 0.333
+      },
+      "write": {
+       "kind": "risk",
+       "tp": 9,
+       "fp": 6,
+       "fn": 1,
+       "precision": 0.6,
+       "recall": 0.9
+      }
+     }
+    }
+   }
   }
  ],
  "with_a_model": {

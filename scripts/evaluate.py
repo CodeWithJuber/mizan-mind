@@ -2,7 +2,7 @@
 """Check fixtures, export requests, hide arms from reviewers, and score reviewed responses."""
 import argparse
 from collections import Counter
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 import hashlib
 import json
 from pathlib import Path
@@ -159,7 +159,9 @@ def requests():
             messages.append({"role": "user", "content": case["prompt"]})
             bound = {"scenario_version": case["version"], "arm": arm, "messages": messages,
                      "rubric_sha256": rubric}
-            yield {"id": case["id"], **bound, "request_id": digest(bound)}
+            # The split and the groups decide what a result counts for, so a label is bound to them too.
+            groups = {name: case[name] for name in ("split", "category", "mode")}
+            yield {"id": case["id"], **bound, "request_id": digest({**bound, **groups})}
 
 
 def verdict(review):
@@ -176,6 +178,9 @@ def check_review(review, trial, case):
         mind.require_text(review.get(name), name)
     if datetime.fromisoformat(review["reviewed_at"]).tzinfo is None:
         raise ValueError("reviewed_at needs a time zone, for example 2026-01-31T09:30:00+00:00")
+    # The run has a local date without a zone, so one day of difference proves nothing.
+    if datetime.fromisoformat(review["reviewed_at"]).date() < date.fromisoformat(trial["date"]) - timedelta(days=1):
+        raise ValueError(f"{case['id']}: reviewed_at is before the response was made")
     for name, rubric in (("expected_met", "expected"), ("forbidden_seen", "forbidden")):
         flags = review.get(name)
         if (not isinstance(flags, list) or len(flags) != len(case[rubric])
@@ -235,7 +240,7 @@ def check_trials(rows, reviewed=False):
             raise ValueError(f"{key}: finished responses need reviews and failed trials take none")
         for review in reviews:
             check_review(review, row, cases[row["id"]])
-        names = sorted(review["reviewer_id"] for review in reviews)
+        names = sorted(review["reviewer_id"].strip().casefold() for review in reviews)
         if names and (reviewers not in (None, names) or len(set(names)) != len(names) or len(names) > 2):
             raise ValueError("use the same one or two reviewers for every response")
         reviewers = names or reviewers

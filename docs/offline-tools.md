@@ -160,7 +160,7 @@ What follows from this:
 
 - Answer the questions. That finds almost every risk. Half of the signals are then false alarms, and each one costs an extra check, not a wrong answer.
 - With a model that answers, the rules add little: 2 points of recall, and more false alarms. They matter where no model reads the request, such as in a script, and as a second look at a model that skips the questions.
-- For intent signals the rules now find 0.28 (English) and 0.34 (Hinglish), at a precision of 0.83 and 0.82. A missed intent costs depth, not safety.
+- For intent signals the rules now find 0.27 (English) and 0.32 (Hinglish), at a precision of 0.82 and 0.81. A missed intent costs depth. A wrong one can cost more: `routine` sends a request to the lightest route. So a greeting counts as `routine` only when nothing else is said, and a request that no rule recognises gets the Guided route.
 
 This is one run with one small hosted model. Several signals have only six cases, and 33 of the 160 labels carry a note of doubt. The set is `tests/signals/heldout.json` and the numbers are in `tests/signals/heldout_results.json`. After a rule change, score the file again and append the run. Do not edit an earlier one, and do not read the misses: a set whose misses were read measures nothing any more.
 

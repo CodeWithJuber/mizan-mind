@@ -14,6 +14,7 @@ No version has a Git tag or a GitHub release yet. The dates on 0.1.0 and 0.2.0 a
 - Write `SHA256SUMS` and `provenance.json` beside the ZIPs. The record holds the version, source commit, dirty flag, package hashes and manifest schema.
 - Add `kimi.plugin.json` for Kimi Code CLI. It was written from [Kimi's plugin documentation](https://www.kimi.com/code/docs/en/kimi-code-cli/customization/plugins.html) and has not been tested in a running Kimi host.
 - Check every version field, the citation date and the changelog heading against each other. Remove links to releases that do not exist, and the release date from `CITATION.cff`.
+- Refuse a skill, hook, agent or server in a place where a host would load it from the repository. Refuse a packaged page that links to a file outside the package; six links in the README did.
 - Add `build.py release-check TAG`, which says whether a commit is ready to release.
 
 ### Breaking
@@ -26,6 +27,9 @@ No version has a Git tag or a GitHub release yet. The dates on 0.1.0 and 0.2.0 a
 ### Router, signals and replay
 
 - Add `mind.py signals`, which suggests signals from a request and shows the exact words behind each one. A host may add signals. Dropping a risk signal needs a reason. It asks a yes-or-no question for each risk signal it did not find; answer with `--add` or `--no`. On 160 blind requests the words alone find 0.58 of the risks in English and 0.56 in Hinglish. With the questions answered by a model it is 0.98 and 0.96, at the price of about as many false alarms as hits.
+- Read a request as if its greeting were not there. "Hi, my dad fell and is not waking up" was taken for small talk and got the lightest route.
+- Say in every prompt that carries the rules what to do when waiting could cost a life. Before, that page loaded only when the router had recognised the case, and R23 alone says to wait.
+- Leave the Quranic lens out of the whole prompt with `--lens none`. The core and one reference page still said that it is on.
 - Allow a read-only retry with an attempt cap. Send an exact text lookup to a light route. Separate a missing input, capability, source and image.
 - Fit a prompt to a size with `--budget`: the core and the required checks stay, and what was left out is listed. If the minimum does not fit, it stops.
 - Let a replay switch branches, pause and resume, number its attempts and keep its limits on depth, questions and attempts.
@@ -39,6 +43,9 @@ No version has a Git tag or a GitHub release yet. The dates on 0.1.0 and 0.2.0 a
 
 - Run the official Agent Plugins schema check and both `skills-ref` checks in CI, with every tool pinned. CI also builds the packages twice, the second time from a clean clone, and compares them.
 - Add a manual dry run to the release workflow. It runs every check and build and publishes nothing. A real release also attaches the checksums and provenance and creates a GitHub build attestation. That part has not run yet.
+- Make a label stale when its scenario moves to another split, category or mode. Compare reviewer names without spaces or letter case, and refuse a review dated before the response.
+- Refuse to resume a collection with another seed at temperature 0.
+- Run the experiment harness in CI against a mock model, with its packages pinned by hash.
 - Read quoted and block values in the skill frontmatter, and refuse YAML that the checker cannot read.
 - Count table columns the way GitHub does: skip fenced code and escaped pipes, and split at a bare pipe even inside a code span.
 - Count a rule as sourced only when a Basis row that links a source names it in its Rules column.
