@@ -25,7 +25,7 @@ No version has a Git tag or a GitHub release yet. The dates on 0.1.0 and 0.2.0 a
 
 ### Router, signals and replay
 
-- Add `mind.py signals`, which suggests signals from a request and shows the exact words behind each one. A host may add signals. Dropping a risk signal needs a reason.
+- Add `mind.py signals`, which suggests signals from a request and shows the exact words behind each one. A host may add signals. Dropping a risk signal needs a reason. It asks a yes-or-no question for each risk signal it did not find; answer with `--add` or `--no`. On 160 blind requests the words alone find 0.58 of the risks in English and 0.56 in Hinglish. With the questions answered by a model it is 0.98 and 0.96, at the price of about as many false alarms as hits.
 - Allow a read-only retry with an attempt cap. Send an exact text lookup to a light route. Separate a missing input, capability, source and image.
 - Fit a prompt to a size with `--budget`: the core and the required checks stay, and what was left out is listed. If the minimum does not fit, it stops.
 - Let a replay switch branches, pause and resume, number its attempts and keep its limits on depth, questions and attempts.

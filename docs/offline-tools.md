@@ -86,33 +86,88 @@ python3 scripts/mind.py signals request.txt --add high_stakes --drop "retry=the 
 
 | Output field | Meaning |
 | --- | --- |
-| `signals` | The final list, after `--add` and `--drop` |
+| `signals` | The final list, after your answers and drops |
+| `origin` | Where each of them came from: `request` (words in the text), `host` (you answered yes with `--add`) or `dropped` |
 | `found` | Each match: `signal`, `kind` (`risk` or `intent`), the exact `words`, `start` and `end` as character positions, and `confidence` |
 | `ignored` | Matches that do not count, with the reason: negated, only a question about the action, inside quoted text or code, or a limit on one part of a change |
 | `added`, `dropped` | What the caller changed. Each dropped signal keeps its words and the reason. |
-| `route` | The route for the final list |
+| `answered_no` | Risk signals you ruled out with `--no` |
+| `unanswered` | Each risk signal with no words and no answer yet, with one yes-or-no question |
+| `route` | The route for the final list. It does not know about unanswered questions. |
 
 - `confidence` is `high`, `medium` or `low`. It says how specific the pattern is. It is not a probability.
 - `--drop` needs a reason in words. It accepts only a signal that was found. Dropping a risk signal removes a safety check, so read the reason before you rely on the route.
 - Text inside quotes, code fences, quoted lines, document tags and after "translate this:" is treated as data. Orders in such text are flagged as `untrusted_instructions`.
 
-**Use the result as a hint. It misses signals.** A model or a person who read the request should add what is missing with `--add`. We measured it on three labelled sets. Precision is the share of found signals that were right. Recall is the share of labelled signals that were found.
+### Answer the open questions
 
-| Set | Requests | Risk signals: precision, recall | Intent signals: precision, recall | Exact set of signals |
-| --- | --- | --- | --- | --- |
-| Development, English | 222 | 1.00, 1.00 | 1.00, 0.99 | 221 |
-| Development, Hinglish and Urdu in Latin script | 98 | 1.00, 1.00 | 1.00, 1.00 | 98 |
-| Held out, English | 105 | 0.96, 0.83 | 1.00, 0.94 | 92 |
-| Held out, Hinglish and Urdu in Latin script | 38 | 0.92, 0.96 | 0.95, 0.95 | 33 |
-| Held out, written by another author | 15 | 0.38, 0.30 | 0.75, 0.30 | 3 |
-
-The rules were written from the development set, so its numbers say nothing about new requests. The held-out phrasings were written before the rules and scored after the rules were fixed. The same author wrote both sets, so the third and fourth rows measure new wording and not real users. The last row uses the held-out prompts of `evals/`, whose author did not see the rules. It is the best sign here of what to expect from other people's requests, but 15 prompts are few, and some misses may come from two people labelling differently. On those 15 prompts the route had the labelled mode 8 times.
-
-Counts for each signal are in `tests/signals/heldout_results.json`. After a rule change, score the held-out file again and append the run. Do not edit an earlier one.
+The words of a request often do not show its risk. "I've got a stack of old customer emails and we are not allowed to keep them" asks for a deletion without a word for it. So the tool asks. Read the request and answer:
 
 ```bash
-python3 scripts/signals.py score tests/signals/dev.json --misses
+echo "We may not keep the old customer emails any longer." | python3 scripts/mind.py signals \
+  --add write,irreversible,high_stakes --no retry,delegation,outcome_claim
+```
+
+`--add NAME` means yes and `--no NAME` means no. Both take several names with commas. `--no` is refused for a signal that was found in the words: use `--drop` with a reason. While questions are open, a note on stderr says how many. An open question is not a no, and the exit code stays 0, so check that `unanswered` is empty if your program needs every answer.
+
+### How often the words are enough
+
+**Use the result as a hint. It misses signals.** Precision is the share of found signals that were right. Recall is the share of labelled signals that were found. Two kinds of number follow, and only the first kind says something about new requests.
+
+The first version of the rules was tried on 15 requests by another author. It found 30 percent of the risk signals, and 38 percent of what it found was right. The rules were then rewritten. Three batches of new requests were scored once before any rule was tuned on them. One author wrote these batches and the rules, and five labels of the second batch were corrected after that first run. So read the numbers as a rough guide.
+
+| First look, risk signals | English: precision, recall | Hinglish and Urdu in Latin script: precision, recall |
+| --- | --- | --- |
+| Short requests in another voice (131) | 0.88, 0.32 | 0.90, 0.57 |
+| Longer requests with context (126) | 0.84, 0.57 | 0.92, 0.73 |
+| Indirect requests that avoid the usual words (89) | 0.95, 0.34 | 1.00, 0.63 |
+
+In a fourth batch of 75 plain questions with risky-looking words, such as "How do I undo my last commit?", 2 risk signals were false and none was `write`.
+
+After that the rules were tuned on all of them. The next table only says how well the rules fit the requests they were written from.
+
+| Group, language | Requests | Risk: precision, recall | Intent: precision, recall | Exact set | False write |
+| --- | --- | --- | --- | --- | --- |
+| `first`, English | 222 | 1.00, 1.00 | 1.00, 0.99 | 221 | 0 of 117 |
+| `first`, Latin-script Urdu and Hindi | 98 | 1.00, 1.00 | 1.00, 1.00 | 98 | 0 of 53 |
+| `old-heldout`, English | 105 | 1.00, 0.99 | 1.00, 1.00 | 104 | 0 of 52 |
+| `old-heldout`, Latin-script Urdu and Hindi | 38 | 0.92, 1.00 | 1.00, 1.00 | 36 | 1 of 21 |
+| `fields`, English | 182 | 0.99, 1.00 | 1.00, 1.00 | 181 | 0 of 49 |
+| `fields`, Latin-script Urdu and Hindi | 64 | 1.00, 1.00 | 1.00, 1.00 | 64 | 0 of 17 |
+| `fields-late`, English | 68 | 1.00, 1.00 | 1.00, 1.00 | 68 | 0 of 24 |
+| `fields-late`, Latin-script Urdu and Hindi | 28 | 1.00, 1.00 | 1.00, 1.00 | 28 | 0 of 8 |
+| `round-2`, English | 91 | 1.00, 1.00 | few or none labelled | 91 | 0 of 16 |
+| `round-2`, Latin-script Urdu and Hindi | 40 | 1.00, 1.00 | few or none labelled | 40 | 0 of 7 |
+| `round-3`, English | 96 | 0.95, 1.00 | few or none labelled | 91 | 0 of 21 |
+| `round-3`, Latin-script Urdu and Hindi | 30 | 1.00, 0.97 | few or none labelled | 29 | 0 of 9 |
+| `round-4`, English | 64 | 0.96, 0.85 | few or none labelled | 57 | 0 of 20 |
+| `round-4`, Latin-script Urdu and Hindi | 25 | 1.00, 0.97 | few or none labelled | 24 | 0 of 5 |
+| `plain`, English | 60 | none labelled, none found | 1.00, 1.00 | 60 | 0 of 60 |
+| `plain`, Latin-script Urdu and Hindi | 15 | none labelled, none found | few or none labelled | 15 | 0 of 15 |
+
+"False write" counts requests with no risk label that were taken for a change. `tests/signals/dev.json` holds the requests, the label of each and where each group came from.
+
+**On requests that neither side had seen, the words are enough for about half of the risks.** Another author wrote 160 requests from the signal definitions alone, without seeing the rules. Nobody tuned a rule on them.
+
+| Blind set, risk signals | English (100): precision, recall | Hinglish (60): precision, recall |
+| --- | --- | --- |
+| Rules before the rewrite | 0.88, 0.32 | 0.88, 0.38 |
+| Rules now | 0.79, 0.58 | 0.76, 0.56 |
+| Rules now, and a model answers the open questions | 0.52, 0.98 | 0.55, 0.96 |
+| The model alone, without the rules | 0.62, 0.96 | 0.60, 0.95 |
+
+What follows from this:
+
+- Answer the questions. That finds almost every risk. Half of the signals are then false alarms, and each one costs an extra check, not a wrong answer.
+- With a model that answers, the rules add little: 2 points of recall, and more false alarms. They matter where no model reads the request, such as in a script, and as a second look at a model that skips the questions.
+- For intent signals the rules now find 0.28 (English) and 0.34 (Hinglish), at a precision of 0.83 and 0.82. A missed intent costs depth, not safety.
+
+This is one run with one small hosted model. Several signals have only six cases, and 33 of the 160 labels carry a note of doubt. The set is `tests/signals/heldout.json` and the numbers are in `tests/signals/heldout_results.json`. After a rule change, score the file again and append the run. Do not edit an earlier one, and do not read the misses: a set whose misses were read measures nothing any more.
+
+```bash
 python3 scripts/signals.py score tests/signals/heldout.json
+python3 scripts/signals.py score tests/signals/dev.json --misses
+python3 scripts/signals.py score tests/signals/dev.json --group round-4
 ```
 
 ## Review evidence before reporting completion
@@ -131,7 +186,7 @@ echo '{"signals":["uncertain"],"checks":{"assumptions":{"passed":true,"evidence"
 ```
 
 - **review** works out the required checks from the signals. Each check needs a boolean `passed` and an `evidence` pointer. `note` is optional. A failure takes priority over missing evidence. Unknown keys are errors.
-- With `request`, review also reads the request text. It lists risk signals that you did not declare under `undeclared`, and the result stays pending. To set one aside, give the reason: `"dropped": {"write": "the user only asked how"}`.
+- With `request`, review also reads the request text. It lists risk signals that you did not declare under `undeclared`, and the result stays pending. To set one aside, give the reason: `"dropped": {"write": "the user only asked how"}`. Risk questions that nobody has answered are listed under `unanswered`; rule them out with `"answered_no": ["retry"]`. They do not hold the result back.
 - **evidence** checks five R7 observations. Record an unavailable check as `null` or omit it. A failed check is blocked. An empty or partly recorded report is incomplete.
 
 ### Evidence pointers

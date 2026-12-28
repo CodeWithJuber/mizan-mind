@@ -163,6 +163,12 @@ class RouteTests(unittest.TestCase):
         self.assertEqual(out["status"], "pending")
         self.assertEqual(out["undeclared"], ["high_stakes", "irreversible", "shared_state", "write"])
         self.assertIsNone(mind.review({"signals": ["routine"]})["undeclared"])
+        self.assertIn("retry", out["unanswered"])
+        self.assertIsNone(mind.review({"signals": ["routine"]})["unanswered"])
+        answered = mind.review({"signals": ["routine"], "request": "Hello there", "answered_no": sorted(mind.extractor().RISK)})
+        self.assertEqual(answered["unanswered"], [])
+        with self.assertRaises(ValueError):
+            mind.review({"signals": ["routine"], "answered_no": ["retry"]})
         out = mind.review({"signals": [], "request": "Delete it.",
                            "dropped": {"irreversible": "the table is a copy", "write": "a dry run"}})
         self.assertEqual((out["status"], out["undeclared"]), ("no_checks", []))

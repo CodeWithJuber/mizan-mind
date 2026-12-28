@@ -9,11 +9,13 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "experiments"))
 import analyse  # noqa: E402
 import arms  # noqa: E402
+import ask_signals  # noqa: E402
 import corpus  # noqa: E402
 
 
@@ -172,6 +174,21 @@ class HarnessTests(unittest.TestCase):
             self.assertEqual((calls["baseline"], calls["consistency"], calls["refine"]), (1, 3, 3))
             self.assertTrue(all(r["overflow"] and not r["correct"] for r in rows if r["arm"] == "full"))
             self.assertFalse(any(r["overflow"] for r in rows if r["arm"] == "baseline"))
+
+
+
+class AskSignalsTests(unittest.TestCase):
+    def test_every_question_is_asked_and_only_yes_counts(self):
+        reply = json.dumps({"result": 'Sure. {"write": true, "retry": false, "high_stakes": "yes"}'})
+        with mock.patch.object(ask_signals.subprocess, "run", return_value=mock.Mock(stdout=reply, stderr="")) as run:
+            row = ask_signals.judge({"id": "a", "lang": "en", "text": "Hello there", "signals": ["write", "routine"]}, "m")
+        self.assertEqual((row["want"], row["rules"], row["rules_and_answers"]), ({"write"}, set(), {"write"}))
+        for question in ask_signals.signals.QUESTIONS.values():
+            self.assertIn(question, run.call_args.kwargs["input"])
+
+    def test_score_counts_over_all_requests(self):
+        rows = [{"want": {"write", "retry"}, "rules": {"write"}}, {"want": set(), "rules": {"write"}}]
+        self.assertEqual(ask_signals.score(rows, "rules"), {"requests": 2, "tp": 1, "fp": 1, "fn": 1, "precision": 0.5, "recall": 0.5})
 
 
 if __name__ == "__main__":
