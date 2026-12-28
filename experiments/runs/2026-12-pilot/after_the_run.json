@@ -1,4 +1,5 @@
 {
+ "exact_smallest_rule_p_holm": 0.26210784912109375,
  "granite4_3b": {
   "baseline": {
    "answers": 60,
@@ -508,6 +509,26 @@
   "overflows": 0,
   "size": 6144
  },
+ "local_pairs": {
+  "lost": 26,
+  "lost_and_became_short": 8,
+  "lost_to_another_answer": 12,
+  "lost_to_unknown": 10,
+  "lost_without_answer": 4,
+  "vote_has_the_text_of_the_single_answer": 76,
+  "won": 5
+ },
+ "points": {
+  "roomy": {
+   "consistency": -36.66666666666666,
+   "refine": -53.333333333333336
+  },
+  "tight": {
+   "mini": 0.5555555555555591,
+   "refine": -46.666666666666664,
+   "verify": -17.22222222222222
+  }
+ },
  "rules": {
   "answers": 1320,
   "finished": 702,
@@ -559,5 +580,12 @@
   "short_right": 0,
   "wrong_with_another_answer": 11,
   "wrong_without_answer": 763
+ },
+ "without_rules": {
+  "answers_without": 30,
+  "percent_with": 52.713178294573645,
+  "percent_without": 73.33333333333333,
+  "points": -20.620155038759684,
+  "right_without": 22
  }
 }

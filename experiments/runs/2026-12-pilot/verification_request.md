@@ -54,7 +54,11 @@ You are an independent verifier. You did not build this work. Try hard to show i
 
 ## Earlier verifications of this run
 
-- none
+- partly by separate verifier agent on 2026-12-28, for an earlier text of the claim: verification_report.md
+- partly by separate verifier agent on 2026-12-28, for an earlier text of the claim: verification_report_2.md
+- partly by separate verifier agent on 2026-12-28, for an earlier text of the claim: verification_report_3.md
+- partly by separate verifier agent on 2026-12-28, for an earlier text of the claim: verification_report_4.md
+- partly by separate verifier agent on 2026-12-28, for an earlier text of the claim: verification_report_5.md
 
 ## Timeline
 
@@ -119,6 +123,28 @@ You are an independent verifier. You did not build this work. Try hard to show i
 | X19 | 35 | after_the_run.json#local.baseline.longer_right |
 | X20 | 19 | after_the_run.json#local.lite.longer_right |
 | C7 | 15 | constant |
+| X21 | 26 | after_the_run.json#local_pairs.lost |
+| X22 | 5 | after_the_run.json#local_pairs.won |
+| X23 | 8 | after_the_run.json#local_pairs.lost_and_became_short |
+| X24 | 10 | after_the_run.json#local_pairs.lost_to_unknown |
+| X25 | 12 | after_the_run.json#local_pairs.lost_to_another_answer |
+| X26 | 4 | after_the_run.json#local_pairs.lost_without_answer |
+| X27 | 76 | after_the_run.json#local_pairs.vote_has_the_text_of_the_single_answer |
+| X28 | 22 | after_the_run.json#without_rules.right_without |
+| X29 | 30 | after_the_run.json#without_rules.answers_without |
+| X30 | 73.33 | after_the_run.json#without_rules.percent_without |
+| X31 | 52.71 | after_the_run.json#without_rules.percent_with |
+| X32 | 88 | after_the_run.json#hosted_roomy.baseline.right |
+| X33 | 90 | after_the_run.json#hosted_roomy.baseline.answers |
+| X34 | 921.3 | after_the_run.json#hosted_roomy.baseline.mean_output_tokens |
+| X35 | 1072 | after_the_run.json#hosted_roomy.lite.mean_output_tokens |
+| X36 | 0.5556 | after_the_run.json#points.tight.mini |
+| X37 | -17.22 | after_the_run.json#points.tight.verify |
+| X38 | -46.67 | after_the_run.json#points.tight.refine |
+| X39 | -36.67 | after_the_run.json#points.roomy.consistency |
+| X40 | -53.33 | after_the_run.json#points.roomy.refine |
+| X41 | 0.2621 | after_the_run.json#exact_smallest_rule_p_holm |
+| E25 | 30 | results.json#reports.rules.questions |
 
 ## Frozen files (sha256)
 

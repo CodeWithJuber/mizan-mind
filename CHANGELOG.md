@@ -48,6 +48,8 @@ No version has a Git tag or a GitHub release yet. The dates on 0.1.0 and 0.2.0 a
 - Refuse to resume a collection with another seed at temperature 0.
 - Run the experiment harness in CI against a mock model, with its packages pinned by hash.
 - Keep the token limit of an experiment with the Claude command line. It asked for the rest of a cut-off reply by itself, so an answer of 1,421 tokens counted under a limit of 900. No published result used it.
+- Publish the first pilot: 3,120 answers to unseen questions, with the plan pushed before the first answer. The lite prompt did not help. Five of eight tests failed, both kill tests among them: 11.1 points fewer right answers than no prompt on a small hosted model under a tight limit, and 17.5 fewer on two small local models. With room to finish there was no clear difference. The README says so. No prompt or rule was changed, and `behavioral_status` stays `not_run`, because that field is about `evals/scenarios.json`.
+- The harness keeps every vote and draft of an arm with several calls (`replies`), names the model that answered (`answered_by`), and records no temperature that was never sent. `analyse.py` counts p-values exactly instead of drawing some at random. A separate check of the pilot found these gaps.
 - Read quoted and block values in the skill frontmatter, and refuse YAML that the checker cannot read.
 - Count table columns the way GitHub does: skip fenced code and escaped pipes, and split at a bare pipe even inside a code span.
 - Count a rule as sourced only when a Basis row that links a source names it in its Rules column.

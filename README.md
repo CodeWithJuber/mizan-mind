@@ -30,6 +30,10 @@ This project does not claim to be neutral about religion. When it investigates a
 
 Routine tasks, Quick answers and exact source lookups do not use the lens.
 
+## Does it work?
+
+**Not shown so far.** In the [first pilot](https://github.com/CodeWithJuber/mizan-mind/blob/main/experiments/README.md#published-runs), on short puzzles that code can check, the lite prompt gave no gain. On two small local models it gave clearly fewer right answers than no prompt at all (17.5 points fewer), and on a small hosted model with a tight token limit too (11.1 points fewer). With room to finish there was no clear difference. The full skill, larger models and longer tasks have not been tested. All questions, answers and losses are published there.
+
 ## Explore the method
 
 [Illustrated guide](docs/visual-guide.md) · [Downloadable offline explorer](docs/explorer.html) · [CLI and evaluation guide](docs/offline-tools.md)
@@ -80,7 +84,7 @@ This version is not released yet. The full list, with the breaking changes first
 | **ChatGPT** | Where skill upload is available on your plan or surface, upload the skill ZIP. Otherwise use mini or lite in custom instructions. |
 | **OpenClaw / ClawHub-compatible hosts** | Use the normal `skills/generic-deep-thinking/` folder containing `SKILL.md`; no proprietary `skill.json` is required. No ClawHub publication is claimed. |
 | **Ollama** | Replace `FROM your-local-model` in [`integrations/ollama/Modelfile`](https://github.com/CodeWithJuber/mizan-mind/blob/main/integrations/ollama/Modelfile) with a model you already have, then run `ollama create mizan-mind -f integrations/ollama/Modelfile` and `ollama run mizan-mind`. |
-| **LM Studio / Open WebUI / local apps** | Paste lite or mini into the system prompt. No unverified import schema is claimed. |
+| **LM Studio / Open WebUI / local apps** | Paste lite or mini into the system prompt. Try it with and without first: in the [first pilot](https://github.com/CodeWithJuber/mizan-mind/blob/main/experiments/README.md#published-runs) two models of about 3 billion parameters did worse with lite. No unverified import schema is claimed. |
 | **Your own application / API** | Send lite as the system or developer message and keep the user's request separate. Use mini when the instruction budget is tight. |
 | **Unknown or future host** | Paste mini or lite as instructions, or attach the full skill. If references are unavailable, the portable core still works and requires honest capability limits. |
 
