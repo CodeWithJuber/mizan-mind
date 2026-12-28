@@ -1,5 +1,7 @@
 """Questions, arms and the rule-by-rule design of experiments/. The Inspect part runs when it is installed."""
+import contextlib
 import importlib.util
+import io
 from itertools import permutations, product
 import json
 from math import comb
@@ -324,6 +326,26 @@ class HarnessTests(unittest.TestCase):
                                    str(folder / "out.jsonl")], capture_output=True, text=True, cwd=folder)
             self.assertNotEqual(done.returncode, 0)
             self.assertIn("do not share one", done.stderr)
+
+    def test_a_killed_run_can_be_exported_once_it_is_finished(self):
+        """A run that is killed leaves an open log for good. The finished log of the same task holds all its answers."""
+        from inspect_ai.log import list_eval_logs, read_eval_log, write_eval_log
+        import harness as module
+        from types import SimpleNamespace as Space
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder)
+            (folder / "q.jsonl").write_text(json.dumps(corpus.build("t", 1)[0]) + "\n", encoding="utf-8")
+            self.ask(folder, folder / "q.jsonl")
+            finished = next((folder / "logs").glob("*.eval"))
+            log = read_eval_log(list_eval_logs(str(folder / "logs"))[0])
+            log.status = "started"
+            write_eval_log(log, str(folder / "logs" / ("2020-01-01T00-00-00-00-00_" + finished.name.split("_", 1)[1])))
+            with contextlib.redirect_stdout(io.StringIO()):
+                module.export(Space(logs=folder / "logs", out=folder / "out.jsonl"))
+            self.assertEqual(len(corpus.load(folder / "out.jsonl")), 1)
+            finished.unlink()
+            with self.assertRaisesRegex(SystemExit, "started"):
+                module.export(Space(logs=folder / "logs", out=folder / "again.jsonl"))
 
     def test_an_answer_that_was_cut_off_is_wrong(self):
         import asyncio

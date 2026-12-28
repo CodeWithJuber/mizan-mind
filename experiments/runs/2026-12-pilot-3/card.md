@@ -137,4 +137,4 @@ template ("You are a helpful assistant. Please ensure responses are professional
 run on the four kinds, a test passes in four of five cases if the difference is 10.8 points (S2) or 11.9 points (S3). To be named as a cause it must also survive the count
 of five tests, and that takes about 13.2 and 14.5. If the gain of a short text is only the 7.3 points that the kinds picked by the first run alone suggest, S2 fails in about half
 of all runs. K1 rests on one model, so it finds only larger differences still, about 13 to 15 points.
-No money is spent: both models run on this computer. A run that stops goes on with the same command.
+No money is spent: both models run on this computer. A run that stops goes on with the same command, as long as its folder is not moved.

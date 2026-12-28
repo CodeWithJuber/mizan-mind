@@ -149,9 +149,11 @@ def run(args):
 
 
 def export(args):
-    rows = []
-    for info in list_eval_logs(str(args.logs)):
-        log = read_eval_log(info)
+    rows, logs = [], [(info, read_eval_log(info)) for info in list_eval_logs(str(args.logs))]
+    finished = {log.eval.task_id for _, log in logs if log.status == "success"}
+    for info, log in logs:
+        if log.status != "success" and log.eval.task_id in finished:
+            continue                            # what a killed run left open; the finished log has taken over its answers
         if log.status != "success":
             raise SystemExit(f"{info.name}: {log.status}. Run the same command again to finish it.")
         for s in log.samples:
