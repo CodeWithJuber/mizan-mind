@@ -1,0 +1,5 @@
+10 answers in /tmp/claude-0/s/794711595576/scratchpad/wt/second/experiments/runs/2026-12-pilot-2/practice/granite4-3b.jsonl
+granite4-3b: 10 answers
+10 answers in /tmp/claude-0/s/794711595576/scratchpad/wt/second/experiments/runs/2026-12-pilot-2/practice/llama3.2-3b.jsonl
+llama3.2-3b: 10 answers
+done

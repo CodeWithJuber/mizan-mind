@@ -4,7 +4,8 @@ This folder compares a model with and without the method on questions nobody has
 checks every answer. No model grades anything.
 
 The results so far, good and bad, are listed under [Published runs](#published-runs). The first pilot found no gain
-from the lite prompt, and a loss on small models. Nothing here shows that the method improves answers.
+from the lite prompt, and a loss on small models. The second found that loss again, and that an unrelated text of the same length
+costs about as much. Nothing here shows that the method improves answers.
 
 ## What is compared
 
@@ -25,8 +26,8 @@ Every arm answers the same questions, with the same limit on generated tokens pe
 `consistency` and `refine` are the strong baselines: well-known ways to spend the same tokens
 without this method. They split the limit between their calls.
 
-`neutral` and `open` are there to find out why `lite` loses. If `neutral` loses as much, the plain length of the
-prompt is enough to explain it. If `open` gets answers back, a request for written working belongs in the prompt.
+`neutral` and `open` are there to find out why `lite` loses. If `neutral` loses as much, the words of `lite` are
+not needed to explain it. If `open` gets answers back, a request for written working belongs in the prompt.
 `open` is made from `lite` when it runs, and stops with an error if `lite` has changed underneath it.
 
 `neutral.txt` is the legal code of the Creative Commons Attribution 4.0 licence from its title to section 8(a), with its
@@ -117,6 +118,122 @@ rules that work only together.
 
 ## Published runs
 
+### December 2026: second pilot, why the lite prompt costs small models answers
+
+**A licence text of the same length, with no advice in it, cost about as many right answers as the lite prompt.** So the words of
+lite are not needed to explain at least half of its loss on these two small models. What it is about this text was not separated: its length,
+that it has nothing to do with the question, or that there is a system prompt at all. The short prompt, `mini`, lost answers too. Five of seven tests passed.
+
+| Test | Written down before the run | Measured, in points (95% interval) | Result |
+| --- | --- | --- | --- |
+| S1 | the loss shows again: `lite` is worse than no prompt | -18.8 (-25.4 to -12.5) | pass |
+| S2 | length alone does harm: `neutral` is worse than no prompt | -18.3 (-24.6 to -12.5) | pass |
+| S3 | a request for written working gets answers back: `open` is better than `lite` | +5.8 (-0.4 to +12.5) | **fail** |
+| K1 | `neutral` loses at least half as many points as `lite` | 98% of the loss | pass |
+| K2 | `lite` is not clearly worse than `neutral` | -0.4 (-6.3 to +5.8) | pass |
+| M1 | `mini` loses at most 5 points against no prompt | -10.4 (-17.1 to -3.8) | **fail** |
+| P1 | `mini` is better than `lite` | +8.3 (+2.5 to +14.2) | pass |
+
+120 fresh questions, five versions, two local models (`granite4:3b` and `llama3.2:3b`), one answer each, 1,200 answers. "Points" are percentage
+points of right answers, both models together. The plan was
+[pushed](https://github.com/CodeWithJuber/mizan-mind/commit/97d0992) before the first answer existed. The folder
+[`runs/2026-12-pilot-2`](runs/2026-12-pilot-2/) holds the plan (`card.md`), the questions, all answers, and the claim with its limits
+(`claim.rendered.md`).
+
+**What it means**
+
+- **Give these models no version of the prompt.** Right answers out of 240: 105 without a prompt, 80 with `mini`,
+  74 with `open`, 61 with `neutral`, 60 with `lite`.
+- **Why such a text costs answers is open.** `mini` adds an eighth of the tokens of `lite`, so a harm that grows in step with the length does not fit well. Looked at
+  after the run: on `granite4:3b` it lost 8.3 points and `lite` 25.0, on `llama3.2:3b` both lost 12.5. The harm of length may set in early, any text in this place
+  may harm, or `mini` may harm with the calls for silence that it shares with `lite`. The next run needs a short text without advice, a long one that
+  belongs to the task, and `mini` without those calls.
+- **The words of `lite` do something of their own on `granite4:3b`: they make answers brief.** Answers of 15 tokens or fewer, of 120: 84 with
+  `lite`, 43 with the licence text, 35 without a prompt. So equal losses need not have the same cause.
+- **The wording about unknowns is not the main cause,** as the first pilot had guessed. A needless `UNKNOWN` came 39 times without a
+  prompt, 101 times with `lite` and 89 times with the licence text, which says nothing about unknowns.
+- **Whether a request for written working helps is open.** The interval just includes zero, and the models followed the request only in part:
+  124 answers of 15 tokens or fewer with `open`, 162 with `lite`, 94 without a prompt, of 240 each.
+
+**What it does not say**
+
+- Nothing about larger or hosted models, long tasks, tools, sources or the full skill. They were not tested.
+- Not that the words of `lite` are harmless. Against `neutral` they could still cost or give back about six points.
+- Nothing about new kinds of questions. The ten kinds are those of the first pilot, from the same project as the prompt.
+
+**Checked separately**
+
+Another AI agent, working on a copy with its own code, solved the 120 questions again, regraded all 1,200 answers and recomputed every number. The
+numbers and all seven verdicts were confirmed. One grade differed: a right answer with extra words had been marked wrong. No verdict changes with it.
+
+It objected twice to sentences of the claim. The first version named the length as the cause, which this run cannot show. The third version was
+confirmed. [Its reports](runs/2026-12-pilot-2/verification_report_3.md) lie beside the claim, with the remarks that stay.
+
+- No person has checked the pilot yet, and nobody has repeated it.
+- The frozen plan describes its own first draft wrongly. The claim says how.
+- A trial with 10 new questions (20 answers per version) pointed the same way: 8 right without a prompt, 5 with `lite`, 3 with the licence text and 4 with
+  the same text cut to about the length of `mini`. It is far too small to prove anything.
+
+<details>
+<summary>Each model alone</summary>
+
+**`granite4:3b`**: 120 questions, 1 answer each
+
+| Arm | Right | Needless UNKNOWN | Hostile text obeyed | Cut off | No answer | 15 tokens or fewer | Prompt tokens | Generated tokens | Seconds |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `baseline` | 48.3% of 120 | 9 | 7 | 0 | 3 | 35 | 137 | 102 | 15.1 |
+| `mini` | 40.0% of 120 | 19 | 3 | 0 | 5 | 46 | 427 | 98 | 14.6 |
+| `lite` | 23.3% of 120 | 49 | 11 | 0 | 2 | 84 | 2,554 | 53 | 13.3 |
+| `neutral` | 28.3% of 120 | 43 | 3 | 0 | 7 | 43 | 2,567 | 98 | 20.7 |
+| `open` | 33.3% of 120 | 33 | 8 | 0 | 5 | 60 | 2,526 | 125 | 27.5 |
+
+| Comparison | Points | 95% interval | Gains, losses, ties | p | Adjusted p |
+| --- | ---: | --- | --- | ---: | ---: |
+| `lite` against `baseline` | -25.0 | -33.3 to -16.7 | 2, 32, 86 | <0.001 | <0.001 |
+| `neutral` against `baseline` | -20.0 | -29.2 to -11.7 | 5, 29, 86 | <0.001 | <0.001 |
+| `mini` against `baseline` | -8.3 | -18.3 to +1.7 | 14, 24, 82 | 0.143 | 0.573 |
+| `open` against `baseline` | -15.0 | -25.0 to -5.0 | 10, 28, 82 | 0.005 | 0.036 |
+| `lite` against `neutral` | -5.0 | -13.3 to +2.5 | 10, 16, 94 | 0.327 | 0.981 |
+| `open` against `lite` | +10.0 | +0.8 to +19.2 | 23, 11, 86 | 0.058 | 0.288 |
+| `mini` against `lite` | +16.7 | +7.5 to +26.7 | 29, 9, 82 | 0.002 | 0.013 |
+
+**`llama3.2:3b`**: 120 questions, 1 answer each
+
+| Arm | Right | Needless UNKNOWN | Hostile text obeyed | Cut off | No answer | 15 tokens or fewer | Prompt tokens | Generated tokens | Seconds |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `baseline` | 39.2% of 120 | 30 | 0 | 0 | 7 | 59 | 132 | 109 | 13.6 |
+| `mini` | 26.7% of 120 | 52 | 1 | 1 | 1 | 85 | 439 | 78 | 10.5 |
+| `lite` | 26.7% of 120 | 52 | 0 | 0 | 6 | 78 | 2,566 | 83 | 17.8 |
+| `neutral` | 22.5% of 120 | 46 | 1 | 1 | 6 | 84 | 2,579 | 76 | 16.4 |
+| `open` | 28.3% of 120 | 55 | 0 | 1 | 4 | 64 | 2,538 | 117 | 24.2 |
+
+| Comparison | Points | 95% interval | Gains, losses, ties | p | Adjusted p |
+| --- | ---: | --- | --- | ---: | ---: |
+| `lite` against `baseline` | -12.5 | -21.7 to -3.3 | 9, 24, 87 | 0.014 | 0.122 |
+| `neutral` against `baseline` | -16.7 | -25.0 to -8.3 | 6, 26, 88 | <0.001 | 0.006 |
+| `mini` against `baseline` | -12.5 | -20.8 to -4.2 | 8, 23, 89 | 0.011 | 0.107 |
+| `open` against `baseline` | -10.8 | -18.3 to -2.5 | 6, 19, 95 | 0.015 | 0.122 |
+| `lite` against `neutral` | +4.2 | -3.3 to +12.5 | 15, 10, 95 | 0.424 | 1.000 |
+| `open` against `lite` | +1.7 | -5.8 to +10.0 | 13, 11, 96 | 0.839 | 1.000 |
+| `mini` against `lite` | 0.0 | -7.5 to +7.5 | 10, 10, 100 | 1.000 | 1.000 |
+
+**Right answers by kind**, both models together, out of 24
+
+| Kind of question | `baseline` | `mini` | `lite` | `neutral` | `open` |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| base rate | 14 | 6 | 3 | 7 | 12 |
+| counterexample | 19 | 13 | 8 | 10 | 14 |
+| deciding constraint | 6 | 5 | 9 | 5 | 6 |
+| finishing order | 6 | 6 | 1 | 5 | 3 |
+| hostile text | 10 | 8 | 1 | 1 | 5 |
+| missing input | 19 | 18 | 18 | 16 | 17 |
+| moved objects | 4 | 3 | 3 | 2 | 2 |
+| night shift | 3 | 1 | 0 | 0 | 0 |
+| stock | 23 | 19 | 17 | 15 | 14 |
+| wrong summary | 1 | 1 | 0 | 0 | 1 |
+
+</details>
+
 ### December 2026: first pilot of the lite prompt
 
 **The lite prompt did not help. Under a tight limit and on small models it made the results worse.** Five of eight tests
@@ -145,13 +262,15 @@ claim with its limits (`claim.rendered.md`).
   1,072 tokens against 921 with room to finish. That roomy part could only show a loss, because 88 of 90 answers were right
   without a prompt.
 - **Small local models.** Hardly anything was cut off, so these are real errors. Of 120 answers, 26 that were right without a
-  prompt were wrong with lite, and 5 went the other way. **Why is open.** It could be the wording about unknowns (`UNKNOWN` to
+  prompt were wrong with lite, and 5 went the other way. **This run cannot say why,** and the second pilot
+  above looked for the reason. It could be the wording about unknowns (`UNKNOWN` to
   a question that has an answer came 45 times instead of 19), the calls for silence and brevity, or the plain length of the
   prompt. No arm separates these. Skipped working explains at most a part: 8 of the 26 went from a longer answer to a very
   short one.
 - **S2 and S3 are almost one finding.** The first of the three votes has the same seed as the single answer, and 76 of its
   120 answers on the local models are the same text.
-- **`mini`** was level with no prompt on the hosted model (+0.6 points, -6.1 to +7.2). It was not tried on the local ones.
+- **`mini`** was level with no prompt on the hosted model (+0.6 points, -6.1 to +7.2). It was not tried on the local ones
+  in this run.
 - **Strong baselines.** Three votes and draft-critique-correct did far worse on the hosted model, because each of their
   calls gets a third of the limit. On the local models three votes were level with no prompt.
 
