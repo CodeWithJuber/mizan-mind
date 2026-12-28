@@ -1,0 +1,16 @@
+#!/bin/bash
+# Make the real questions, seal them, rehearse on practice questions and freeze the plan. It asks no real question.
+#   BURHAN=/path/to/burhankit/scripts/burhan PILOT_PYTHON=/path/to/venv/bin/python bash start.sh
+# Commit and push the frozen plan after it, and only then run: python3 "$BURHAN" eval
+set -euo pipefail
+cd "$(dirname "$0")"
+: "${BURHAN:?set BURHAN to scripts/burhan of BurhanKit}" "${PILOT_PYTHON:?set PILOT_PYTHON to a Python that has inspect-ai}"
+[ ! -e data/questions.jsonl ] || { echo "the questions exist already"; exit 1; }
+mkdir -p data
+python3 pin.py
+[ -e data/practice.jsonl ] || python3 ../../corpus.py data/practice.jsonl --per-family 1 --level 1 --seed second-pilot-rehearsal
+python3 ../../corpus.py data/questions.jsonl --per-family 12 --level 1          # a random seed that nobody sees
+python3 "$BURHAN" seal data/questions.jsonl
+python3 "$BURHAN" dry -- python3 evaluate.py data/practice.jsonl practice
+python3 "$BURHAN" freeze
+python3 "$BURHAN" status

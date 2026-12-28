@@ -1,0 +1,50 @@
+{
+ "assumptions": [
+  {
+   "id": "A1",
+   "status": "open",
+   "text": "the two local models are the same builds as in the first run",
+   "time": "2026-12-28T07:09:22Z"
+  },
+  {
+   "id": "A2",
+   "status": "open",
+   "text": "every prompt together with the token limit fits the 6,144-token context, so that nothing is cut without notice",
+   "time": "2026-12-28T07:09:22Z"
+  }
+ ],
+ "created": "2026-12-28T07:09:21Z",
+ "deviations": [],
+ "evals": [],
+ "gates": {},
+ "lens": "quranic",
+ "lens_log": [
+  {
+   "action": "Name no cause for the loss until a comparison that can rule it out has been run.",
+   "at": "",
+   "passage": "17:36",
+   "skip": "",
+   "source": "Abdel Haleem and Saheeh International; tafsir Ibn Kathir (abridged), quran.com",
+   "state": "S0",
+   "time": "2026-12-28T07:09:21Z"
+  }
+ ],
+ "log": {
+  "head": "4b5ae3f8ea6ea896b55b8ac542260b2914a2a44dd22272469c4b8a58333ca0e8",
+  "lines": 9
+ },
+ "loops": 0,
+ "mode": "validation",
+ "schema": 3,
+ "sealed": {},
+ "sources": [
+  "arXiv:2603.13351",
+  "arXiv:2510.05381",
+  "arXiv:2402.14848",
+  "arXiv:2504.09586",
+  "arXiv:2405.20902"
+ ],
+ "type": "empirical",
+ "verdicts": {},
+ "version": "0.2.1"
+}
