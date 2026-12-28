@@ -1337,6 +1337,18 @@ ABSENT_TEXT = rx(rf"^\W*(?:please |can you |could you )?(?:{TEXT_WORK}|summari[s
                  r"(?:sentences?|paragraphs?|passage|text|poem|lines?|letter|message|email|quote|abstract)\b(?![^.?!]*:)")
 GREETING = rx(r"^\W*(?:hi|hello|hey|salam|salaam|as+alam\w*|good (?:morning|evening|afternoon|night)|morning|thanks|thank you|"
     r"shukriya|nice to meet you|how are you)\b")
+# A greeting in front of a request. The rules read the request as if it were not there.
+OPENER = rx(r"^\W*(?:hi|hello|hey|salam|salaam|as+alam\w*(?: [ou])?(?: ?ala[iy]kum)?|good (?:morning|evening|afternoon)|morning)\b"
+            r"(?: (?:there|all|everyone|team|claude|friend|bhai|yaar|sir|madam))?[\s,!.:;-]*(?=\w)")
+# What may follow a greeting that is nothing more than one. "Hi, my dad fell" says something else.
+SMALL_TALK = set(
+    "hi hello hey there all everyone everybody again claude friend friends team sir madam brother sister bro bhai behen "
+    "bhaijan yaar dost ji jee janab wa alaikum as assalam assalamu alaykum o wr wb rahmatullah barakatuh salam salaam "
+    "good morning evening afternoon night day weekend lovely nice great wonderful to meet you your yourself u how are is "
+    "it going doing today things whats what's up hope well and am i'm im fine too very so really much many a lot ton "
+    "thanks thank shukriya bohot bohat bahut for the that was that's helped helpful helps help useful perfect awesome works "
+    "worked have be aap ap tum kaise kaisa kaisi ho hain hai hy kya haal chal sab theek thik khairiyat subah bakhair "
+    "mubarak eid jumma ramadan week weeks madad mili mila".split())
 FACT = rx(r"^\W*(?:what(?:'s| is| are) the (?!difference|best|view|purpose|reason|(?:\w+ )?way|point|risk|usual)|how (?:many|"
     r"much|far|tall|old|long)|who (?:wrote|invented|painted|discovered)|"
           r"when (?:was|did)|where is|which (?:year|country|city))\b[^?]{2,90}\?\s*$")
@@ -1350,6 +1362,10 @@ NEGATABLE = {"brief", "retry", "delegation", "proof", "multi_source", "basis", "
 PARTIAL = rx(r"\b(?:else|the rest|others?|except|apart from|besides|beyond|only touch)\b")
 
 
+def word_list(text):
+    return re.findall(r"[^\W\d_]+(?:'[^\W\d_]+)?", text.lower())
+
+
 def scan(text):
     """Every occurrence as a dict; an ignored one carries the reason it does not count."""
     if not isinstance(text, str) or not text.strip():
@@ -1357,6 +1373,9 @@ def scan(text):
     plain = text.replace("\u2019", "'").replace("\u2018", "'")
     spans = data_spans(plain)
     asked = hide(plain, spans)
+    opener = OPENER.match(asked)
+    if opener and not SMALL_TALK.issuperset(word_list(asked)):
+        plain, asked = (" " * opener.end() + t[opener.end():] for t in (plain, asked))
     hits = {}
 
     def hit(signal, start, end, sure, ignored=None):
@@ -1443,7 +1462,7 @@ def scan(text):
             h["ignored"] = "limits one part of a change"
     if not counted():
         greeting, fact = GREETING.search(asked), FACT.search(asked)
-        if greeting and len(asked.split()) <= 14:
+        if greeting and SMALL_TALK.issuperset(word_list(asked)):
             hit("routine", greeting.start(), greeting.end(), "medium")
         elif fact and len(asked.split()) <= 16:
             hit("simple", fact.start(), fact.end(), "low")
