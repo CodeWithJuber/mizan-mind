@@ -260,6 +260,34 @@ class HarnessTests(unittest.TestCase):
             state = Space(input_text="Q", output=Space(completion="ANSWER: 180\nLet me check"), metadata={"overflow": False, "stop": stop})
             self.assertEqual(asyncio.run(score(state, Space(text="180"))).value, passed)
 
+    def reply(self, *messages, wrote, result, limit=900, turns=None, error=False):
+        import claude_cli
+        use = {"input_tokens": 2, "output_tokens": 1, "cache_read_input_tokens": 1200, "cache_creation_input_tokens": 0}
+        events = [{"type": "system"}]
+        for n, (kind, said) in enumerate(messages):
+            events += [{"type": "user"}] * bool(n) + [{"type": "assistant", "message": {
+                "id": str(n), "usage": use, "content": [{"type": "thinking", "thinking": "ANSWER: 1"}, {"type": kind, kind: said}]}}]
+        events.append({"type": "result", "result": result, "num_turns": turns or len(messages), "is_error": error,
+                       "usage": {**use, "input_tokens": 9000, "output_tokens": wrote}})
+        text, cut, read, written, _ = claude_cli.first_reply("\n".join(map(json.dumps, events)), limit)
+        return text, cut, read["input_tokens"], written
+
+    def test_the_command_line_cannot_go_on_past_the_limit(self):
+        """It asks for the rest of a cut-off reply by itself, and 1,421 tokens under a limit of 900 counted as an answer."""
+        self.assertEqual(self.reply(("text", "ANSWER: 5"), wrote=700, result="ANSWER: 5"), ("ANSWER: 5", False, 2, 700))
+        self.assertEqual(self.reply(("text", "Week 1: 40"), ("text", "ANSWER: 5"), wrote=1421, result="ANSWER: 5"),
+                         ("Week 1: 40", True, 2, 900))
+        self.assertEqual(self.reply(("thinking", "hm"), ("text", "ANSWER: 5"), wrote=1000, result="ANSWER: 5"), ("", True, 2, 900))
+        failed = "API Error: the response exceeded the 900 output token maximum."
+        self.assertEqual(self.reply(("thinking", "hm"), ("text", failed), wrote=3600, result=failed, error=True), ("", True, 2, 900))
+        # no message in between: the report alone must be enough
+        self.assertTrue(self.reply(("text", "ANSWER: 5"), wrote=901, result="ANSWER: 5")[1])
+        self.assertTrue(self.reply(("text", "ANSWER: 5"), wrote=800, result="ANSWER: 5", turns=2)[1])
+
+    def test_a_failed_request_is_not_an_answer(self):
+        with self.assertRaisesRegex(RuntimeError, "Overloaded"):
+            self.reply(("text", "Overloaded"), wrote=0, result="Overloaded", error=True)
+
 
 class AskSignalsTests(unittest.TestCase):
     def test_every_question_is_asked_and_only_yes_counts(self):
