@@ -35,6 +35,14 @@ These names keep apart cases that need different next steps:
 
 Read these from what the user asks you to do. A word such as "delete" inside a quotation, a translation or a question about deleting is not a request to delete.
 
+`python3 scripts/mind.py signals` suggests signals from the words of a request, and it misses many. For each risk signal it did not find, it prints a yes-or-no question under `unanswered`. You have read the request, so answer every question before you use the route:
+
+- Yes: run it again with `--add NAME`.
+- No: run it again with `--no NAME`. Several names can share one flag, with commas.
+- A signal was found but does not hold: `--drop NAME=REASON`.
+
+An unanswered question is not a no. If you cannot tell, leave it open and say so. The `origin` field shows which signals came from the words, which from your answers and which you dropped. Without the script, ask yourself the same things: would this change, delete, pay for, publish or send anything, does it touch something others use, was it tried before, could a mistake harm a person or a live system, and what is missing or out of reach?
+
 ## Selection order
 
 1. Honor higher-priority instructions, user authorization, and safety boundaries.
