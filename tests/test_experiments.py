@@ -25,6 +25,8 @@ class CorpusTests(unittest.TestCase):
         first = corpus.build("a", 30)
         self.assertEqual(first, corpus.build("a", 30))
         self.assertNotEqual(first, corpus.build("b", 30))
+        some = ("base_rate", "stock")
+        self.assertEqual(corpus.build("a", 30, kinds=some), [i for i in first if i["family"] in some])
         self.assertEqual(len({i["prompt"] for i in first}), 30 * len(corpus.FAMILIES))
 
     def items(self, family, level=1):
@@ -133,6 +135,9 @@ class CorpusTests(unittest.TestCase):
             self.assertNotEqual(subprocess.run(command, capture_output=True).returncode, 0)
 
 
+ADVICE = r"\b(answers?|questions?|think|reason(s|ing)?|steps?|check|verify|unknown|concise|silent)\b"      # no text without advice may hold these
+
+
 class ArmTests(unittest.TestCase):
     def test_design_is_balanced_and_columns_are_independent(self):
         columns = list(zip(*arms.plackett_burman()))
@@ -169,7 +174,36 @@ class ArmTests(unittest.TestCase):
     def test_neutral_is_as_long_as_lite_and_gives_no_advice(self):
         lite, neutral = arms.system("lite"), arms.system("neutral")
         self.assertLess(abs(len(neutral) / len(lite) - 1), 0.1)
-        self.assertIsNone(re.search(r"\b(answers?|questions?|think|reason(s|ing)?|steps?|check|verify|unknown|concise|silent)\b", neutral, re.I))
+        self.assertIsNone(re.search(ADVICE, neutral, re.I))
+
+    def test_the_two_plain_texts_differ_only_in_their_subjects(self):
+        related, unrelated, short = (arms.system(a) for a in ("related", "unrelated", "unrelated_short"))
+        parts = [text.strip().split("\n\n") for text in (related, unrelated)]
+        shape = [[len(re.findall(r"[.!?](?:\s|$)", part)) for part in text] for text in parts]
+        self.assertEqual(*shape)                                       # paragraph by paragraph the same number of sentences
+        self.assertLess(abs(len(related) / len(unrelated) - 1), 0.05)
+        for text in (related, unrelated):
+            self.assertIsNone(re.search(ADVICE + r"|\b(should|must|never|always)\b|\d", text, re.I))
+        subjects = ("workshop", "valve", "crate", "storeroom", "damage", "condition", "test", "town", "whole number", "claim", "packing list",
+                    "supplier", "bolt", "washer", "hinge", "screw")
+        asked = " ".join(i["prompt"] for i in corpus.build("subjects", 4, kinds=("stock", "base_rate", "counterexample", "hostile_text")))
+        for subject in subjects:
+            for text, there in ((asked, True), (related, True), (unrelated, False)):
+                self.assertEqual(re.search(rf"\b{subject}", text, re.I) is not None, there, subject)
+        self.assertTrue(unrelated.startswith(short.rstrip("\n")))
+        self.assertIn(arms.system("one_line") + " ", short)
+        self.assertRegex(arms.system("one_line"), r"^[A-Z][^.]+\.$")
+        self.assertLess(abs(len(short) / len(arms.system("mini")) - 1), 0.1)
+
+    def test_mini_open_only_takes_calls_away(self):
+        mini, opened = arms.system("mini"), arms.system("mini_open")
+        self.assertIsNone(re.search(r"silent|chain-of-thought|lead with|brevity", opened, re.I))
+        changed = [(a, b) for a, b in zip(mini.splitlines(), opened.splitlines(), strict=True) if a != b]
+        self.assertEqual(len(changed), len(arms.MINI_OPEN_CHANGES))
+        for old, new in changed:
+            self.assertLess(len(new), len(old))
+        with mock.patch.object(arms, "published", return_value={"mini": mini.replace("silently", "quietly")}):
+            self.assertRaises(ValueError, arms.system, "mini_open")
 
 
 def answers(arm, passes, repeat_count=1):

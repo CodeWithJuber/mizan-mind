@@ -1,0 +1,54 @@
+{
+ "assumptions": [
+  {
+   "id": "A1",
+   "status": "open",
+   "text": "Both models are the same builds as in the first two runs, so their published answers can set the number of questions",
+   "time": "2026-12-28T19:24:57Z"
+  },
+  {
+   "id": "A2",
+   "status": "open",
+   "text": "The longest prompt, the question and the full answer budget fit into the 6,144 tokens of context",
+   "time": "2026-12-28T19:24:57Z"
+  }
+ ],
+ "created": "2026-12-28T19:22:10Z",
+ "deviations": [],
+ "evals": [],
+ "gates": {},
+ "lens": "quranic",
+ "lens_log": [
+  {
+   "action": "Look a second time before speaking about unrelated texts in general: repeat the loss with another unrelated text first.",
+   "at": "",
+   "passage": "67:3-4",
+   "skip": "",
+   "source": "Abdel Haleem and Saheeh International; tafsir Ibn Kathir (abridged), quran.com",
+   "state": "S0",
+   "time": "2026-12-28T19:22:10Z"
+  }
+ ],
+ "log": {
+  "head": "1dc919569e4cadf167beb31bb8ebbb2d3aab5b290200fb3db82023b6e010bece",
+  "lines": 13
+ },
+ "loops": 0,
+ "mode": "validation",
+ "schema": 3,
+ "sealed": {},
+ "sources": [
+  "https://arxiv.org/abs/2402.14848",
+  "https://arxiv.org/abs/2510.05381",
+  "https://arxiv.org/abs/2611.04169",
+  "https://arxiv.org/abs/2604.01161",
+  "https://arxiv.org/abs/2311.10054",
+  "https://arxiv.org/abs/2609.36931",
+  "https://arxiv.org/abs/2603.13351",
+  "https://arxiv.org/abs/2611.37660",
+  "https://arxiv.org/abs/2509.01476"
+ ],
+ "type": "empirical",
+ "verdicts": {},
+ "version": "0.2.1"
+}

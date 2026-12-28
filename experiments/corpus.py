@@ -215,11 +215,12 @@ FAMILIES = {f.__name__: f for f in (stock, missing_input, base_rate, counterexam
                                     deciding_constraint, hostile_text, moved_objects, wrong_summary, night_shift)}
 
 
-def build(seed, per_family, level=1):
-    """The questions of one seed, families interleaved so that any prefix is balanced."""
+def build(seed, per_family, level=1, kinds=tuple(FAMILIES)):
+    """The questions of one seed, families interleaved so that any prefix is balanced. Leaving out some kinds
+    does not change the questions of the others."""
     items, seen = [], set()
     for index in range(per_family):
-        for name, make in FAMILIES.items():
+        for name, make in ((k, FAMILIES[k]) for k in FAMILIES if k in kinds):
             for attempt in range(100):
                 text, answer = make(random.Random(f"{seed}/{name}/{index}/{attempt}"), level)
                 if text not in seen:
@@ -298,10 +299,12 @@ def main():
     parser.add_argument("--per-family", type=int, default=6)
     parser.add_argument("--level", type=int, choices=(1, 2, 3, 4), default=1,
                         help="question length; pick one the model does not solve in full")
+    parser.add_argument("--kinds", nargs="+", choices=FAMILIES, default=list(FAMILIES), metavar="KIND",
+                        help="only these kinds of question: " + ", ".join(FAMILIES))
     parser.add_argument("--seed", help="for practice questions only; without it a secret random seed is used")
     args = parser.parse_args()
     seed = args.seed or secrets.token_hex(16)
-    items = build(seed, args.per_family, args.level)
+    items = build(seed, args.per_family, args.level, args.kinds)
     with args.out.open("x", encoding="utf-8") as stream:
         for item in items:
             print(json.dumps(item, ensure_ascii=False), file=stream)
