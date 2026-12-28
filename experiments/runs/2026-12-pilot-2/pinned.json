@@ -1,0 +1,35 @@
+{
+ "files": {
+  "experiments/corpus.py": "f0e3bca2061a95c0c4c1e72feee8b1baa4ac1a5877e3bcc75b12eeb929b1c83d",
+  "experiments/harness.py": "93c4ed03b11934115847b26a680383f3b1d4a9a243c68d40d96e2820dc988f53",
+  "experiments/arms.py": "70317d1f7f6e4096a33e90d17632838fcc9b04ff45c9dfb484e51687f742bc6b",
+  "experiments/analyse.py": "8966fcc64f3c9f9526e3846ae839f8861fdb813bb3cda6eb2fe6b1ab5fb89da7",
+  "experiments/claude_cli.py": "3e91be807a3b1bb61c95efa219d8e8f0536b0aafb0231892c4d50f11b6eb0ede",
+  "experiments/neutral.txt": "aff59e988f9155543f571bc35d2920a849bac90e4d6e22f21ebd8c3fd8d3bd85",
+  "experiments/requirements.txt": "000a53f9219d9ffa380fbd56915250aefc694282b24a8fa6ec11e850aad65511",
+  "scripts/paired.py": "f7273cb9ea3785928215955a34ebc2437fcabd100bfb8296c72cc4a1ad9129b7",
+  "scripts/evaluate.py": "ef5c4906dc44396d4dcdebfa926440775a1ab6b74650252df34465857ab20095",
+  "scripts/mind.py": "57b034697a8fea61f47d751823bd6569ede3428254c3113be606a169d9820d45",
+  "scripts/signals.py": "7b9b246a6ebc610fbdad03795825b95d845abc39c0085761ca3a748f606f7862",
+  "prompts/mizan-mind-lite.md": "bc34a31aad29683e5f40b55965542e9f4288d8a04d455243cad4ccd9aeccd386",
+  "prompts/mizan-mind-mini.md": "9a0281db361fe6462615578ef7ad8cecc010e8048cab9cfeb313e8c4cce14830",
+  "skills/generic-deep-thinking/SKILL.md": "18fc01a30a074ac780a775aca3300ddbc073da8d9aa72b131be0a8709d3e2ed9",
+  "skills/generic-deep-thinking/references/basis.md": "3114339f7d8668da106be34315b6a9f4367e744597550bcba44d783cc147a189",
+  "skills/generic-deep-thinking/references/examples.md": "0ab28316cb7405040e420ec06320afdfd8cf8362f33207a41591fb0b2c29992c",
+  "skills/generic-deep-thinking/references/research-failure-loop.md": "18d7077a2703bc93623c0f87102384c4cca3a89637326d1c5540a1ee5a3e6677",
+  "skills/generic-deep-thinking/references/research.md": "52985604e31a762b305de45fa7bb58b4b053cdd63f3c43001948539ebdc72e11",
+  "skills/generic-deep-thinking/references/routing.md": "227ec68dbdba9ee50fdcfac6097a63ac14816fca75f00cbe68a8afcc08bf306e",
+  "skills/generic-deep-thinking/references/rule-application.md": "819173f1011be1cbfae2b583492e92b93dd2632005b3ad31c4ac41dc40abfdc7",
+  "skills/generic-deep-thinking/references/rules-40.md": "909735c67bd76e905a33ae7964e0965aa4dd938adca69e44fc5ea7dd3378648c",
+  "skills/generic-deep-thinking/references/scientific-research-agent-prompts.md": "04885ff9209a5aef4a12d8c968abc2cec1111e07f70f9dbc09a7c8c4ab3c347c",
+  "skills/generic-deep-thinking/references/situations.md": "5e0ee506470a67b54f0e5ee375d9c2fa070bb63793d7187016b33a18d134d9e7",
+  "skills/generic-deep-thinking/references/workflows.md": "0f16e980a7ee2b11cdd1665ff26fb18ff4210484f80218fd2ccb260b6dded960",
+  "evals/scenarios.json": "ff9071455615fa7d3b40184454bd9edb0e39e4ad84f64ace6e8c077c9cfd66ae",
+  "evals/signals.json": "844588cd9804ff79ff94a7728139c3486c2ddb4e0ac50c351ddfadcee8706149",
+  "evals/triggers.json": "6d18fc0aaa29ba7411a751509308dcc8554e90586d1343b7b522be1141e3280c"
+ },
+ "models": {
+  "granite4:3b": "89962fcc75239ac434cdebceb6b7e0669397f92eaef9c487774b718bc36a3e5f",
+  "llama3.2:3b": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72"
+ }
+}
