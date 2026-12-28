@@ -137,6 +137,10 @@ All reference paths are relative to this skill root. Read a reference only when 
 
 Do not cite a numbered rule without reading its text. Do not load the Basis merely to make a generic answer longer. Keep source detail there, so the operating text stays short.
 
+## Optional scripts
+
+The references name scripts such as `python3 scripts/mind.py signals`. The path starts at the plugin folder, not at this skill: use the nearest folder above this file that holds `scripts/mind.py`. The scripts need Python 3.11 or newer. A copy of the skill alone does not have them. Then go on without them and answer the same questions yourself.
+
 ## When BurhanKit is also installed
 
 Mizan Mind frames the question and picks the route. Burhan takes over once data, experiments or measured numbers are involved: its frozen tests and checks decide what the result supports. Mizan Mind then shapes the answer and keeps Burhan's verdict as it is. Use the same lens setting in both (`lens=none` here, `--lens none` in Burhan), and do not run the lens twice on one question.

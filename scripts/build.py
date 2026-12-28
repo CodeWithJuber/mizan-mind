@@ -56,10 +56,12 @@ GUIDE_ASSET_NAMES = (
     "overview.svg", "principle.svg", "research.webp", "retest.svg", "retry.svg",
     "routing.svg", "seven-steps.svg", "source-checks.svg", "specialists.svg",
 )
+# The offline tools that routing.md and docs/offline-tools.md tell an installed copy to run.
+SCRIPT_NAMES = ("contract.py", "mind.py", "signals.py")
 PLUGIN_FILES = (
     "plugin.json", "kimi.plugin.json", "LICENSE", "NOTICE.md", "README.md", "CHANGELOG.md",
     "docs/visual-guide.md", "docs/explorer.html", "docs/offline-tools.md",
-    "assets/social-preview.png",
+    "assets/social-preview.png", *(f"scripts/{name}" for name in SCRIPT_NAMES),
 )
 # Several hosts install from the repository itself and load what they find in these places.
 HOST_FOLDERS = {"skills": {SKILL_NAME}, ".agents": {"skills"}, ".agents/skills": {SKILL_NAME}, "rules": {"mizan-mind.mdc"}}
@@ -712,7 +714,7 @@ def zip_bytes(members):
     """Pack {name: content} so the bytes depend on nothing else.
 
     Entries are stored because deflate output differs between zlib builds.
-    Mode 0644 fits every file while no package ships a script.
+    A script is known by its first line, because file modes differ between checkouts.
     """
     check_members(members)
     buffer = io.BytesIO()
@@ -720,7 +722,7 @@ def zip_bytes(members):
         for name in sorted(members):
             entry = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
             entry.create_system = 3
-            entry.external_attr = (stat.S_IFREG | 0o644) << 16
+            entry.external_attr = (stat.S_IFREG | (0o755 if members[name].startswith(b"#!") else 0o644)) << 16
             archive.writestr(entry, members[name])
     with zipfile.ZipFile(buffer) as archive:
         if {name: archive.read(name) for name in archive.namelist()} != members:
