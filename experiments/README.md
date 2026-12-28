@@ -20,13 +20,13 @@ Every arm answers the same questions, with the same limit on generated tokens pe
 | `consistency` | No system prompt. Three answers, then a majority vote |
 | `refine` | No system prompt. A draft, a critique, a final answer |
 | `neutral` | `neutral.txt`: licence text as long as `lite`, with no advice about thinking or answering |
-| `open` | `lite` with its calls for silence, brevity and the answer first taken out. The model may write out its working |
+| `open` | `lite` with its calls for silence, brevity and the answer first replaced by a request to write out the working |
 
 `consistency` and `refine` are the strong baselines: well-known ways to spend the same tokens
 without this method. They split the limit between their calls.
 
 `neutral` and `open` are there to find out why `lite` loses. If `neutral` loses as much, the plain length of the
-prompt is enough to explain it. If `open` gets answers back, the calls for silence and an early answer cost them.
+prompt is enough to explain it. If `open` gets answers back, a request for written working belongs in the prompt.
 `open` is made from `lite` when it runs, and stops with an error if `lite` has changed underneath it.
 
 `neutral.txt` is the legal code of the Creative Commons Attribution 4.0 licence from its title to section 8(a), with its

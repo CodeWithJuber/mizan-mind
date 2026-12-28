@@ -19,10 +19,10 @@ import urllib.request
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path[:0] = [str(ROOT), str(ROOT / "experiments")]
-ARMS = ("baseline", "lite", "neutral", "open")
+ARMS = ("baseline", "mini", "lite", "neutral", "open")
 LIMIT, CONTEXT = 900, 6144
 PAIRS = {"loss": ("lite", "baseline"), "length": ("neutral", "baseline"), "content": ("lite", "neutral"),
-         "silence": ("open", "lite"), "repaired": ("open", "baseline")}
+         "working": ("open", "lite"), "short": ("mini", "baseline"), "shorter": ("mini", "lite"), "repaired": ("open", "baseline")}
 
 
 def pinned():
@@ -81,8 +81,9 @@ def main():
     import analyse
     out.mkdir(exist_ok=True)
     rows = [row for model in models for row in ask(out, model, questions)]
+    found = {name: points(analyse, rows, *pair) for name, pair in PAIRS.items()}
     results = {
-        **{name: points(analyse, rows, *pair) for name, pair in PAIRS.items()},
+        **found, "length_minus_half_loss": found["length"]["points"] - found["loss"]["points"] / 2,
         "needless_unknown": {name: points(analyse, rows, *pair, "needless_unknown") for name, pair in PAIRS.items()},
         "reports": {m: analyse.compare_arms([r for r in rows if r["model"] == m], ["baseline", "lite", "neutral"]) for m in models},
         "answers": len(rows)}

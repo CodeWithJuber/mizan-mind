@@ -25,18 +25,18 @@ ARMS = {
     "consistency": "no text of the method, three answers, majority vote",
     "refine": "no text of the method, draft, critique, final answer",
     "neutral": "neutral.txt, a licence text as long as lite that says nothing about thinking or answering",
-    "open": "lite, with every call for silence, brevity or the answer first replaced by leave to write out the working",
+    "open": "lite, with every call for silence, brevity or the answer first replaced by a request to write out the working",
 }
 NEUTRAL = Path(__file__).resolve().parent / "neutral.txt"      # the start of the CC BY 4.0 legal code, which is in the public domain
 # What `open` changes in lite. "Lead with the artifact" stays: it speaks of texts, code and designs, not of questions.
 OPEN_CHANGES = {
     "Apply the method silently; do not narrate internal stages or expose private chain-of-thought. "
     "Give a concise answer, rationale, evidence, or artifact instead.":
-        "You may write out your working before the answer, as long as it needs to be.",
-    "lead with the useful result and any failure": "after any working, give the useful result and any failure",
-    "Direct answer; at most one material caveat or check": "Any working, then the answer; at most one material caveat or check",
+        "Write out your working step by step before the answer, as long as it needs to be.",
+    "lead with the useful result and any failure": "after the working, give the useful result and any failure",
+    "Direct answer; at most one material caveat or check": "The working, then the answer; at most one material caveat or check",
     " Escalation need not mean a longer answer.": "",
-    "the first two lines give the direct answer,": "the two lines after any working give the direct answer,",
+    "the first two lines give the direct answer,": "the two lines after the working give the direct answer,",
     "give the decisive reasons, not hidden deliberation.": "give the decisive reasons.",
     " Is it as short as the stakes allow?": "",
 }

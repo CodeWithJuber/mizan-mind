@@ -160,7 +160,7 @@ class ArmTests(unittest.TestCase):
     def test_open_is_lite_without_the_calls_for_silence(self):
         lite, opened = arms.system("lite"), arms.system("open")
         self.assertIsNone(re.search(r"silently;|concise|chain-of-thought|as short as|first two lines|direct answer;", opened, re.I))
-        self.assertIn("You may write out your working", opened)
+        self.assertIn("Write out your working step by step", opened)
         changed = [(a, b) for a, b in zip(lite.splitlines(), opened.splitlines(), strict=True) if a != b]
         self.assertEqual(len(changed), len(arms.OPEN_CHANGES))         # one line each, and every other line is the same
         with mock.patch.object(arms, "published", return_value={"lite": lite.replace("concise", "short")}):
