@@ -1,8 +1,10 @@
 """Inspect provider that asks a Claude model through the installed Claude Code command line.
 
-It spends the account's own usage. Three things differ from a plain API call, in every arm alike:
+It spends the account's own usage. Four things differ from a plain API call, in every arm alike:
 Claude Code adds about 1,200 tokens of its own context, the model may think before it answers
-(those tokens count towards the budget), and neither seed nor temperature can be set.
+(those tokens count towards the budget), neither seed nor temperature can be set, and when a reply
+reaches the token limit Claude Code asks for the rest by itself. Only the first reply is used here, or
+an answer could be several times as long as the limit. The time and the cost include the rest.
 """
 import asyncio
 import json
@@ -12,7 +14,7 @@ import tempfile
 from inspect_ai.model import ModelAPI, ModelOutput, ModelUsage, modelapi
 
 FLAGS = ("-p", "--safe-mode", "--tools", "", "--strict-mcp-config", "--no-session-persistence", "--max-turns", "1",
-         "--output-format", "json")
+         "--output-format", "stream-json", "--verbose")
 TOO_LONG = "output token maximum"
 
 
@@ -23,6 +25,33 @@ def transcript(messages):
     if len(turns) == 1:
         return system, turns[0].text
     return system, "\n\n".join(f"[{'Your earlier reply' if m.role == 'assistant' else 'User'}]\n{m.text}" for m in turns)
+
+
+def first_reply(output, limit):
+    """The text of the first reply, whether the limit cut it off, the tokens it read and wrote, and the closing report."""
+    text, first, rest, report = "", None, False, None
+    for line in output.splitlines():
+        event = json.loads(line)
+        if event["type"] == "assistant":
+            message = event["message"]
+            first = first or message
+            rest = rest or message["id"] != first["id"]
+            if not rest:
+                text += "".join(part.get("text", "") for part in message["content"] if part["type"] == "text")
+        elif event["type"] == "user":       # with no tools, only a request for the rest of the reply
+            rest = True
+        elif event["type"] == "result":
+            report = event
+    if report is None:
+        raise ValueError("no closing report")
+    said, wrote = str(report.get("result", "")), report["usage"]["output_tokens"]
+    failed = TOO_LONG in said
+    if report.get("is_error") and not failed:
+        raise RuntimeError(f"claude failed: {said[:300]}")
+    cut = rest or failed or report.get("num_turns", 1) > 1 or wrote > limit
+    if failed and not rest:
+        text = ""       # what stands there is the error message
+    return text, cut, (first or report)["usage"], limit if cut else wrote, report
 
 
 @modelapi(name="claude-cli")
@@ -45,21 +74,13 @@ class ClaudeCLI(ModelAPI):
                 stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE)
             out, err = await process.communicate(user.encode())
         try:
-            reply = json.loads(out)
-        except ValueError:
-            raise RuntimeError(f"claude gave no JSON: {(err or out).decode()[-300:]}") from None
-        text, cut = str(reply.get("result", "")), TOO_LONG in str(reply.get("result", ""))
-        if reply.get("is_error") and not cut:
-            raise RuntimeError(f"claude failed: {text[:300]}")
-        used = reply["usage"]
-        result = ModelOutput.from_content(self.model_name, "" if cut else text,
-                                          stop_reason="max_tokens" if cut else "stop")
-        # A cut-off reply is retried inside the command line, so only the budget itself is counted for it.
-        written = config.max_tokens if cut else used["output_tokens"]
-        result.usage = ModelUsage(input_tokens=used["input_tokens"], output_tokens=written,
-                                  input_tokens_cache_read=used["cache_read_input_tokens"],
-                                  input_tokens_cache_write=used["cache_creation_input_tokens"],
-                                  total_tokens=written + used["input_tokens"] + used["cache_read_input_tokens"]
-                                  + used["cache_creation_input_tokens"], total_cost=reply.get("total_cost_usd"))
-        result.time = reply.get("duration_ms", 0) / 1000
+            text, cut, read, written, report = first_reply(out.decode(), config.max_tokens)
+        except (ValueError, KeyError):
+            raise RuntimeError(f"claude gave no usable reply: {(err or out).decode()[-300:]}") from None
+        result = ModelOutput.from_content(self.model_name, text, stop_reason="max_tokens" if cut else "stop")
+        fresh, cached, stored = (read.get(k) or 0 for k in ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens"))
+        result.usage = ModelUsage(input_tokens=fresh, output_tokens=written, input_tokens_cache_read=cached,
+                                  input_tokens_cache_write=stored, total_tokens=written + fresh + cached + stored,
+                                  total_cost=report.get("total_cost_usd"))
+        result.time = report.get("duration_ms", 0) / 1000
         return result

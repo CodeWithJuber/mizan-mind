@@ -69,8 +69,9 @@ without notice.
 `claude_cli.py` lets Inspect use the Claude Code command line (`--model claude-cli/NAME`). It spends
 your own account's usage. It adds about 1,200 tokens of its own to every request and has no seed or
 temperature. The model tested here also thinks out of sight before it answers. No setting switched that off,
-and those tokens count towards the limit, so a tight limit mostly shows which arm finishes. All arms
-share these differences, but the numbers are not those of a plain API call.
+and those tokens count towards the limit, so a tight limit mostly shows which arm finishes. When a reply
+reaches the limit, the command line asks for the rest by itself. The harness uses the first reply only and counts
+it as cut off; the seconds and the cost still include the rest. All arms share these differences, but the numbers are not those of a plain API call.
 
 ## Reading the report
 
