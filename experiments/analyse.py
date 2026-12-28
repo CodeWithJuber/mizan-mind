@@ -5,10 +5,11 @@ The question is the unit of every comparison: repeats of one question are not in
 Losses are listed beside gains, and every p-value is adjusted for the number of comparisons made.
 """
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
+from fractions import Fraction
 import hashlib
-from itertools import product
 import json
+from math import lcm
 from pathlib import Path
 import random
 from statistics import fmean
@@ -20,27 +21,30 @@ import arms as arms_module  # noqa: E402
 import corpus  # noqa: E402
 from scripts import paired  # noqa: E402
 
-DRAWS = 10000
+DRAWS = 2000
 
 
-def sign_flip(differences, seed=0):
-    """Two-sided p for 'the average difference is zero'. Exact for up to 16 nonzero differences."""
-    moved = [d for d in differences if d]
-    target = abs(sum(moved)) - 1e-9
-    if len(moved) <= 16:
-        hits = sum(abs(sum(s * d for s, d in zip(signs, moved))) >= target
-                   for signs in product((1, -1), repeat=len(moved)))
-        return hits / 2 ** len(moved)
-    r = random.Random(seed)
-    hits = sum(abs(sum(d if r.random() < 0.5 else -d for d in moved)) >= target for _ in range(DRAWS))
-    return (hits + 1) / (DRAWS + 1)
+def sign_flip(differences):
+    """Two-sided p for 'the average difference is zero': the share of all ways to flip the signs that give a sum at
+    least as far from zero. Differences of pass rates are fractions with small denominators, so few sums are possible
+    and every way can be counted."""
+    moved = [Fraction(d).limit_denominator(10000) for d in differences]
+    unit = lcm(*(d.denominator for d in moved))
+    steps, ways = [int(d * unit) for d in moved], Counter({0: 1})
+    for step in filter(None, steps):
+        flipped = Counter()
+        for total, count in ways.items():
+            flipped[total + step] += count
+            flipped[total - step] += count
+        ways = flipped
+    return sum(count for total, count in ways.items() if abs(total) >= abs(sum(steps))) / sum(ways.values())
 
 
 def interval(pairs, seed=0):
     """95% bootstrap interval that redraws questions. A question keeps its repeats: drawing those again
     as well counts their noise twice."""
     r, each = random.Random(seed), [fmean(a) - fmean(b) for a, b in pairs]
-    means = sorted(fmean(r.choices(each, k=len(each))) for _ in range(DRAWS // 5))
+    means = sorted(fmean(r.choices(each, k=len(each))) for _ in range(DRAWS))
     return [means[int(0.025 * len(means))], means[int(0.975 * len(means)) - 1]]
 
 
@@ -105,7 +109,7 @@ def rule_effects(rows):
                        - fmean(fmean(passes[n][q]) for n, row in zip(names, design) if row[column] < 0)
                        for q in questions]
         effects.append({"rule": f"R{column + 1}" if column < 40 else f"empty{column - 39}",
-                        "effect": fmean(differences), "p": sign_flip(differences, column)})
+                        "effect": fmean(differences), "p": sign_flip(differences)})
     for effect, adjusted in zip(effects[:40], paired.holm([e["p"] for e in effects[:40]])):
         effect["p_holm"] = adjusted
     return {"questions": len(questions), "answers": len(rows), "pass_rate": fmean(r["correct"] for r in rows),

@@ -1,0 +1,426 @@
+{
+ "E1": {
+  "note": "",
+  "source": "results.json#tight.points",
+  "sha": "4b7d764157b755901bc2c5bd8a03a69f51408b1f8463c56a803078df89d84e4f",
+  "origin": "eval:1"
+ },
+ "E2": {
+  "note": "",
+  "source": "results.json#tight.low",
+  "sha": "4b7d764157b755901bc2c5bd8a03a69f51408b1f8463c56a803078df89d84e4f",
+  "origin": "eval:1"
+ },
+ "E3": {
+  "note": "",
+  "source": "results.json#tight.high",
+  "sha": "4b7d764157b755901bc2c5bd8a03a69f51408b1f8463c56a803078df89d84e4f",
+  "origin": "eval:1"
+ },
+ "E4": {
+  "note": "",
+  "source": "results.json#roomy.points",
+  "sha": "4b7d764157b755901bc2c5bd8a03a69f51408b1f8463c56a803078df89d84e4f",
+  "origin": "eval:1"
+ },
+ "E5": {
+  "note": "",
+  "source": "results.json#local.points",
+  "sha": "4b7d764157b755901bc2c5bd8a03a69f51408b1f8463c56a803078df89d84e4f",
+  "origin": "eval:1"
+ },
+ "E6": {
+  "note": "",
+  "source": "results.json#local.low",
+  "sha": "4b7d764157b755901bc2c5bd8a03a69f51408b1f8463c56a803078df89d84e4f",
+  "origin": "eval:1"
+ },
+ "E7": {
+  "note": "",
+  "source": "results.json#local.high",
+  "sha": "4b7d764157b755901bc2c5bd8a03a69f51408b1f8463c56a803078df89d84e4f",
+  "origin": "eval:1"
+ },
+ "E8": {
+  "note": "",
+  "source": "results.json#local_strong.low",
+  "sha": "4b7d764157b755901bc2c5bd8a03a69f51408b1f8463c56a803078df89d84e4f",
+  "origin": "eval:1"
+ },
+ "E9": {
+  "note": "",
+  "source": "results.json#tight_consistency.points",
+  "sha": "4b7d764157b755901bc2c5bd8a03a69f51408b1f8463c56a803078df89d84e4f",
+  "origin": "eval:1"
+ },
+ "E10": {
+  "note": "",
+  "source": "results.json#smallest_rule_p_holm",
+  "sha": "4b7d764157b755901bc2c5bd8a03a69f51408b1f8463c56a803078df89d84e4f",
+  "origin": "eval:1"
+ },
+ "E11": {
+  "note": "",
+  "source": "results.json#roomy.low",
+  "sha": "4b7d764157b755901bc2c5bd8a03a69f51408b1f8463c56a803078df89d84e4f",
+  "origin": "eval:1"
+ },
+ "E12": {
+  "note": "",
+  "source": "results.json#roomy.high",
+  "sha": "4b7d764157b755901bc2c5bd8a03a69f51408b1f8463c56a803078df89d84e4f",
+  "origin": "eval:1"
+ },
+ "E13": {
+  "note": "",
+  "source": "results.json#tight_consistency.low",
+  "sha": "4b7d764157b755901bc2c5bd8a03a69f51408b1f8463c56a803078df89d84e4f",
+  "origin": "eval:1"
+ },
+ "E14": {
+  "note": "",
+  "source": "results.json#tight_consistency.high",
+  "sha": "4b7d764157b755901bc2c5bd8a03a69f51408b1f8463c56a803078df89d84e4f",
+  "origin": "eval:1"
+ },
+ "E15": {
+  "note": "",
+  "source": "results.json#local_strong.points",
+  "sha": "4b7d764157b755901bc2c5bd8a03a69f51408b1f8463c56a803078df89d84e4f",
+  "origin": "eval:1"
+ },
+ "E16": {
+  "note": "",
+  "source": "results.json#local_strong.high",
+  "sha": "4b7d764157b755901bc2c5bd8a03a69f51408b1f8463c56a803078df89d84e4f",
+  "origin": "eval:1"
+ },
+ "E17": {
+  "note": "",
+  "source": "results.json#reports.hosted_tight.arms.baseline.cut_off",
+  "sha": "4b7d764157b755901bc2c5bd8a03a69f51408b1f8463c56a803078df89d84e4f",
+  "origin": "eval:1"
+ },
+ "E18": {
+  "note": "",
+  "source": "results.json#reports.hosted_tight.arms.lite.cut_off",
+  "sha": "4b7d764157b755901bc2c5bd8a03a69f51408b1f8463c56a803078df89d84e4f",
+  "origin": "eval:1"
+ },
+ "E19": {
+  "note": "",
+  "source": "results.json#reports.hosted_tight.arms.lite.answers",
+  "sha": "4b7d764157b755901bc2c5bd8a03a69f51408b1f8463c56a803078df89d84e4f",
+  "origin": "eval:1"
+ },
+ "E20": {
+  "note": "",
+  "source": "results.json#reports.rules.answers",
+  "sha": "4b7d764157b755901bc2c5bd8a03a69f51408b1f8463c56a803078df89d84e4f",
+  "origin": "eval:1"
+ },
+ "E21": {
+  "note": "",
+  "source": "results.json#reports.hosted_tight.questions",
+  "sha": "4b7d764157b755901bc2c5bd8a03a69f51408b1f8463c56a803078df89d84e4f",
+  "origin": "eval:1"
+ },
+ "E22": {
+  "note": "",
+  "source": "results.json#reports.hosted_roomy.questions",
+  "sha": "4b7d764157b755901bc2c5bd8a03a69f51408b1f8463c56a803078df89d84e4f",
+  "origin": "eval:1"
+ },
+ "E23": {
+  "note": "",
+  "source": "results.json#reports.hosted_tight.arms.baseline.mean_output_tokens",
+  "sha": "4b7d764157b755901bc2c5bd8a03a69f51408b1f8463c56a803078df89d84e4f",
+  "origin": "eval:1"
+ },
+ "E24": {
+  "note": "",
+  "source": "results.json#reports.hosted_tight.arms.lite.mean_output_tokens",
+  "sha": "4b7d764157b755901bc2c5bd8a03a69f51408b1f8463c56a803078df89d84e4f",
+  "origin": "eval:1"
+ },
+ "X1": {
+  "note": "",
+  "source": "after_the_run.json#tight_all_arms.finished",
+  "sha": "3fe5bbbf619566def4cb96395b29552c2d2d9353bad01e5b18f73351c76a7502",
+  "origin": "other"
+ },
+ "X2": {
+  "note": "",
+  "source": "after_the_run.json#tight_all_arms.right_among_finished",
+  "sha": "3fe5bbbf619566def4cb96395b29552c2d2d9353bad01e5b18f73351c76a7502",
+  "origin": "other"
+ },
+ "X3": {
+  "note": "",
+  "source": "after_the_run.json#local.baseline.needless_unknown",
+  "sha": "3fe5bbbf619566def4cb96395b29552c2d2d9353bad01e5b18f73351c76a7502",
+  "origin": "other"
+ },
+ "X4": {
+  "note": "",
+  "source": "after_the_run.json#local.lite.needless_unknown",
+  "sha": "3fe5bbbf619566def4cb96395b29552c2d2d9353bad01e5b18f73351c76a7502",
+  "origin": "other"
+ },
+ "X5": {
+  "note": "",
+  "source": "after_the_run.json#local.lite.answers",
+  "sha": "3fe5bbbf619566def4cb96395b29552c2d2d9353bad01e5b18f73351c76a7502",
+  "origin": "other"
+ },
+ "X6": {
+  "note": "",
+  "source": "after_the_run.json#local.baseline.right",
+  "sha": "3fe5bbbf619566def4cb96395b29552c2d2d9353bad01e5b18f73351c76a7502",
+  "origin": "other"
+ },
+ "X7": {
+  "note": "",
+  "source": "after_the_run.json#local.lite.right",
+  "sha": "3fe5bbbf619566def4cb96395b29552c2d2d9353bad01e5b18f73351c76a7502",
+  "origin": "other"
+ },
+ "X8": {
+  "note": "",
+  "source": "after_the_run.json#local.consistency.right",
+  "sha": "3fe5bbbf619566def4cb96395b29552c2d2d9353bad01e5b18f73351c76a7502",
+  "origin": "other"
+ },
+ "X9": {
+  "note": "",
+  "source": "after_the_run.json#local.baseline.mean_output_tokens",
+  "sha": "3fe5bbbf619566def4cb96395b29552c2d2d9353bad01e5b18f73351c76a7502",
+  "origin": "other"
+ },
+ "X10": {
+  "note": "",
+  "source": "after_the_run.json#local.lite.mean_output_tokens",
+  "sha": "3fe5bbbf619566def4cb96395b29552c2d2d9353bad01e5b18f73351c76a7502",
+  "origin": "other"
+ },
+ "X11": {
+  "note": "",
+  "source": "after_the_run.json#local_context.most_tokens_in_and_out",
+  "sha": "3fe5bbbf619566def4cb96395b29552c2d2d9353bad01e5b18f73351c76a7502",
+  "origin": "other"
+ },
+ "X12": {
+  "note": "",
+  "source": "after_the_run.json#local_context.size",
+  "sha": "3fe5bbbf619566def4cb96395b29552c2d2d9353bad01e5b18f73351c76a7502",
+  "origin": "other"
+ },
+ "C1": {
+  "note": "",
+  "const": 900
+ },
+ "C2": {
+  "note": "",
+  "const": 2700
+ },
+ "C3": {
+  "note": "",
+  "const": 1100
+ },
+ "C4": {
+  "note": "",
+  "const": 5
+ },
+ "C5": {
+  "note": "",
+  "const": 3
+ },
+ "C6": {
+  "note": "",
+  "const": 40
+ },
+ "X13": {
+  "note": "",
+  "source": "after_the_run.json#local.baseline.short",
+  "sha": "3fe5bbbf619566def4cb96395b29552c2d2d9353bad01e5b18f73351c76a7502",
+  "origin": "other"
+ },
+ "X14": {
+  "note": "",
+  "source": "after_the_run.json#local.lite.short",
+  "sha": "3fe5bbbf619566def4cb96395b29552c2d2d9353bad01e5b18f73351c76a7502",
+  "origin": "other"
+ },
+ "X15": {
+  "note": "",
+  "source": "after_the_run.json#local.baseline.short_right",
+  "sha": "3fe5bbbf619566def4cb96395b29552c2d2d9353bad01e5b18f73351c76a7502",
+  "origin": "other"
+ },
+ "X16": {
+  "note": "",
+  "source": "after_the_run.json#local.lite.short_right",
+  "sha": "3fe5bbbf619566def4cb96395b29552c2d2d9353bad01e5b18f73351c76a7502",
+  "origin": "other"
+ },
+ "X17": {
+  "note": "",
+  "source": "after_the_run.json#local.baseline.longer",
+  "sha": "3fe5bbbf619566def4cb96395b29552c2d2d9353bad01e5b18f73351c76a7502",
+  "origin": "other"
+ },
+ "X18": {
+  "note": "",
+  "source": "after_the_run.json#local.lite.longer",
+  "sha": "3fe5bbbf619566def4cb96395b29552c2d2d9353bad01e5b18f73351c76a7502",
+  "origin": "other"
+ },
+ "X19": {
+  "note": "",
+  "source": "after_the_run.json#local.baseline.longer_right",
+  "sha": "3fe5bbbf619566def4cb96395b29552c2d2d9353bad01e5b18f73351c76a7502",
+  "origin": "other"
+ },
+ "X20": {
+  "note": "",
+  "source": "after_the_run.json#local.lite.longer_right",
+  "sha": "3fe5bbbf619566def4cb96395b29552c2d2d9353bad01e5b18f73351c76a7502",
+  "origin": "other"
+ },
+ "C7": {
+  "note": "",
+  "const": 15
+ },
+ "X21": {
+  "note": "",
+  "source": "after_the_run.json#local_pairs.lost",
+  "sha": "3fe5bbbf619566def4cb96395b29552c2d2d9353bad01e5b18f73351c76a7502",
+  "origin": "other"
+ },
+ "X22": {
+  "note": "",
+  "source": "after_the_run.json#local_pairs.won",
+  "sha": "3fe5bbbf619566def4cb96395b29552c2d2d9353bad01e5b18f73351c76a7502",
+  "origin": "other"
+ },
+ "X23": {
+  "note": "",
+  "source": "after_the_run.json#local_pairs.lost_and_became_short",
+  "sha": "3fe5bbbf619566def4cb96395b29552c2d2d9353bad01e5b18f73351c76a7502",
+  "origin": "other"
+ },
+ "X24": {
+  "note": "",
+  "source": "after_the_run.json#local_pairs.lost_to_unknown",
+  "sha": "3fe5bbbf619566def4cb96395b29552c2d2d9353bad01e5b18f73351c76a7502",
+  "origin": "other"
+ },
+ "X25": {
+  "note": "",
+  "source": "after_the_run.json#local_pairs.lost_to_another_answer",
+  "sha": "3fe5bbbf619566def4cb96395b29552c2d2d9353bad01e5b18f73351c76a7502",
+  "origin": "other"
+ },
+ "X26": {
+  "note": "",
+  "source": "after_the_run.json#local_pairs.lost_without_answer",
+  "sha": "3fe5bbbf619566def4cb96395b29552c2d2d9353bad01e5b18f73351c76a7502",
+  "origin": "other"
+ },
+ "X27": {
+  "note": "",
+  "source": "after_the_run.json#local_pairs.vote_has_the_text_of_the_single_answer",
+  "sha": "3fe5bbbf619566def4cb96395b29552c2d2d9353bad01e5b18f73351c76a7502",
+  "origin": "other"
+ },
+ "X28": {
+  "note": "",
+  "source": "after_the_run.json#without_rules.right_without",
+  "sha": "3fe5bbbf619566def4cb96395b29552c2d2d9353bad01e5b18f73351c76a7502",
+  "origin": "other"
+ },
+ "X29": {
+  "note": "",
+  "source": "after_the_run.json#without_rules.answers_without",
+  "sha": "3fe5bbbf619566def4cb96395b29552c2d2d9353bad01e5b18f73351c76a7502",
+  "origin": "other"
+ },
+ "X30": {
+  "note": "",
+  "source": "after_the_run.json#without_rules.percent_without",
+  "sha": "3fe5bbbf619566def4cb96395b29552c2d2d9353bad01e5b18f73351c76a7502",
+  "origin": "other"
+ },
+ "X31": {
+  "note": "",
+  "source": "after_the_run.json#without_rules.percent_with",
+  "sha": "3fe5bbbf619566def4cb96395b29552c2d2d9353bad01e5b18f73351c76a7502",
+  "origin": "other"
+ },
+ "X32": {
+  "note": "",
+  "source": "after_the_run.json#hosted_roomy.baseline.right",
+  "sha": "3fe5bbbf619566def4cb96395b29552c2d2d9353bad01e5b18f73351c76a7502",
+  "origin": "other"
+ },
+ "X33": {
+  "note": "",
+  "source": "after_the_run.json#hosted_roomy.baseline.answers",
+  "sha": "3fe5bbbf619566def4cb96395b29552c2d2d9353bad01e5b18f73351c76a7502",
+  "origin": "other"
+ },
+ "X34": {
+  "note": "",
+  "source": "after_the_run.json#hosted_roomy.baseline.mean_output_tokens",
+  "sha": "3fe5bbbf619566def4cb96395b29552c2d2d9353bad01e5b18f73351c76a7502",
+  "origin": "other"
+ },
+ "X35": {
+  "note": "",
+  "source": "after_the_run.json#hosted_roomy.lite.mean_output_tokens",
+  "sha": "3fe5bbbf619566def4cb96395b29552c2d2d9353bad01e5b18f73351c76a7502",
+  "origin": "other"
+ },
+ "X36": {
+  "note": "",
+  "source": "after_the_run.json#points.tight.mini",
+  "sha": "3fe5bbbf619566def4cb96395b29552c2d2d9353bad01e5b18f73351c76a7502",
+  "origin": "other"
+ },
+ "X37": {
+  "note": "",
+  "source": "after_the_run.json#points.tight.verify",
+  "sha": "3fe5bbbf619566def4cb96395b29552c2d2d9353bad01e5b18f73351c76a7502",
+  "origin": "other"
+ },
+ "X38": {
+  "note": "",
+  "source": "after_the_run.json#points.tight.refine",
+  "sha": "3fe5bbbf619566def4cb96395b29552c2d2d9353bad01e5b18f73351c76a7502",
+  "origin": "other"
+ },
+ "X39": {
+  "note": "",
+  "source": "after_the_run.json#points.roomy.consistency",
+  "sha": "3fe5bbbf619566def4cb96395b29552c2d2d9353bad01e5b18f73351c76a7502",
+  "origin": "other"
+ },
+ "X40": {
+  "note": "",
+  "source": "after_the_run.json#points.roomy.refine",
+  "sha": "3fe5bbbf619566def4cb96395b29552c2d2d9353bad01e5b18f73351c76a7502",
+  "origin": "other"
+ },
+ "X41": {
+  "note": "",
+  "source": "after_the_run.json#exact_smallest_rule_p_holm",
+  "sha": "3fe5bbbf619566def4cb96395b29552c2d2d9353bad01e5b18f73351c76a7502",
+  "origin": "other"
+ },
+ "E25": {
+  "note": "",
+  "source": "results.json#reports.rules.questions",
+  "sha": "4b7d764157b755901bc2c5bd8a03a69f51408b1f8463c56a803078df89d84e4f",
+  "origin": "eval:1"
+ }
+}

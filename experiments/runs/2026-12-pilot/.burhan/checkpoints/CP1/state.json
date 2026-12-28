@@ -1,0 +1,103 @@
+{
+ "assumptions": [
+  {
+   "id": "A1",
+   "status": "open",
+   "text": "the hosted model that answers is the same model for the whole run",
+   "time": "2026-12-28T02:48:09Z"
+  },
+  {
+   "id": "A2",
+   "status": "open",
+   "text": "each part of the local runs fits the 6,144-token context, so that nothing is cut without notice",
+   "time": "2026-12-28T02:48:09Z"
+  }
+ ],
+ "created": "2026-12-28T02:48:09Z",
+ "deviations": [],
+ "dry": [
+  {
+   "cmd": [
+    "python3",
+    "evaluate.py",
+    "data/practice_small.jsonl",
+    "data/practice_local.jsonl",
+    "data/practice_rules.jsonl",
+    "practice"
+   ],
+   "exit": 0,
+   "files": {
+    "evaluate.py": "16ffaad8cc71fe771cb12a117043214544d4d1a1a2b34e87853b5a0b788de633",
+    "pinned.json": "70e3e48a172c2859eedb0d208ce138396d8c8fc40913bf1663d5ea4ba4cef694"
+   },
+   "log": ".burhan/dry_1.txt",
+   "n": 1,
+   "seconds": 793.0,
+   "time": "2026-12-28T03:01:29Z"
+  }
+ ],
+ "evals": [],
+ "gates": {},
+ "lens": "quranic",
+ "lens_log": [
+  {
+   "action": "Publish the results that speak against our own method in the same place and in the same detail as those that speak for it.",
+   "at": "",
+   "passage": "4:135",
+   "skip": "",
+   "source": "Abdel Haleem and Saheeh International; tafsir Ibn Kathir (abridged), quran.com",
+   "state": "S0",
+   "time": "2026-12-28T02:48:09Z"
+  }
+ ],
+ "log": {
+  "head": "87b1203eb6b24a6c1010f06e83e2568b47215806a647f950ecf4e4861388f9c3",
+  "lines": 6
+ },
+ "loops": 0,
+ "mode": "validation",
+ "schema": 3,
+ "seal_times": {
+  "data/hosted.jsonl": {
+   "sealed": "2026-12-28T02:48:10Z",
+   "seconds_unsealed": 0
+  },
+  "data/local.jsonl": {
+   "sealed": "2026-12-28T02:48:10Z",
+   "seconds_unsealed": 0
+  },
+  "data/rules.jsonl": {
+   "sealed": "2026-12-28T02:48:10Z",
+   "seconds_unsealed": 0
+  }
+ },
+ "sealed": {
+  "data/hosted.jsonl": "d12caa9e809f855a1d2f95c98cc2db44ff5d121868d8c5b86342a34c7c56c183",
+  "data/local.jsonl": "89a72c41a6890627bcb549fe17d6fa1adfced67da26e40b870bc721197671220",
+  "data/rules.jsonl": "8c25eb68441aedc13365a5f04a30b48685720049a4aa8b2b8c9360bb28e153d5"
+ },
+ "sources": [],
+ "type": "empirical",
+ "vault": {
+  "data/hosted.jsonl": {
+   "blob": "d12caa9e809f855a1d2f95c98cc2db44ff5d121868d8c5b86342a34c7c56c183.gz",
+   "mode": 420,
+   "mtime_ns": 1798426090022010283,
+   "size": 78482
+  },
+  "data/local.jsonl": {
+   "blob": "89a72c41a6890627bcb549fe17d6fa1adfced67da26e40b870bc721197671220.gz",
+   "mode": 420,
+   "mtime_ns": 1798426090069677091,
+   "size": 10348
+  },
+  "data/rules.jsonl": {
+   "blob": "8c25eb68441aedc13365a5f04a30b48685720049a4aa8b2b8c9360bb28e153d5.gz",
+   "mode": 420,
+   "mtime_ns": 1798426090229263660,
+   "size": 39817
+  }
+ },
+ "verdicts": {},
+ "version": "0.2.1"
+}

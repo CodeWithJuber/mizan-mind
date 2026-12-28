@@ -100,7 +100,8 @@ def answer(arm, budget, context, temperature):
 
         state.output = final
         state.metadata.update(
-            calls=len(calls), input_tokens=used["input"], output_tokens=used["output"],
+            calls=len(calls), replies=[o.completion for o in calls], answered_by=sorted({o.model for o in calls}),
+            input_tokens=used["input"], output_tokens=used["output"],
             cost_usd=round(sum(o.usage.total_cost or 0 for o in calls), 6),
             seconds=round(sum(o.time or 0 for o in calls), 2), stop=final.stop_reason,
             tools_used=sum(len(o.message.tool_calls or []) for o in calls),
@@ -138,8 +139,9 @@ def run(args):
     if unknown:
         raise SystemExit(f"unknown arm: {', '.join(unknown)}. Known: {', '.join(arms_module.ARMS)}")
     sha = hashlib.sha256(args.corpus.read_bytes()).hexdigest()
+    temperature = None if args.model.startswith("claude-cli/") else args.temperature       # it cannot be set there
     ok, _ = eval_set(
-        [mizan(str(args.corpus.resolve()), sha, a, args.budget, args.context, args.temperature) for a in arms],
+        [mizan(str(args.corpus.resolve()), sha, a, args.budget, args.context, temperature) for a in arms],
         log_dir=str(args.logs), model=args.model, epochs=args.repeats, max_tasks=1, max_samples=args.parallel,
         max_connections=args.parallel, limit=args.limit, retry_attempts=2, display="plain", log_samples=True,
         log_dir_allow_dirty=True)
@@ -160,6 +162,7 @@ def export(args):
                          **grade, "correct": bool(s.scores["checked"].value),
                          **{k: meta[k] for k in ("overflow", "stop", "calls", "tools_used", "input_tokens",
                                                  "output_tokens", "seconds", "cost_usd")},
+                         "replies": meta["replies"], "answered_by": meta["answered_by"],
                          "response": s.output.completion})
     try:
         corpus.same_settings(rows)

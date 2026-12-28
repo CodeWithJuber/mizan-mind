@@ -1,0 +1,11 @@
+36 answers in /tmp/claude-0/s/794711595576/scratchpad/wt/pilot2/experiments/runs/2026-12-pilot/practice/hosted_tight.jsonl
+hosted_tight: 36 answers
+24 answers in /tmp/claude-0/s/794711595576/scratchpad/wt/pilot2/experiments/runs/2026-12-pilot/practice/hosted_roomy.jsonl
+hosted_roomy: 24 answers
+9 answers in /tmp/claude-0/s/794711595576/scratchpad/wt/pilot2/experiments/runs/2026-12-pilot/practice/granite4-3b.jsonl
+granite4-3b: 9 answers
+44 answers in /tmp/claude-0/s/794711595576/scratchpad/wt/pilot2/experiments/runs/2026-12-pilot/practice/rules.jsonl
+rules: 44 answers
+9 answers in /tmp/claude-0/s/794711595576/scratchpad/wt/pilot2/experiments/runs/2026-12-pilot/practice/llama3.2-3b.jsonl
+llama3.2-3b: 9 answers
+done

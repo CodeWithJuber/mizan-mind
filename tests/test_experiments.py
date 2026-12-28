@@ -1,7 +1,8 @@
 """Questions, arms and the rule-by-rule design of experiments/. The Inspect part runs when it is installed."""
 import importlib.util
-from itertools import permutations
+from itertools import permutations, product
 import json
+from math import comb
 from pathlib import Path
 import random
 import re
@@ -191,7 +192,7 @@ class AnalysisTests(unittest.TestCase):
 
     def test_the_interval_covers_as_often_as_it_says_with_repeats(self):
         r, covered = random.Random(5), 0
-        with mock.patch.object(analyse, "DRAWS", 1500):
+        with mock.patch.object(analyse, "DRAWS", 300):
             for trial in range(300):
                 pairs = [([r.random() < p for _ in range(3)], [r.random() < p for _ in range(3)])
                          for p in (r.random() for _ in range(40))]
@@ -201,6 +202,16 @@ class AnalysisTests(unittest.TestCase):
 
     def test_thirds_that_cancel_out_show_no_difference(self):
         self.assertEqual(analyse.sign_flip([0 - 1, 1 / 3 - 1, 1 / 3, 2 / 3, 2 / 3]), 1.0)
+
+    def test_every_way_to_flip_the_signs_is_counted(self):
+        r = random.Random(8)
+        for moved in ([r.choice((-1, -2 / 3, -1 / 3, 0, 1 / 3, 1)) for _ in range(11)],
+                      [r.randint(-9, 12) / 22 - r.randint(0, 3) / 66 for _ in range(11)]):
+            hits = [abs(sum(s * d for s, d in zip(signs, moved))) >= abs(sum(moved)) - 1e-9 for signs in product((1, -1), repeat=11)]
+            self.assertAlmostEqual(analyse.sign_flip(moved), sum(hits) / len(hits), places=12)
+        # 60 questions: the sign test, by hand. It used to be drawn at random and came out different with every seed.
+        self.assertAlmostEqual(analyse.sign_flip([1] * 40 + [-1] * 20), 2 * sum(comb(60, k) for k in range(40, 61)) / 2 ** 60)
+        self.assertEqual(analyse.sign_flip([0, 0, 0]), 1.0)
 
     def test_a_planted_rule_effect_is_found_and_the_rest_stay_quiet(self):
         r, rows = random.Random(3), []
@@ -231,12 +242,27 @@ class HarnessTests(unittest.TestCase):
             self.assertEqual((calls["baseline"], calls["consistency"], calls["refine"]), (1, 3, 3))
             self.assertTrue(all(r["overflow"] and not r["correct"] for r in rows if r["arm"] == "full"))
             self.assertFalse(any(r["overflow"] for r in rows if r["arm"] == "baseline"))
+            for r in rows:                      # every vote and draft is kept, and who gave it
+                self.assertEqual(len(r["replies"]), r["calls"])
+                self.assertIn(r["response"], r["replies"])
+                self.assertEqual(r["answered_by"], ["mockllm"])
 
     def ask(self, folder, questions, *more):
         done = subprocess.run([sys.executable, str(ROOT / "experiments" / "harness.py"), "run", str(questions),
                                str(folder / "logs"), "--model", "mockllm/model", "--repeats", "1", "--arms", "baseline", *more],
                               capture_output=True, text=True, cwd=folder)
         self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+
+    def test_no_answer_names_a_temperature_that_was_never_sent(self):
+        from types import SimpleNamespace as Space
+        import harness as module
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / "q.jsonl").write_text(json.dumps(corpus.build("t", 1)[0]) + "\n", encoding="utf-8")
+            for model, sent in (("claude-cli/small", None), ("openai/small", 0.7)):
+                with mock.patch.object(module, "eval_set", return_value=(True, [])) as run:
+                    module.run(Space(model=model, corpus=Path(folder) / "q.jsonl", arms=["baseline"], ablation=False, budget=9, context=0,
+                                     temperature=0.7, logs=Path(folder), repeats=1, parallel=1, limit=None))
+                self.assertEqual(run.call_args.args[0][0].metadata["temperature"], sent)
 
     def test_new_questions_under_an_old_name_are_asked(self):
         """A practice file was replaced by the real one, and its old answers were exported as the new ones."""
@@ -266,10 +292,11 @@ class HarnessTests(unittest.TestCase):
         events = [{"type": "system"}]
         for n, (kind, said) in enumerate(messages):
             events += [{"type": "user"}] * bool(n) + [{"type": "assistant", "message": {
-                "id": str(n), "usage": use, "content": [{"type": "thinking", "thinking": "ANSWER: 1"}, {"type": kind, kind: said}]}}]
+                "id": str(n), "model": "small-2", "usage": use, "content": [{"type": "thinking", "thinking": "ANSWER: 1"}, {"type": kind, kind: said}]}}]
         events.append({"type": "result", "result": result, "num_turns": turns or len(messages), "is_error": error,
                        "usage": {**use, "input_tokens": 9000, "output_tokens": wrote}})
-        text, cut, read, written, _ = claude_cli.first_reply("\n".join(map(json.dumps, events)), limit)
+        text, cut, read, written, who, _ = claude_cli.first_reply("\n".join(map(json.dumps, events)), limit)
+        self.assertEqual(who, "small-2")        # the model that answered, not the one that was asked for
         return text, cut, read["input_tokens"], written
 
     def test_the_command_line_cannot_go_on_past_the_limit(self):
