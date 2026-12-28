@@ -100,3 +100,14 @@ If you have a relevant official host validator or CLI, run it and record the exa
 ## Versioning
 
 The project uses [semantic versioning](https://semver.org). Below 1.0, changed rule meaning or renumbering is a minor change; wording and source fixes may be patch changes. Record changes in [CHANGELOG.md](CHANGELOG.md) and keep versions synchronized across `plugin.json`, native manifests, marketplace metadata where version fields are present, `CITATION.cff`, and the README badge.
+
+### Releasing
+
+Only a maintainer releases. In one commit on `main`:
+
+1. Put the date into the changelog heading, `## [0.3.0] - 2027-01-15`, and remove the sentence that no version has a tag yet.
+2. Add the same date to `CITATION.cff` as `date-released: 2027-01-15`.
+3. In `SECURITY.md`, replace the two paragraphs under "Supported versions" with what is supported now.
+4. Run `python3 scripts/build.py generate` and then `python3 scripts/build.py release-check v0.3.0`. It names anything that still disagrees.
+
+Then start the Release workflow by hand with the tag. That is a dry run: it checks and builds, and publishes nothing. When it passes, publish a GitHub release with that tag. The workflow attaches the ZIPs, the checksums and the provenance, and creates the attestation.
