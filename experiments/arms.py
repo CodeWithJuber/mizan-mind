@@ -13,15 +13,17 @@ SKILL = ROOT / "skills" / "generic-deep-thinking"
 REFERENCES = {p.name: p for p in sorted((SKILL / "references").glob("*.md"))}
 
 # Every arm may generate the same number of tokens per question. Arms that make several calls split it.
+# "No text of the method" is not an empty system prompt everywhere: claude_cli.py then sends "You are a helpful assistant.",
+# and some local models have a default text of their own in their template.
 ARMS = {
-    "baseline": "no system prompt",
+    "baseline": "no text of the method",
     "verify": "one sentence that asks for a check",
     "mini": "prompts/mizan-mind-mini.md",
     "lite": "prompts/mizan-mind-lite.md",
     "full": "SKILL.md and every reference file at once",
     "progressive": "SKILL.md, with a tool that opens reference files on request",
-    "consistency": "no system prompt, three answers, majority vote",
-    "refine": "no system prompt, draft, critique, final answer",
+    "consistency": "no text of the method, three answers, majority vote",
+    "refine": "no text of the method, draft, critique, final answer",
 }
 RULES_HEADER = "Apply the rules below silently where they fit the request. Reply with useful reasons and the answer.\n\n"
 

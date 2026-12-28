@@ -28,7 +28,8 @@ def transcript(messages):
 
 
 def first_reply(output, limit):
-    """The text of the first reply, whether the limit cut it off, the tokens it read and wrote, and the closing report."""
+    """The text of the first reply, whether the limit cut it off, the tokens it read and wrote, the model that gave it, and
+    the closing report."""
     text, first, rest, report = "", None, False, None
     for line in output.splitlines():
         event = json.loads(line)
@@ -51,7 +52,7 @@ def first_reply(output, limit):
     cut = rest or failed or report.get("num_turns", 1) > 1 or wrote > limit
     if failed and not rest:
         text = ""       # what stands there is the error message
-    return text, cut, (first or report)["usage"], limit if cut else wrote, report
+    return text, cut, (first or report)["usage"], limit if cut else wrote, (first or {}).get("model"), report
 
 
 @modelapi(name="claude-cli")
@@ -74,10 +75,10 @@ class ClaudeCLI(ModelAPI):
                 stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE)
             out, err = await process.communicate(user.encode())
         try:
-            text, cut, read, written, report = first_reply(out.decode(), config.max_tokens)
+            text, cut, read, written, who, report = first_reply(out.decode(), config.max_tokens)
         except (ValueError, KeyError):
             raise RuntimeError(f"claude gave no usable reply: {(err or out).decode()[-300:]}") from None
-        result = ModelOutput.from_content(self.model_name, text, stop_reason="max_tokens" if cut else "stop")
+        result = ModelOutput.from_content(who or f"{self.model_name}, not confirmed", text, stop_reason="max_tokens" if cut else "stop")
         fresh, cached, stored = (read.get(k) or 0 for k in ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens"))
         result.usage = ModelUsage(input_tokens=fresh, output_tokens=written, input_tokens_cache_read=cached,
                                   input_tokens_cache_write=stored, total_tokens=written + fresh + cached + stored,
