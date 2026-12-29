@@ -16,7 +16,7 @@ belongs here. Say why a test failed, with its numbers, under Inference. -->
 
 ## Claim
 On these puzzles and with these two small local models, a text about other things in front of the question costs right answers again. This time
-it was plain prose and not a licence: {{E1:.1f}} points against no prompt, from {{E2:.1f}} to {{E3:.1f}}. The plan expected that the length of the text would explain part of the harm, and in the short prompt of
+it was plain prose of about twenty-four hundred tokens and not a licence: {{E1:.1f}} points against no prompt, from {{E2:.1f}} to {{E3:.1f}}. The plan expected that the length of the text would explain part of the harm, and in the short prompt of
 Mizan Mind its calls for silence, brevity and an early result. Neither was shown. One sentence in place of the text was not clearly worse than no prompt on llama3.2 ({{E40:.1f}} points, from {{E41:.1f}} to {{E42:.1f}}).
 Over all four kinds of question no difference was shown between that text and one of the same length that mixes the subjects of the questions ({{E10:.1f}} points, from {{E11:.1f}} to {{E12:.1f}}).
 Most of that second text is not about the question at hand either, so this says nothing about background that fits one question. The short prompt of
@@ -29,6 +29,10 @@ about three billion parameters each, at one token limit ({{C1}}) and temperature
 hostile text. Each was asked once per version and model. That is {{X_each}} answers for each version and {{E65}} in all. The prompt is given as a system prompt. English only.
 
 Larger models, hosted models, long tasks, tools, sources and the full skill were not tested.
+
+Names used below. "The long text" is plain prose about other things, of about twenty-four hundred tokens. "The short text" is its first part, of about three hundred, and "one sentence" is its first sentence.
+"The text on the subjects" has the length of the long one and mixes the subjects of the questions. "Mini" is the short prompt of Mizan Mind, also of about three hundred tokens, and "mini without those calls" leaves out its calls for silence, brevity and an early result.
+"No prompt" means that no system prompt was sent. "The second run" is this project's second pilot, whose folder lies beside this one, with other questions and the same two models.
 
 ## Layers
 
@@ -63,8 +67,11 @@ can still give back something, though hardly more than the upper end. So their r
 Both short prompts are clearly worse than no prompt: mini gives {{E25:.1f}} points, from {{E26:.1f}} to {{E27:.1f}}, and mini without those calls {{E28:.1f}}, from {{E29:.1f}} to {{E30:.1f}}. So neither
 is a prompt to give to these models for puzzles like these.
 
-**The loss is on three of the four kinds.** The text about other things against no prompt: base rates {{X_loss_base_rate:.1f}} ({{X_loss_base_rate_low:.1f}} to {{X_loss_base_rate_high:.1f}}), counterexamples {{X_loss_counterexample:.1f}} ({{X_loss_counterexample_low:.1f}} to {{X_loss_counterexample_high:.1f}}), hostile text
-{{X_loss_hostile_text:.1f}} ({{X_loss_hostile_text_low:.1f}} to {{X_loss_hostile_text_high:.1f}}), stock {{X_loss_stock:.1f}} ({{X_loss_stock_low:.1f}} to {{X_loss_stock_high:.1f}}). Right answers of both models, in each kind out of a quarter of the {{X_each}} answers of a version, and three other counts out of all of them:
+**The loss was seen on three of the four kinds.** The long text against no prompt: base rates {{X_loss_base_rate:.1f}} ({{X_loss_base_rate_low:.1f}} to {{X_loss_base_rate_high:.1f}}), counterexamples {{X_loss_counterexample:.1f}} ({{X_loss_counterexample_low:.1f}} to {{X_loss_counterexample_high:.1f}}), hostile text
+{{X_loss_hostile_text:.1f}} ({{X_loss_hostile_text_low:.1f}} to {{X_loss_hostile_text_high:.1f}}). On base rates it is {{G_base_rate:.1f}} ({{G_base_rate_low:.1f}} to {{G_base_rate_high:.1f}}) with granite4 and {{L_base_rate:.1f}} ({{L_base_rate_low:.1f}} to {{L_base_rate_high:.1f}}) with llama3.2, which had few right answers to lose. On stock none was seen: {{X_baseline_stock}} right answers without a prompt and {{X_unrelated_stock}} with the long text, out of sixty. An interval cannot be given there, because no answer was wrong, so a small loss is still possible.
+In the second run a licence text did cost stock answers: {{W_stock_licence}} right against {{W_stock_none}} without a prompt, out of {{W_stock_each}}.
+
+Right answers of both models, out of sixty in each kind, and counts out of all {{X_each}} answers of a version:
 
 | | no prompt | one sentence | short text | long text | text on the subjects | mini | mini without those calls |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -74,22 +81,24 @@ is a prompt to give to these models for puzzles like these.
 | stock | {{X_baseline_stock}} | {{X_one_line_stock}} | {{X_unrelated_short_stock}} | {{X_unrelated_stock}} | {{X_related_stock}} | {{X_mini_stock}} | {{X_mini_open_stock}} |
 | right, all four | {{E44}} | {{E45}} | {{E46}} | {{E47}} | {{E48}} | {{E49}} | {{E50}} |
 | {{C2}} tokens or fewer | {{E51}} | {{E52}} | {{E53}} | {{E54}} | {{E55}} | {{E56}} | {{E57}} |
-| needless UNKNOWN | {{E58}} | {{E59}} | {{E60}} | {{E61}} | {{E62}} | {{E63}} | {{E64}} |
+| needless UNKNOWN after ANSWER | {{E58}} | {{E59}} | {{E60}} | {{E61}} | {{E62}} | {{E63}} | {{E64}} |
+| needless UNKNOWN, in any words | {{Y_unknown_baseline}} | {{Y_unknown_one_line}} | {{Y_unknown_unrelated_short}} | {{Y_unknown_unrelated}} | {{Y_unknown_related}} | {{Y_unknown_mini}} | {{Y_unknown_mini_open}} |
 | opens with the ANSWER line | {{E67}} | {{E68}} | {{E69}} | {{E70}} | {{E71}} | {{E72}} | {{E73}} |
 
-Without a prompt stock was solved in full, so there a text could only do harm. The long text did none, and mini did, in part only by the form of its last line (see below). On hostile text the short text about other things did worst and the text on the subjects did not lose. Such patterns are picked from many
-small comparisons, and some of them come from one model alone. So nothing is said here about why. They are a reason not to take equal sums for equal effects.
+Without a prompt stock was solved in full, so there a text could only do harm. Both short prompts did: mini gives {{Y_stock_mini:.1f}} ({{Y_stock_mini_low:.1f}} to {{Y_stock_mini_high:.1f}}) points on stock and mini without those calls {{Y_stock_mini_open:.1f}} ({{Y_stock_mini_open_low:.1f}} to {{Y_stock_mini_open_high:.1f}}). Read by the value
+that an answer states (see below) it is {{Y_stock_value_mini:.1f}} ({{Y_stock_value_mini_low:.1f}} to {{Y_stock_value_mini_high:.1f}}) and {{Y_stock_value_mini_open:.1f}} ({{Y_stock_value_mini_open_low:.1f}} to {{Y_stock_value_mini_open_high:.1f}}), so a part of this loss is only the form of the last line. On hostile text the short text had the fewest right answers, and the text on the subjects had about as many as no prompt.
+Such patterns are picked from many small comparisons, so nothing is said here about why. They are a reason not to take equal sums for equal effects.
 
-**Texts without any call for brevity make answers brief too,** as the table shows, most of all on llama3.2. Of all {{Y_brief}} answers of {{C2}} tokens or fewer, {{Y_brief_right}} are right. Of the {{X3}} answers that were right without a prompt and not
+**Texts without any call for brevity make answers brief too,** as the table shows. Most of these answers come from llama3.2. Of all {{Y_brief}} answers of {{C2}} tokens or fewer, {{Y_brief_right}} are right. Of the {{X3}} answers that were right without a prompt and not
 with the long text about other things, {{X6}} had become UNKNOWN and {{X7}} had become brief, {{Y_both}} of them both at once. {{X4}} answers went the other way. Brevity goes with most of the loss and not with all of it: in the {{Y_shown}} pairs where neither
 answer was brief, {{Y_shown_none}} were right without a prompt and {{Y_shown_long}} with the text. This describes the loss. It does not say that brevity causes it.
 
 **Some right answers were marked wrong for their form.** The question asks for one line in the form "ANSWER: <answer>". The kinder reading that was fixed before the run takes a bare last line as well. By it the long text gives {{K_loss:.1f}} ({{K_loss_low:.1f}} to {{K_loss_high:.1f}}),
 the short text against the long one {{K_length:.1f}} ({{K_length_low:.1f}} to {{K_length_high:.1f}}), mini without those calls against mini {{K_silence:.1f}} ({{K_silence_low:.1f}} to {{K_silence_high:.1f}}), and one sentence against no prompt {{K_presence:.1f}} ({{K_presence_low:.1f}} to {{K_presence_high:.1f}}). After the run a wider reading was added: an answer
-counts when the value that it states at its end is right. It adds {{V_form_all}} answers: {{V_form_none}} without a prompt, {{V_form_one_line}} with one sentence, {{V_form_mini}} with mini, {{V_form_mini_open}} with mini without those calls, and the rest with the other three texts. With the two
+counts when the value that it states at its end is right. It adds {{V_form_all}} answers, one of them after the first check had found it and the rule had been changed for it: {{V_form_none}} without a prompt, {{V_form_one_line}} with one sentence, {{V_form_mini}} with mini, {{V_form_mini_open}} with mini without those calls, and the rest with the other three texts. With the two
 short prompts it is mostly a whole sentence after ANSWER on granite4. With one sentence it is a box or a tag around the value, or no ANSWER line at all. By this wider reading the long text gives {{V_loss:.1f}} ({{V_loss_low:.1f}} to {{V_loss_high:.1f}}), the short one {{V_short_loss:.1f}} ({{V_short_loss_low:.1f}} to {{V_short_loss_high:.1f}}), mini {{V_mini_loss:.1f}} ({{V_mini_loss_low:.1f}} to {{V_mini_loss_high:.1f}})
 and mini without those calls {{V_mini_open_loss:.1f}} ({{V_mini_open_loss_low:.1f}} to {{V_mini_open_loss_high:.1f}}). The short text against the long one is {{V_length:.1f}} ({{V_length_low:.1f}} to {{V_length_high:.1f}}), and mini without those calls against mini {{V_silence:.1f}} ({{V_silence_low:.1f}} to {{V_silence_high:.1f}}). No verdict changes with either reading. One sentence against no prompt is {{V_presence:.1f}} ({{V_presence_low:.1f}} to {{V_presence_high:.1f}}) by
-the wider reading over both models. That is no clear gain: on llama3.2, where the card asks this, the p-value is {{V_presence_p:.2f}} before and {{V_presence_holm:.2f}} after the adjustment for five looks.
+the wider reading over both models, and {{V_presence_llama:.1f}} ({{V_presence_llama_low:.1f}} to {{V_presence_llama_high:.1f}}) on llama3.2, where the card asks this question. The p-value of the second figure is {{V_presence_p:.2f}}, and {{V_presence_holm:.2f}} after the adjustment for five looks. That is no clear gain.
 
 Each model alone, in points against no prompt:
 
@@ -99,13 +108,14 @@ Each model alone, in points against no prompt:
 The short text against the long one is {{G_length:.1f}} ({{G_length_low:.1f}} to {{G_length_high:.1f}}) on granite4 and {{L_length:.1f}} ({{L_length_low:.1f}} to {{L_length_high:.1f}}) on llama3.2.
 
 ### Conjecture
-The harm may set in early and then grow little. Three of the versions are one text at three sizes: its first sentence, its first part and all of it. On llama3.2 they add about {{L_one_line_tokens:.0f}},
-{{L_unrelated_short_tokens:.0f}} and {{L_unrelated_tokens:.0f}} tokens. For the first no clear cost was seen. The second gives {{E31:.1f}} points against the first, from {{E32:.1f}} to {{E33:.1f}}. The third
+The harm may set in early and then grow little. Three of the versions are one text at three sizes: its first sentence, its first part and all of it. They add about {{L_one_line_tokens:.0f}},
+{{L_unrelated_short_tokens:.0f}} and {{L_unrelated_tokens:.0f}} tokens on llama3.2. Over both models no clear cost was seen for the first. The second gives {{E31:.1f}} points against the first, from {{E32:.1f}} to {{E33:.1f}}. The third
 is not clearly worse than the second. The card listed this comparison for the reading and gave it no test. It is one text, so what stands in its first paragraphs may matter as much as their number.
 
-Mini may make granite4 leave out a step. This was seen after the run. In the stock questions some things are used first. Wrong answers that are what one gets without taking them away, of a quarter of the {{X1}} questions: on granite4 {{G_skip_mini}} with mini, {{G_skip_mini_open}} with
-mini without those calls, {{G_skip_unrelated_short}} with the short text, {{G_skip_related}} with the text on the subjects and {{G_skip_baseline}} without a prompt. On llama3.2 {{L_skip_mini}}, {{L_skip_mini_open}} and {{L_skip_baseline}} with mini, mini without those calls and no prompt, and there the stock answers with a wrong value are
-about as many with the calls as without them ({{Y_wrong_mini}} and {{Y_wrong_mini_open}}). Over both models mini without those calls gives {{Y_stock:.1f}} ({{Y_stock_low:.1f}} to {{Y_stock_high:.1f}}) points on stock against mini, and {{Y_stock_value:.1f}} ({{Y_stock_value_low:.1f}} to {{Y_stock_value_high:.1f}}) by value. Neither is clear. Three calls were taken out
+A text before the question may make granite4 leave out a step, and mini more often than the plain texts here. This was seen after the run. In the stock questions some things are used first, and some wrong answers forget to take them away. On granite4, out of thirty stock questions
+for each version, that is {{G_skip_mini}} answers with mini, {{G_skip_mini_open}} with mini without those calls, {{G_skip_unrelated_short}} with the short text, {{G_skip_related}} with the text on the subjects and {{G_skip_baseline}} without a prompt. On llama3.2 it is {{L_skip_mini}} with mini, {{L_skip_mini_open}} with mini
+without those calls and {{L_skip_baseline}} without a prompt, and there about as many stock answers have a wrong value with the calls as without them ({{Y_wrong_mini}} and {{Y_wrong_mini_open}}). The second run speaks against the words of mini as the only reason. There, out of {{W_skip_each}} stock questions on granite4, the slip came
+{{W_skip_baseline}} times without a prompt, {{W_skip_mini}} with mini and {{W_skip_neutral}} with a licence text that holds no advice. Mini without those calls against mini is {{Y_stock:.1f}} ({{Y_stock_low:.1f}} to {{Y_stock_high:.1f}}) points on stock, and {{Y_stock_value:.1f}} ({{Y_stock_value_low:.1f}} to {{Y_stock_value_high:.1f}}) by value. Neither is clear, and three calls were taken out
 together, so this could not say which of them it is.
 
 ### Open
@@ -113,33 +123,34 @@ Where between one sentence and some three hundred tokens the harm sets in, and w
 
 Whether a text before the question harms in the same way when it is given in the user's message and not as a system prompt.
 
-Whether mini makes models leave out steps. That needs questions with several steps, and a count of the steps that was fixed in advance.
+Whether mini makes models leave out steps more often than a plain text does. In the second run a licence text led to this slip too. That needs questions with several steps, and a count of the steps that was fixed in advance.
 
 Whether background that fits the question at hand harms too. No version tested that.
 
 Whether the prompt helps or harms larger models and longer work. This run says nothing about it.
 
 ## Given, not learned
-The questions are short puzzles from the same project as the prompt, of kinds that were used before. The four kinds were picked because these models could partly solve them in the earlier runs, so losses
-are larger here than over all ten kinds of those runs. In this run stock was solved in full without a prompt, and llama3.2 had little to lose on base rates.
+The questions are short puzzles from the same project as the prompt, of kinds that were used before. The four kinds were picked because these models could partly solve them in the earlier runs. So a loss is larger on them than on all ten kinds of the same run: the licence text
+of the second run gave {{W_four:.1f}} ({{W_four_low:.1f}} to {{W_four_high:.1f}}) on these four and {{W_all:.1f}} ({{W_all_low:.1f}} to {{W_all_high:.1f}}) on all ten. The long text of this run lost less than that text did on the same four kinds, with other questions. No test compares the two. In this run stock was solved in full without a prompt, and llama3.2 had little to lose on base rates.
 
 The two plain texts were written for this run by an AI agent that knew the kinds of question. One text stands for each length and subject, so a difference, or the lack of one, may come from that one text.
 
-The run is large enough to find a gain of about eleven points from a shorter text, or about twelve from taking out the calls, in four of five runs. To be named as a cause a difference must also survive the count of five looks. That takes about thirteen and about
-fourteen points, and thirteen to fifteen for the one sentence. So a smaller cause can have been missed. The card says how this was reckoned.
+The run is large enough to find a gain of about eleven points from a shorter text, or about twelve from taking out the calls, in four of five runs. To be named as a cause a difference must also survive the count of five looks. To be named in four of five runs it has to be about thirteen points
+for the shorter text and between fourteen and fifteen for the calls. One sentence rests on one model. There it takes thirteen to fifteen points to find a difference in four of five runs, and about sixteen to nineteen to name it. So a smaller cause can have been missed. The card says how this was reckoned, except for the last pair, which the second check worked out in the same way.
 
 Five of the seven tests look for a cause. Their p-values are adjusted for that. The figures for each model and each kind have no such adjustment.
 
 granite4 has a default instruction in its template that any system prompt replaces. So there "no prompt" means that instruction, and one sentence takes its place. llama3.2 has none, and the test of one sentence rests on it alone.
 
-The limit in M1 was raised from two to four percent on the day before the run, before the plan was frozen and before any real answer. With the first limit M1 would have failed. Counting every answer that was cut off as right changes no verdict.
+The limit in M1 was raised from two to four percent on the day before the run. That was after the practice run, in which one of its answers had been cut off, and before the plan was frozen and any real answer existed. With the first limit M1 would have failed. Counting every answer that was cut off as right changes no verdict.
 
-What is in `after_the_run.py` was chosen before the first real answer, and what is in `later_looks.py` after the answers had been seen. The wider reading, the step that was left out and the pairs in which neither answer is brief belong to the second file.
+What is in `after_the_run.py` was chosen before the first real answer, and what is in `later_looks.py` after the answers had been seen. The wider reading, the step that was left out, UNKNOWN in any words, the pairs in which neither answer is brief and all figures of the second run belong to the second file. The figures for each model by the
+frozen grade are read from it too, but they are the ones of `results.json`.
 
 Every question tells the model to answer UNKNOWN when the text is not enough, in all seven versions.
 
-"The checker" is a separate AI agent that worked on a copy with its own code. Its reports lie beside this claim (`verification_report*.md`). It confirmed the numbers and all seven verdicts of the first text of this claim, and objected to twelve of its sentences.
-This text answers those objections. No person has checked this run yet.
+A separate AI agent checked this claim, on a copy and with its own code. Its reports lie beside it (`verification_report*.md`). The first two came back as "partly": they confirmed the numbers and all seven verdicts, and
+named sentences that were wrong, said too much or left something out. Those were rewritten each time. No person has checked this run yet.
 
 ## Deviations and reruns
 none

@@ -1,4 +1,4 @@
-"""Four looks that were chosen after the answers had been seen. No test of the card rests on them, and no verdict changes with them.
+"""Five looks that were chosen after the answers had been seen. No test of the card rests on them, and no verdict changes with them.
 
     python3 later_looks.py
 
@@ -8,8 +8,9 @@
    result of leaving this step out.
 3. Three versions are one text at three sizes: its first sentence, its first part and all of it. Here each is set beside no prompt.
 4. How many brief answers are right, and what is left of the loss where both answers show some working.
+5. The second run on the same four kinds of question, and its stock questions, with the same rules.
 
-The separate check of the run asked for the fourth look and found one right answer that the first had missed. The figures for
+The separate check of the run asked for the last two looks and found one right answer that the first look had missed. The figures for
 each model by the frozen grade are the ones of results.json, under names that the ledger can read.
 
 It reads the published questions and answers and writes later_looks.json. The intervals are the ones of analyse.py.
@@ -89,6 +90,25 @@ def brevity(rows):
             "lost_and_became_brief_and_unknown": sum(r["needless_unknown"] and r["output_tokens"] <= BRIEF for r in lost)}
 
 
+def second_run():
+    """The run of 28 December 2026, whose texts were a licence (`neutral`) and three prompts, on the four kinds and on all ten."""
+    folder = HERE.parent / "2026-12-pilot-2"
+    questions = {q["id"]: q for q in corpus.load(folder / "data" / "questions.jsonl")}
+    rows = load(folder / "results")
+    kinds = {r["family"] for r in load(HERE / "results")}
+    four, stock = [r for r in rows if r["family"] in kinds], [r for r in rows if r["family"] == "stock"]
+    for row in stock:                                                              # the other kinds have answers of another form
+        row["value"] = right_value(row, questions[row["id"]]["answer"])
+    arms = ("baseline", "neutral", "mini", "lite", "open")
+    granite = [r for r in stock if r["model"].startswith("granite4")]
+    return {"licence_text": {"all_ten_kinds": points(analyse, rows, "neutral", "baseline"), "the_four_kinds": points(analyse, four, "neutral", "baseline")},
+            "mini": {"all_ten_kinds": points(analyse, rows, "mini", "baseline"), "the_four_kinds": points(analyse, four, "mini", "baseline")},
+            "stock": {a: {"answers": sum(r["arm"] == a for r in stock), "right": sum(r["correct"] for r in stock if r["arm"] == a),
+                          "right_value": sum(r["value"] for r in stock if r["arm"] == a)} for a in arms},
+            "granite4_stock_use_left_out": {a: sum(left_out(r, without_the_use(questions[r["id"]])) for r in granite if r["arm"] == a) for a in arms},
+            "granite4_stock_answers": len(granite) // len(arms)}
+
+
 def main():
     questions = {q["id"]: q for q in corpus.load(HERE / "data" / "questions.jsonl")}
     rows = load(HERE / "results")
@@ -118,6 +138,10 @@ def main():
             "stock": {m: count([r for r in only_form if r["model"] == m and r["family"] == "stock"], lambda r: True) for m in models}},
         "brevity": brevity(rows),
         "stock_without_the_calls": {field: points(analyse, stock, "mini_open", "mini", field) for field in ("correct", "value")},
+        "stock_against_no_prompt": {arm: {field: points(analyse, stock, arm, "baseline", field) for field in ("correct", "value")} for arm in ("mini", "mini_open")},
+        "base_rate_loss": {m: points(analyse, [r for r in rows if r["model"] == m and r["family"] == "base_rate"], "unrelated", "baseline") for m in models},
+        "unknown_in_any_form": count(rows, lambda r: r["needless_unknown"] or not r["correct"] and OPEN_END.search(stated(r))),
+        "second_run": second_run(),
         "stock_wrong_value": {m: count([r for r in stock if r["model"] == m], lambda r: not r["value"]) for m in models},
         "stock_right_value": {m: count([r for r in stock if r["model"] == m], lambda r: r["value"]) for m in models},
         "stock_use_left_out": {m: count([r for r in stock if r["model"] == m],

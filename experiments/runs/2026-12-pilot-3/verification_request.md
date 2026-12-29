@@ -51,6 +51,7 @@ You are an independent verifier. You did not build this work. Try hard to show i
 ## Earlier verifications of this run
 
 - partly by separate verifier agent on 2026-12-29, for an earlier text of the claim: verification_report.md
+- partly by separate verifier agent on 2026-12-29, for an earlier text of the claim: verification_report_2.md
 
 ## Timeline
 
@@ -345,6 +346,44 @@ You are an independent verifier. You did not build this work. Try hard to show i
 | V_presence_holm | 0.3196 | later_looks.json#right_value.causes.presence.p_holm |
 | G_skip_unrelated_short | 1 | later_looks.json#stock_use_left_out.granite4-3b.unrelated_short |
 | G_skip_related | 1 | later_looks.json#stock_use_left_out.granite4-3b.related |
+| Y_stock_mini | -35 | later_looks.json#stock_against_no_prompt.mini.correct.points |
+| Y_stock_mini_low | -46.67 | later_looks.json#stock_against_no_prompt.mini.correct.low |
+| Y_stock_mini_high | -23.33 | later_looks.json#stock_against_no_prompt.mini.correct.high |
+| Y_stock_value_mini | -21.67 | later_looks.json#stock_against_no_prompt.mini.value.points |
+| Y_stock_value_mini_low | -30 | later_looks.json#stock_against_no_prompt.mini.value.low |
+| Y_stock_value_mini_high | -13.33 | later_looks.json#stock_against_no_prompt.mini.value.high |
+| Y_stock_mini_open | -28.33 | later_looks.json#stock_against_no_prompt.mini_open.correct.points |
+| Y_stock_mini_open_low | -41.67 | later_looks.json#stock_against_no_prompt.mini_open.correct.low |
+| Y_stock_mini_open_high | -16.67 | later_looks.json#stock_against_no_prompt.mini_open.correct.high |
+| Y_stock_value_mini_open | -11.67 | later_looks.json#stock_against_no_prompt.mini_open.value.points |
+| Y_stock_value_mini_open_low | -21.67 | later_looks.json#stock_against_no_prompt.mini_open.value.low |
+| Y_stock_value_mini_open_high | -3.333 | later_looks.json#stock_against_no_prompt.mini_open.value.high |
+| Y_unknown_baseline | 20 | later_looks.json#unknown_in_any_form.baseline |
+| Y_unknown_one_line | 18 | later_looks.json#unknown_in_any_form.one_line |
+| Y_unknown_unrelated_short | 65 | later_looks.json#unknown_in_any_form.unrelated_short |
+| Y_unknown_unrelated | 73 | later_looks.json#unknown_in_any_form.unrelated |
+| Y_unknown_related | 77 | later_looks.json#unknown_in_any_form.related |
+| Y_unknown_mini | 46 | later_looks.json#unknown_in_any_form.mini |
+| Y_unknown_mini_open | 52 | later_looks.json#unknown_in_any_form.mini_open |
+| W_all | -18.33 | later_looks.json#second_run.licence_text.all_ten_kinds.points |
+| W_all_low | -24.58 | later_looks.json#second_run.licence_text.all_ten_kinds.low |
+| W_all_high | -12.5 | later_looks.json#second_run.licence_text.all_ten_kinds.high |
+| W_four | -34.38 | later_looks.json#second_run.licence_text.the_four_kinds.points |
+| W_four_low | -44.79 | later_looks.json#second_run.licence_text.the_four_kinds.low |
+| W_four_high | -23.96 | later_looks.json#second_run.licence_text.the_four_kinds.high |
+| W_stock_each | 24 | later_looks.json#second_run.stock.baseline.answers |
+| W_stock_none | 23 | later_looks.json#second_run.stock.baseline.right |
+| W_stock_licence | 15 | later_looks.json#second_run.stock.neutral.right |
+| W_skip_baseline | 0 | later_looks.json#second_run.granite4_stock_use_left_out.baseline |
+| W_skip_neutral | 6 | later_looks.json#second_run.granite4_stock_use_left_out.neutral |
+| W_skip_mini | 3 | later_looks.json#second_run.granite4_stock_use_left_out.mini |
+| W_skip_each | 12 | later_looks.json#second_run.granite4_stock_answers |
+| G_base_rate | -50 | later_looks.json#base_rate_loss.granite4-3b.points |
+| G_base_rate_low | -73.33 | later_looks.json#base_rate_loss.granite4-3b.low |
+| G_base_rate_high | -26.67 | later_looks.json#base_rate_loss.granite4-3b.high |
+| L_base_rate | -10 | later_looks.json#base_rate_loss.llama3_2-3b.points |
+| L_base_rate_low | -23.33 | later_looks.json#base_rate_loss.llama3_2-3b.low |
+| L_base_rate_high | 0 | later_looks.json#base_rate_loss.llama3_2-3b.high |
 
 ## Frozen files (sha256)
 

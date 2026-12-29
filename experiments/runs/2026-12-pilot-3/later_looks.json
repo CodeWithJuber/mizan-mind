@@ -531,6 +531,114 @@
    "high": 21.666666666666668
   }
  },
+ "stock_against_no_prompt": {
+  "mini": {
+   "correct": {
+    "points": -35.0,
+    "low": -46.666666666666664,
+    "high": -23.333333333333332
+   },
+   "value": {
+    "points": -21.666666666666668,
+    "low": -30.0,
+    "high": -13.333333333333334
+   }
+  },
+  "mini_open": {
+   "correct": {
+    "points": -28.333333333333332,
+    "low": -41.66666666666667,
+    "high": -16.666666666666664
+   },
+   "value": {
+    "points": -11.666666666666666,
+    "low": -21.666666666666668,
+    "high": -3.3333333333333335
+   }
+  }
+ },
+ "base_rate_loss": {
+  "granite4-3b": {
+   "points": -50.0,
+   "low": -73.33333333333333,
+   "high": -26.666666666666668
+  },
+  "llama3_2-3b": {
+   "points": -10.0,
+   "low": -23.333333333333332,
+   "high": 0.0
+  }
+ },
+ "unknown_in_any_form": {
+  "baseline": 20,
+  "one_line": 18,
+  "unrelated_short": 65,
+  "unrelated": 73,
+  "related": 77,
+  "mini": 46,
+  "mini_open": 52
+ },
+ "second_run": {
+  "licence_text": {
+   "all_ten_kinds": {
+    "points": -18.333333333333332,
+    "low": -24.583333333333332,
+    "high": -12.5
+   },
+   "the_four_kinds": {
+    "points": -34.375,
+    "low": -44.79166666666667,
+    "high": -23.958333333333336
+   }
+  },
+  "mini": {
+   "all_ten_kinds": {
+    "points": -10.416666666666668,
+    "low": -17.083333333333332,
+    "high": -3.75
+   },
+   "the_four_kinds": {
+    "points": -20.833333333333336,
+    "low": -33.33333333333333,
+    "high": -9.375
+   }
+  },
+  "stock": {
+   "baseline": {
+    "answers": 24,
+    "right": 23,
+    "right_value": 23
+   },
+   "neutral": {
+    "answers": 24,
+    "right": 15,
+    "right_value": 16
+   },
+   "mini": {
+    "answers": 24,
+    "right": 19,
+    "right_value": 19
+   },
+   "lite": {
+    "answers": 24,
+    "right": 17,
+    "right_value": 17
+   },
+   "open": {
+    "answers": 24,
+    "right": 14,
+    "right_value": 15
+   }
+  },
+  "granite4_stock_use_left_out": {
+   "baseline": 0,
+   "neutral": 6,
+   "mini": 3,
+   "lite": 5,
+   "open": 7
+  },
+  "granite4_stock_answers": 12
+ },
  "stock_wrong_value": {
   "granite4-3b": {
    "baseline": 0,
