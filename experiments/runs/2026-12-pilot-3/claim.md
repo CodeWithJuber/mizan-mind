@@ -1,6 +1,6 @@
 # Claim
 
-Status: draft
+Status: machine_checked
 <!-- draft | claimed | machine_checked | independently_checked | human_explained | peer_reviewed | accepted
 Do not type a status: `burhan promote LEVEL` checks its proof and writes the line above.
 Measured numbers are never typed. Add them to evidence.json and write {{E1}} or {{E1:.1f}} here.

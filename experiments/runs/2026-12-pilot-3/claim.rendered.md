@@ -1,6 +1,6 @@
 # Claim
 
-Status: draft
+Status: machine_checked
 
 
 ## What failed
