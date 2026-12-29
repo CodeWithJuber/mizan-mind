@@ -1,0 +1,278 @@
+[
+ {
+  "file": ".gitignore",
+  "bytes": 294,
+  "modified": "2026-12-29T04:43:56Z",
+  "sha": null
+ },
+ {
+  "file": "AGENTS.md",
+  "bytes": 7381,
+  "modified": "2026-12-29T04:43:56Z",
+  "sha": null
+ },
+ {
+  "file": "card.md",
+  "bytes": 12688,
+  "modified": "2026-12-29T04:43:56Z",
+  "sha": null
+ },
+ {
+  "file": "claim.md",
+  "bytes": 1627,
+  "modified": "2026-12-29T04:43:56Z",
+  "sha": null
+ },
+ {
+  "file": "earlier.json",
+  "bytes": 2832,
+  "modified": "2026-12-29T04:43:56Z",
+  "sha": null
+ },
+ {
+  "file": "earlier.py",
+  "bytes": 3157,
+  "modified": "2026-12-29T04:43:56Z",
+  "sha": "71c8d0b8309795388d1bcb565b8f47f15c852288ce71505c7ad50f2758d6ec34"
+ },
+ {
+  "file": "evaluate.py",
+  "bytes": 9754,
+  "modified": "2026-12-29T04:43:56Z",
+  "sha": "93af0c6adea8d5355ba73cc232b8aa0cf5d5df8d4155092642ddbbe015605ca8"
+ },
+ {
+  "file": "evidence.json",
+  "bytes": 3,
+  "modified": "2026-12-29T04:43:56Z",
+  "sha": null
+ },
+ {
+  "file": "judge.sh",
+  "bytes": 997,
+  "modified": "2026-12-29T04:43:56Z",
+  "sha": "188d08a030fa69f3142cc375efd3e8d29b8b130f6d5db8913c5604f5920a2490"
+ },
+ {
+  "file": "lens.md",
+  "bytes": 3462,
+  "modified": "2026-12-29T04:43:56Z",
+  "sha": null
+ },
+ {
+  "file": "novelty.md",
+  "bytes": 3817,
+  "modified": "2026-12-29T04:43:56Z",
+  "sha": null
+ },
+ {
+  "file": "pin.py",
+  "bytes": 1439,
+  "modified": "2026-12-29T04:43:56Z",
+  "sha": "d024ceb7e1dcce377e04491727e095bf6da07cf6f8e6b9df4653380fcf243215"
+ },
+ {
+  "file": "pinned.json",
+  "bytes": 3231,
+  "modified": "2026-12-29T04:44:08Z",
+  "sha": null
+ },
+ {
+  "file": "results_practice.json",
+  "bytes": 22219,
+  "modified": "2026-12-29T04:54:44Z",
+  "sha": null
+ },
+ {
+  "file": "start.sh",
+  "bytes": 1385,
+  "modified": "2026-12-29T04:43:56Z",
+  "sha": "46229db561244444f5ab0c413d2f82a2c1a92fe94ee93ee788a6d25eaa6df75e"
+ },
+ {
+  "file": "data/practice.jsonl",
+  "bytes": 1010,
+  "modified": "2026-12-29T04:44:08Z",
+  "sha": null
+ },
+ {
+  "file": "data/questions.jsonl.sealed",
+  "bytes": 382,
+  "modified": "2026-12-29T04:44:08Z",
+  "sha": null
+ },
+ {
+  "file": "practice/granite4-3b.jsonl",
+  "bytes": 20646,
+  "modified": "2026-12-29T04:49:47Z",
+  "sha": null
+ },
+ {
+  "file": "practice/granite4-3b.jsonl.gz",
+  "bytes": 2457,
+  "modified": "2026-12-29T04:49:48Z",
+  "sha": null
+ },
+ {
+  "file": "practice/granite4-3b.log",
+  "bytes": 13747,
+  "modified": "2026-12-29T04:49:45Z",
+  "sha": null
+ },
+ {
+  "file": "practice/llama3.2-3b.jsonl",
+  "bytes": 19608,
+  "modified": "2026-12-29T04:54:44Z",
+  "sha": null
+ },
+ {
+  "file": "practice/llama3.2-3b.jsonl.gz",
+  "bytes": 2204,
+  "modified": "2026-12-29T04:54:44Z",
+  "sha": null
+ },
+ {
+  "file": "practice/llama3.2-3b.log",
+  "bytes": 13747,
+  "modified": "2026-12-29T04:54:42Z",
+  "sha": null
+ },
+ {
+  "file": "practice/logs_granite4-3b/.eval-set-id",
+  "bytes": 22,
+  "modified": "2026-12-29T04:45:09Z",
+  "sha": null
+ },
+ {
+  "file": "practice/logs_granite4-3b/2026-12-29T04-45-10-00-00_baseline-e3b0c44298fc-b28f72862006_cGxctxVzmYakPsVBhdx2dN.eval",
+  "bytes": 12343,
+  "modified": "2026-12-29T04:45:42Z",
+  "sha": null
+ },
+ {
+  "file": "practice/logs_granite4-3b/2026-12-29T04-45-10-00-00_mini-9a0281db361f-b28f72862006_D73viCf3dyTif3XoTyWrTd.eval",
+  "bytes": 14225,
+  "modified": "2026-12-29T04:49:13Z",
+  "sha": null
+ },
+ {
+  "file": "practice/logs_granite4-3b/2026-12-29T04-45-10-00-00_mini-open-fb6df7212145-b28f72862006_i2S378mSBmNTapjzG3sc8Y.eval",
+  "bytes": 14062,
+  "modified": "2026-12-29T04:49:45Z",
+  "sha": null
+ },
+ {
+  "file": "practice/logs_granite4-3b/2026-12-29T04-45-10-00-00_one-line-53d325bbfa63-b28f72862006_CjXQmNa3E7qVR4D6gtGuQi.eval",
+  "bytes": 12548,
+  "modified": "2026-12-29T04:46:13Z",
+  "sha": null
+ },
+ {
+  "file": "practice/logs_granite4-3b/2026-12-29T04-45-10-00-00_related-9582894a96d9-b28f72862006_mnT4BhYo6fiEqvdJ7UE9zA.eval",
+  "bytes": 21562,
+  "modified": "2026-12-29T04:48:36Z",
+  "sha": null
+ },
+ {
+  "file": "practice/logs_granite4-3b/2026-12-29T04-45-10-00-00_unrelated-488868bc0f66-b28f72862006_kodwgCGeEu49aTEpna3koY.eval",
+  "bytes": 21516,
+  "modified": "2026-12-29T04:47:39Z",
+  "sha": null
+ },
+ {
+  "file": "practice/logs_granite4-3b/2026-12-29T04-45-10-00-00_unrelated-short-3e89654a2236-b28f72862006_AUzizLRgNzmQGKThEKqGrX.eval",
+  "bytes": 13657,
+  "modified": "2026-12-29T04:46:43Z",
+  "sha": null
+ },
+ {
+  "file": "practice/logs_granite4-3b/eval-set.json",
+  "bytes": 4501,
+  "modified": "2026-12-29T04:45:09Z",
+  "sha": null
+ },
+ {
+  "file": "practice/logs_granite4-3b/logs.json",
+  "bytes": 39024,
+  "modified": "2026-12-29T04:49:46Z",
+  "sha": null
+ },
+ {
+  "file": "practice/logs_llama3.2-3b/.eval-set-id",
+  "bytes": 22,
+  "modified": "2026-12-29T04:50:39Z",
+  "sha": null
+ },
+ {
+  "file": "practice/logs_llama3.2-3b/2026-12-29T04-50-40-00-00_baseline-e3b0c44298fc-b28f72862006_UJW954bpJivtrvLfnnksrU.eval",
+  "bytes": 12710,
+  "modified": "2026-12-29T04:51:20Z",
+  "sha": null
+ },
+ {
+  "file": "practice/logs_llama3.2-3b/2026-12-29T04-50-40-00-00_mini-9a0281db361f-b28f72862006_fRgp2Tvt5YuQpX6SBsEMMR.eval",
+  "bytes": 13495,
+  "modified": "2026-12-29T04:54:26Z",
+  "sha": null
+ },
+ {
+  "file": "practice/logs_llama3.2-3b/2026-12-29T04-50-40-00-00_mini-open-fb6df7212145-b28f72862006_Jqn42UC5E8rgtXyaXVDtBA.eval",
+  "bytes": 13301,
+  "modified": "2026-12-29T04:54:42Z",
+  "sha": null
+ },
+ {
+  "file": "practice/logs_llama3.2-3b/2026-12-29T04-50-40-00-00_one-line-53d325bbfa63-b28f72862006_fKt6ZC5f7vvNEsAGsh8P6C.eval",
+  "bytes": 13034,
+  "modified": "2026-12-29T04:52:12Z",
+  "sha": null
+ },
+ {
+  "file": "practice/logs_llama3.2-3b/2026-12-29T04-50-40-00-00_related-9582894a96d9-b28f72862006_B96BzanGNVK2pkUTgs6oku.eval",
+  "bytes": 21446,
+  "modified": "2026-12-29T04:54:06Z",
+  "sha": null
+ },
+ {
+  "file": "practice/logs_llama3.2-3b/2026-12-29T04-50-40-00-00_unrelated-488868bc0f66-b28f72862006_VLjdodED2zvoBMYAVfMAAZ.eval",
+  "bytes": 21478,
+  "modified": "2026-12-29T04:53:19Z",
+  "sha": null
+ },
+ {
+  "file": "practice/logs_llama3.2-3b/2026-12-29T04-50-40-00-00_unrelated-short-3e89654a2236-b28f72862006_2ZxsW3dZpx6mkY2qyPkvwx.eval",
+  "bytes": 13272,
+  "modified": "2026-12-29T04:52:35Z",
+  "sha": null
+ },
+ {
+  "file": "practice/logs_llama3.2-3b/eval-set.json",
+  "bytes": 4501,
+  "modified": "2026-12-29T04:50:39Z",
+  "sha": null
+ },
+ {
+  "file": "practice/logs_llama3.2-3b/logs.json",
+  "bytes": 38826,
+  "modified": "2026-12-29T04:54:42Z",
+  "sha": null
+ },
+ {
+  "file": "tried/granite4-3b.jsonl.gz",
+  "bytes": 17771,
+  "modified": "2026-12-29T04:43:56Z",
+  "sha": null
+ },
+ {
+  "file": "tried/llama3.2-3b.jsonl.gz",
+  "bytes": 14493,
+  "modified": "2026-12-29T04:43:56Z",
+  "sha": null
+ },
+ {
+  "file": "tried/questions.jsonl",
+  "bytes": 7289,
+  "modified": "2026-12-29T04:43:56Z",
+  "sha": null
+ }
+]
