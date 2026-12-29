@@ -1,4 +1,4 @@
-"""Three looks that were chosen after the answers had been seen. No test of the card rests on them, and no verdict changes with them.
+"""Four looks that were chosen after the answers had been seen. No test of the card rests on them, and no verdict changes with them.
 
     python3 later_looks.py
 
@@ -7,6 +7,10 @@
 2. A stock question starts with a number of things of which some are used. Here the wrong answers are counted that are the
    result of leaving this step out.
 3. Three versions are one text at three sizes: its first sentence, its first part and all of it. Here each is set beside no prompt.
+4. How many brief answers are right, and what is left of the loss where both answers show some working.
+
+The separate check of the run asked for the fourth look and found one right answer that the first had missed. The figures for
+each model by the frozen grade are the ones of results.json, under names that the ledger can read.
 
 It reads the published questions and answers and writes later_looks.json. The intervals are the ones of analyse.py.
 """
@@ -21,7 +25,7 @@ sys.path[:0] = [str(HERE), str(HERE.parents[2]), str(HERE.parents[1])]
 import analyse  # noqa: E402
 import corpus  # noqa: E402
 from after_the_run import load  # noqa: E402
-from evaluate import ARMS, CAUSES, NO_DEFAULT, PAIRS, matched, points  # noqa: E402
+from evaluate import ARMS, BRIEF, CAUSES, NO_DEFAULT, PAIRS, matched, points  # noqa: E402
 from scripts import paired  # noqa: E402
 
 OPEN_END = re.compile(r"unknown|cannot be determined|can't be determined|not enough information", re.I)
@@ -32,7 +36,10 @@ def stated(row):
     if row["stop"] == "max_tokens" or row["overflow"]:
         return ""
     lines = [line for line in row["response"].splitlines() if re.search(r"\w", line)]
-    return row["given"] if row["answered"] else lines[-1] if lines else ""
+    if row["answered"] and re.search(r"\w", row["given"]):
+        return row["given"]
+    after = re.split(r"(?i)\banswer[*_`]*\s*:", row["response"])[-1] if row["answered"] else ""      # "**Answer:**" on a line of its own
+    return next((line for line in after.splitlines() if re.search(r"\w", line)), lines[-1] if lines else "")
 
 
 def right_value(row, right):
@@ -71,6 +78,17 @@ def one_text(rows):
             for arm in ("one_line", "unrelated_short", "unrelated")}
 
 
+def brevity(rows):
+    """Brief answers, and the pairs of no prompt and the long text in which neither answer is brief."""
+    short = [r for r in rows if r["output_tokens"] <= BRIEF]
+    one, two = ({(r["model"], r["id"]): r for r in rows if r["arm"] == a} for a in ("baseline", "unrelated"))
+    shown = [k for k in one if min(one[k]["output_tokens"], two[k]["output_tokens"]) > BRIEF]
+    lost = [two[k] for k in one if one[k]["correct"] and not two[k]["correct"]]
+    return {"brief": len(short), "brief_and_right": sum(r["correct"] for r in short), "both_show_working": len(shown),
+            "right_without_a_prompt": sum(one[k]["correct"] for k in shown), "right_with_the_long_text": sum(two[k]["correct"] for k in shown),
+            "lost_and_became_brief_and_unknown": sum(r["needless_unknown"] and r["output_tokens"] <= BRIEF for r in lost)}
+
+
 def main():
     questions = {q["id"]: q for q in corpus.load(HERE / "data" / "questions.jsonl")}
     rows = load(HERE / "results")
@@ -98,6 +116,9 @@ def main():
             "by_model": {m: count([r for r in only_form if r["model"] == m], lambda r: True) for m in models},
             "by_kind": dict(sorted(Counter(r["family"] for r in only_form).items())),
             "stock": {m: count([r for r in only_form if r["model"] == m and r["family"] == "stock"], lambda r: True) for m in models}},
+        "brevity": brevity(rows),
+        "stock_without_the_calls": {field: points(analyse, stock, "mini_open", "mini", field) for field in ("correct", "value")},
+        "stock_wrong_value": {m: count([r for r in stock if r["model"] == m], lambda r: not r["value"]) for m in models},
         "stock_right_value": {m: count([r for r in stock if r["model"] == m], lambda r: r["value"]) for m in models},
         "stock_use_left_out": {m: count([r for r in stock if r["model"] == m],
                                         lambda r: left_out(r, without_the_use(questions[r["id"]]))) for m in models}}

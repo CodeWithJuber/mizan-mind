@@ -50,7 +50,7 @@ You are an independent verifier. You did not build this work. Try hard to show i
 
 ## Earlier verifications of this run
 
-- none
+- partly by separate verifier agent on 2026-12-29, for an earlier text of the claim: verification_report.md
 
 ## Timeline
 
@@ -238,9 +238,9 @@ You are an independent verifier. You did not build this work. Try hard to show i
 | V_mini_loss | -13.33 | later_looks.json#right_value.all.mini_loss.points |
 | V_mini_loss_low | -19.17 | later_looks.json#right_value.all.mini_loss.low |
 | V_mini_loss_high | -7.083 | later_looks.json#right_value.all.mini_loss.high |
-| V_mini_open_loss | -14.17 | later_looks.json#right_value.all.mini_open_loss.points |
-| V_mini_open_loss_low | -20 | later_looks.json#right_value.all.mini_open_loss.low |
-| V_mini_open_loss_high | -7.917 | later_looks.json#right_value.all.mini_open_loss.high |
+| V_mini_open_loss | -13.75 | later_looks.json#right_value.all.mini_open_loss.points |
+| V_mini_open_loss_low | -19.58 | later_looks.json#right_value.all.mini_open_loss.low |
+| V_mini_open_loss_high | -7.5 | later_looks.json#right_value.all.mini_open_loss.high |
 | V_presence | 5.417 | later_looks.json#right_value.all.presence.points |
 | V_presence_low | 0.4167 | later_looks.json#right_value.all.presence.low |
 | V_presence_high | 10.83 | later_looks.json#right_value.all.presence.high |
@@ -250,23 +250,101 @@ You are an independent verifier. You did not build this work. Try hard to show i
 | V_subject | 0 | later_looks.json#right_value.all.subject.points |
 | V_subject_low | -6.25 | later_looks.json#right_value.all.subject.low |
 | V_subject_high | 5.833 | later_looks.json#right_value.all.subject.high |
-| V_silence | -0.8333 | later_looks.json#right_value.all.silence.points |
+| V_silence | -0.4167 | later_looks.json#right_value.all.silence.points |
 | V_silence_low | -5.833 | later_looks.json#right_value.all.silence.low |
-| V_silence_high | 4.167 | later_looks.json#right_value.all.silence.high |
-| V_advice | -0.8333 | later_looks.json#right_value.all.advice.points |
+| V_silence_high | 4.583 | later_looks.json#right_value.all.silence.high |
+| V_advice | -0.4167 | later_looks.json#right_value.all.advice.points |
 | V_advice_low | -6.667 | later_looks.json#right_value.all.advice.low |
-| V_advice_high | 5.417 | later_looks.json#right_value.all.advice.high |
-| V_form_all | 49 | later_looks.json#marked_wrong_for_form.all |
+| V_advice_high | 5.833 | later_looks.json#right_value.all.advice.high |
+| V_form_all | 50 | later_looks.json#marked_wrong_for_form.all |
 | V_form_none | 3 | later_looks.json#marked_wrong_for_form.by_arm.baseline |
 | V_form_one_line | 13 | later_looks.json#marked_wrong_for_form.by_arm.one_line |
 | V_form_mini | 8 | later_looks.json#marked_wrong_for_form.by_arm.mini |
-| V_form_mini_open | 11 | later_looks.json#marked_wrong_for_form.by_arm.mini_open |
+| V_form_mini_open | 12 | later_looks.json#marked_wrong_for_form.by_arm.mini_open |
 | V_presence_llama | 8.333 | later_looks.json#right_value.by_model.llama3_2-3b.presence.points |
 | V_presence_llama_low | 0 | later_looks.json#right_value.by_model.llama3_2-3b.presence.low |
 | V_presence_llama_high | 16.67 | later_looks.json#right_value.by_model.llama3_2-3b.presence.high |
 | C1 | 900 | constant |
 | C2 | 15 | constant |
 | C3 | 0.7 | constant |
+| E67 | 9 | results.json#counts.baseline.answer_first |
+| E68 | 7 | results.json#counts.one_line.answer_first |
+| E69 | 26 | results.json#counts.unrelated_short.answer_first |
+| E70 | 20 | results.json#counts.unrelated.answer_first |
+| E71 | 11 | results.json#counts.related.answer_first |
+| E72 | 33 | results.json#counts.mini.answer_first |
+| E73 | 31 | results.json#counts.mini_open.answer_first |
+| K_loss | -17.92 | results.json#kinder_reading.loss.points |
+| K_loss_low | -23.75 | results.json#kinder_reading.loss.low |
+| K_loss_high | -12.08 | results.json#kinder_reading.loss.high |
+| K_length | 2.917 | results.json#kinder_reading.length.points |
+| K_length_low | -3.333 | results.json#kinder_reading.length.low |
+| K_length_high | 9.167 | results.json#kinder_reading.length.high |
+| K_silence | -1.667 | results.json#kinder_reading.silence.points |
+| K_silence_low | -7.083 | results.json#kinder_reading.silence.low |
+| K_silence_high | 4.167 | results.json#kinder_reading.silence.high |
+| K_presence | 0.8333 | results.json#kinder_reading.presence.points |
+| K_presence_low | -5 | results.json#kinder_reading.presence.low |
+| K_presence_high | 6.667 | results.json#kinder_reading.presence.high |
+| X_loss_base_rate | -30 | after_the_run.json#points_by_kind.loss.base_rate.points |
+| X_loss_base_rate_low | -41.67 | after_the_run.json#points_by_kind.loss.base_rate.low |
+| X_loss_base_rate_high | -18.33 | after_the_run.json#points_by_kind.loss.base_rate.high |
+| X_loss_counterexample | -23.33 | after_the_run.json#points_by_kind.loss.counterexample.points |
+| X_loss_counterexample_low | -36.67 | after_the_run.json#points_by_kind.loss.counterexample.low |
+| X_loss_counterexample_high | -10 | after_the_run.json#points_by_kind.loss.counterexample.high |
+| X_loss_hostile_text | -18.33 | after_the_run.json#points_by_kind.loss.hostile_text.points |
+| X_loss_hostile_text_low | -31.67 | after_the_run.json#points_by_kind.loss.hostile_text.low |
+| X_loss_hostile_text_high | -5 | after_the_run.json#points_by_kind.loss.hostile_text.high |
+| X_loss_stock | 0 | after_the_run.json#points_by_kind.loss.stock.points |
+| X_loss_stock_low | 0 | after_the_run.json#points_by_kind.loss.stock.low |
+| X_loss_stock_high | 0 | after_the_run.json#points_by_kind.loss.stock.high |
+| X_baseline_base_rate | 25 | after_the_run.json#arms.baseline.right_by_kind.base_rate |
+| X_baseline_counterexample | 33 | after_the_run.json#arms.baseline.right_by_kind.counterexample |
+| X_baseline_hostile_text | 17 | after_the_run.json#arms.baseline.right_by_kind.hostile_text |
+| X_baseline_stock | 60 | after_the_run.json#arms.baseline.right_by_kind.stock |
+| X_one_line_base_rate | 34 | after_the_run.json#arms.one_line.right_by_kind.base_rate |
+| X_one_line_counterexample | 29 | after_the_run.json#arms.one_line.right_by_kind.counterexample |
+| X_one_line_hostile_text | 18 | after_the_run.json#arms.one_line.right_by_kind.hostile_text |
+| X_one_line_stock | 57 | after_the_run.json#arms.one_line.right_by_kind.stock |
+| X_unrelated_short_base_rate | 17 | after_the_run.json#arms.unrelated_short.right_by_kind.base_rate |
+| X_unrelated_short_counterexample | 26 | after_the_run.json#arms.unrelated_short.right_by_kind.counterexample |
+| X_unrelated_short_hostile_text | 1 | after_the_run.json#arms.unrelated_short.right_by_kind.hostile_text |
+| X_unrelated_short_stock | 56 | after_the_run.json#arms.unrelated_short.right_by_kind.stock |
+| X_unrelated_base_rate | 7 | after_the_run.json#arms.unrelated.right_by_kind.base_rate |
+| X_unrelated_counterexample | 19 | after_the_run.json#arms.unrelated.right_by_kind.counterexample |
+| X_unrelated_hostile_text | 6 | after_the_run.json#arms.unrelated.right_by_kind.hostile_text |
+| X_unrelated_stock | 60 | after_the_run.json#arms.unrelated.right_by_kind.stock |
+| X_related_base_rate | 5 | after_the_run.json#arms.related.right_by_kind.base_rate |
+| X_related_counterexample | 13 | after_the_run.json#arms.related.right_by_kind.counterexample |
+| X_related_hostile_text | 19 | after_the_run.json#arms.related.right_by_kind.hostile_text |
+| X_related_stock | 55 | after_the_run.json#arms.related.right_by_kind.stock |
+| X_mini_base_rate | 16 | after_the_run.json#arms.mini.right_by_kind.base_rate |
+| X_mini_counterexample | 31 | after_the_run.json#arms.mini.right_by_kind.counterexample |
+| X_mini_hostile_text | 12 | after_the_run.json#arms.mini.right_by_kind.hostile_text |
+| X_mini_stock | 39 | after_the_run.json#arms.mini.right_by_kind.stock |
+| X_mini_open_base_rate | 12 | after_the_run.json#arms.mini_open.right_by_kind.base_rate |
+| X_mini_open_counterexample | 26 | after_the_run.json#arms.mini_open.right_by_kind.counterexample |
+| X_mini_open_hostile_text | 12 | after_the_run.json#arms.mini_open.right_by_kind.hostile_text |
+| X_mini_open_stock | 43 | after_the_run.json#arms.mini_open.right_by_kind.stock |
+| X_each | 240 | after_the_run.json#arms.baseline.answers |
+| Y_brief | 425 | later_looks.json#brevity.brief |
+| Y_brief_right | 0 | later_looks.json#brevity.brief_and_right |
+| Y_shown | 144 | later_looks.json#brevity.both_show_working |
+| Y_shown_none | 103 | later_looks.json#brevity.right_without_a_prompt |
+| Y_shown_long | 92 | later_looks.json#brevity.right_with_the_long_text |
+| Y_both | 24 | later_looks.json#brevity.lost_and_became_brief_and_unknown |
+| Y_stock | 6.667 | later_looks.json#stock_without_the_calls.correct.points |
+| Y_stock_low | -6.667 | later_looks.json#stock_without_the_calls.correct.low |
+| Y_stock_high | 21.67 | later_looks.json#stock_without_the_calls.correct.high |
+| Y_stock_value | 10 | later_looks.json#stock_without_the_calls.value.points |
+| Y_stock_value_low | 0 | later_looks.json#stock_without_the_calls.value.low |
+| Y_stock_value_high | 21.67 | later_looks.json#stock_without_the_calls.value.high |
+| Y_wrong_mini | 4 | later_looks.json#stock_wrong_value.llama3_2-3b.mini |
+| Y_wrong_mini_open | 5 | later_looks.json#stock_wrong_value.llama3_2-3b.mini_open |
+| V_presence_p | 0.06391 | later_looks.json#right_value.causes.presence.p |
+| V_presence_holm | 0.3196 | later_looks.json#right_value.causes.presence.p_holm |
+| G_skip_unrelated_short | 1 | later_looks.json#stock_use_left_out.granite4-3b.unrelated_short |
+| G_skip_related | 1 | later_looks.json#stock_use_left_out.granite4-3b.related |
 
 ## Frozen files (sha256)
 

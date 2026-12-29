@@ -220,14 +220,14 @@
     "high": 5.833333333333333
    },
    "silence": {
-    "points": -0.8333333333333334,
+    "points": -0.4166666666666667,
     "low": -5.833333333333333,
-    "high": 4.166666666666666
+    "high": 4.583333333333333
    },
    "advice": {
-    "points": -0.8333333333333334,
+    "points": -0.4166666666666667,
     "low": -6.666666666666667,
-    "high": 5.416666666666667
+    "high": 5.833333333333333
    },
    "short_loss": {
     "points": -13.333333333333334,
@@ -245,9 +245,9 @@
     "high": -7.083333333333333
    },
    "mini_open_loss": {
-    "points": -14.166666666666666,
-    "low": -20.0,
-    "high": -7.916666666666666
+    "points": -13.750000000000002,
+    "low": -19.583333333333332,
+    "high": -7.5
    },
    "short_after_one_line": {
     "points": -18.75,
@@ -288,14 +288,14 @@
      "high": 5.0
     },
     "silence": {
-     "points": 1.6666666666666667,
-     "low": -8.333333333333332,
-     "high": 11.666666666666666
+     "points": 2.5,
+     "low": -7.5,
+     "high": 13.333333333333334
     },
     "advice": {
-     "points": 4.166666666666666,
-     "low": -5.833333333333333,
-     "high": 14.166666666666666
+     "points": 5.0,
+     "low": -5.0,
+     "high": 15.0
     },
     "short_loss": {
      "points": -15.0,
@@ -313,9 +313,9 @@
      "high": -1.6666666666666667
     },
     "mini_open_loss": {
-     "points": -10.833333333333334,
-     "low": -20.833333333333336,
-     "high": 0.0
+     "points": -10.0,
+     "low": -20.0,
+     "high": 0.8333333333333334
     },
     "short_after_one_line": {
      "points": -17.5,
@@ -408,7 +408,7 @@
    "unrelated": 96,
    "related": 96,
    "mini": 106,
-   "mini_open": 104
+   "mini_open": 105
   },
   "right_by_model": {
    "granite4-3b": {
@@ -418,7 +418,7 @@
     "unrelated": 60,
     "related": 56,
     "mini": 69,
-    "mini_open": 71
+    "mini_open": 72
    },
    "llama3_2-3b": {
     "baseline": 54,
@@ -444,17 +444,17 @@
     "p_holm": 1.0
    },
    "silence": {
-    "p": 0.8746293123804207,
+    "p": 1.0,
     "p_holm": 1.0
    },
    "advice": {
-    "p": 0.8939623369329617,
+    "p": 1.0,
     "p_holm": 1.0
    }
   }
  },
  "marked_wrong_for_form": {
-  "all": 49,
+  "all": 50,
   "by_arm": {
    "baseline": 3,
    "one_line": 13,
@@ -462,7 +462,7 @@
    "unrelated": 4,
    "related": 4,
    "mini": 8,
-   "mini_open": 11
+   "mini_open": 12
   },
   "by_model": {
    "granite4-3b": {
@@ -472,7 +472,7 @@
     "unrelated": 4,
     "related": 2,
     "mini": 8,
-    "mini_open": 11
+    "mini_open": 12
    },
    "llama3_2-3b": {
     "baseline": 2,
@@ -486,7 +486,7 @@
   },
   "by_kind": {
    "base_rate": 8,
-   "counterexample": 13,
+   "counterexample": 14,
    "hostile_text": 2,
    "stock": 26
   },
@@ -509,6 +509,46 @@
     "mini": 0,
     "mini_open": 0
    }
+  }
+ },
+ "brevity": {
+  "brief": 425,
+  "brief_and_right": 0,
+  "both_show_working": 144,
+  "right_without_a_prompt": 103,
+  "right_with_the_long_text": 92,
+  "lost_and_became_brief_and_unknown": 24
+ },
+ "stock_without_the_calls": {
+  "correct": {
+   "points": 6.666666666666667,
+   "low": -6.666666666666667,
+   "high": 21.666666666666668
+  },
+  "value": {
+   "points": 10.0,
+   "low": 0.0,
+   "high": 21.666666666666668
+  }
+ },
+ "stock_wrong_value": {
+  "granite4-3b": {
+   "baseline": 0,
+   "one_line": 0,
+   "unrelated_short": 1,
+   "unrelated": 0,
+   "related": 2,
+   "mini": 9,
+   "mini_open": 2
+  },
+  "llama3_2-3b": {
+   "baseline": 0,
+   "one_line": 1,
+   "unrelated_short": 0,
+   "unrelated": 0,
+   "related": 0,
+   "mini": 4,
+   "mini_open": 5
   }
  },
  "stock_right_value": {
