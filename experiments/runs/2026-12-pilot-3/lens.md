@@ -49,3 +49,4 @@ with a tafsir before using it. Recorded lines are appended below the reference r
 | S9 Claim | Am I claiming more than I know? | 17:85, 12:76 | | |
 | S10 Hand off | Have I returned the trust? | 4:58 | | |
 | S0 | recorded | 67:3-4 | Abdel Haleem and Saheeh International; tafsir Ibn Kathir (abridged), quran.com | Look a second time before speaking about unrelated texts in general: repeat the loss with another unrelated text first. |
+| stuck at S6 | recorded | 12:87 | Abdel Haleem and Saheeh International; tafsir Ibn Kathir (abridged), quran.com | Do not close the question with a guess: name in the claim the comparison that comes next, several different texts between one sentence and three hundred tokens, and let it be asked before anybody rewrites the prompt. |

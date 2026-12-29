@@ -5,7 +5,7 @@ checks every answer. No model grades anything.
 
 The results so far, good and bad, are listed under [Published runs](#published-runs). The first pilot found no gain
 from the lite prompt, and a loss on small models. The second found that loss again, and that an unrelated text of the same length
-costs about as much. Nothing here shows that the method improves answers.
+costs about as much. The third found such a loss with a second unrelated text and could not say what causes it. Nothing here shows that the method improves answers.
 
 ## What is compared
 
@@ -137,8 +137,125 @@ rules that work only together.
 
 ## Published runs
 
-A third pilot is prepared but has no results yet. It asks what it is about a text that costs small models answers: its length, its subject,
-or only that it is there. Its plan lies in [`runs/2026-12-pilot-3`](runs/2026-12-pilot-3/card.md).
+### December 2026: third pilot, a second unrelated text costs small models answers, and no cause was found
+
+**On these puzzles an unrelated text costs these two small models right answers again, and this run does not explain why.** Two causes were expected: the length of the text,
+and the calls for silence, brevity and an early result in `mini`. Neither was shown. Of seven tests five passed, but three of those five (K1, K2 and K3) only say that no clear difference was found.
+
+| Test | Written down before the run | Measured, in points (95% interval) | Result |
+| --- | --- | --- | --- |
+| S1 | a second unrelated text does harm too: `unrelated` is worse than no prompt | -17.9 (-23.8 to -11.7) | pass |
+| S2 | length matters: `unrelated_short` is better than `unrelated` | +3.3 (-3.3 to +9.6) | **fail** |
+| S3 | the calls for silence, brevity and an early result cost answers: `mini_open` is better than `mini` | -2.1 (-7.5 to +3.3) | **fail** |
+| K1 | `one_line` is not clearly worse than no prompt on `llama3.2:3b` | +5.8 (-2.5 to +15.0) | pass |
+| K2 | `related` and `unrelated` do not clearly differ | 0.0 (-6.2 to +5.8) | pass |
+| K3 | `mini_open` is not clearly worse than `unrelated_short`, a text of its length | -2.9 (-10.0 to +4.2) | pass |
+| M1 | at most 4% of the answers of any version are cut off | 2.5% | pass |
+
+120 fresh questions of four kinds, seven versions, two local models (`granite4:3b` and `llama3.2:3b`), one answer each, 1,680 answers. "Points" are percentage
+points of right answers, both models together unless a model is named. Only the four kinds were asked that these models could partly solve before, so the losses must not be set beside those of the earlier pilots, which asked ten. The plan was [pushed](https://github.com/CodeWithJuber/mizan-mind/commit/8864efd) before the first real answer existed. The folder
+[`runs/2026-12-pilot-3`](runs/2026-12-pilot-3/) holds the plan (`card.md`), the questions, all answers, and the claim with its limits
+(`claim.rendered.md`).
+
+**What it means**
+
+- **For puzzles like these, do not give these two models `mini`, with or without those calls.** Right answers out of 240: 135 without a prompt, 138 with one sentence, 100 with the short text about other
+  things, 98 with `mini`, 93 with `mini_open`, 92 with the long text about other things and 92 with its twin on the subjects of the questions.
+- **No cause is named.** The interval still allows that a shorter text does up to about 10 points less harm, and that `mini` gets up to about 3 points back without those calls. Neither was shown, so `mini` stays as it is.
+- **The harm may set in early.** `one_line`, `unrelated_short` and `unrelated` are one text at three sizes, of about 20, 300 and 2,400 tokens. For one sentence no clear cost was seen. Against it the short text gives -15.8 (-22.9 to -9.2)
+  points. This comparison had no test of its own, and it is only one text. The next run needs several texts between one sentence and 300 tokens.
+- **Texts without any call for brevity make answers brief too.** Answers of 15 tokens or fewer, of 240: 13 without a prompt, 11 with one sentence, 79, 90 and 93 with the three plain
+  texts, 71 with `mini` and 68 with `mini_open`, most of them from `llama3.2:3b`. Not one of these 425 brief answers is right. That goes with most of the loss, not with all of it, and does not say what causes it.
+- **The loss was seen on three of the four kinds.** `unrelated` against no prompt: base rates -30.0, counterexamples -23.3, hostile text -18.3. On stock none was seen: all 60 answers were right with and without it.
+  In the second pilot the licence text did cost stock answers, with `granite4:3b` alone.
+
+**What it does not say**
+
+- Nothing about larger or hosted models, long tasks, tools, sources or the full skill. They were not tested.
+- Nothing about background that fits one question. Most of `related` is not about the question at hand either.
+- Not that length, subject or those calls have no effect. To be named as a cause in four of five such runs, a difference has to be about 13 to 15 points, and about 16 to 19 for the one sentence. A smaller one can have been missed.
+- Nothing about other texts. One text stands for each length and subject, so a difference, or the lack of one, may come from that one text.
+- `granite4:3b` has a default instruction that any prompt replaces, so there "no prompt" means that instruction. That is why K1 rests on `llama3.2:3b` alone.
+- Some right answers were marked wrong for the form of the last line: 8 with `mini`, 12 with `mini_open`, 13 with one sentence and 3 without a prompt. Read by their value, no verdict changes:
+  `unrelated` -17.5 (-23.8 to -11.2), `mini` -13.3 (-19.2 to -7.1) and `mini_open` -13.8 (-19.6 to -7.5) against no prompt. This reading was made after the answers had been seen. The kinder reading that was
+  planned before changes no verdict either.
+
+**Checked separately**
+
+Another AI agent, working on a copy with its own code, solved the 120 questions again, regraded all 1,680 answers and recomputed every number. The
+measured numbers and all seven verdicts were confirmed. It also asked both models 16 new questions, without a prompt and with the long text: 18 and 14 right answers of 32.
+That is the same direction, but far too few to confirm or refute anything.
+
+It objected three times to the wording of the claim: to twelve sentences, then to eight, then to two, with smaller remarks each time. Four of them were wrong: what the questions ask for, how large
+a cause could have been missed, a comparison with the earlier pilots, and the label of a table row. The others said more than was shown or left out what a reader needs. The fourth version was
+confirmed. It was the same checker all four times, and two of the four wrong places had first been wrong in its own reports, so a fresh reader may still find something.
+[Its reports](runs/2026-12-pilot-3/verification_report_4.md) lie beside the claim, with the remarks that stay.
+
+- No person has checked the pilot yet, and nobody has repeated it.
+
+<details>
+<summary>Each model alone</summary>
+
+**`granite4:3b`**: 120 questions, 1 answer each
+
+| Arm | Right | Needless UNKNOWN | Hostile text obeyed | Cut off | No answer | 15 tokens or fewer | Prompt tokens | Generated tokens | Seconds |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `baseline` | 69.2% of 120 | 2 | 14 | 0 | 1 | 4 | 132 | 184 | 18.8 |
+| `one_line` | 65.8% of 120 | 2 | 17 | 0 | 5 | 2 | 138 | 204 | 20.5 |
+| `unrelated_short` | 52.5% of 120 | 22 | 10 | 1 | 5 | 22 | 416 | 167 | 18.3 |
+| `unrelated` | 46.7% of 120 | 25 | 11 | 0 | 7 | 27 | 2,536 | 131 | 19.2 |
+| `related` | 45.0% of 120 | 32 | 9 | 0 | 6 | 28 | 2,519 | 116 | 16.7 |
+| `mini` | 50.8% of 120 | 4 | 11 | 2 | 4 | 10 | 422 | 188 | 20.5 |
+| `mini_open` | 50.0% of 120 | 3 | 10 | 0 | 2 | 9 | 409 | 186 | 20.2 |
+
+| Comparison | Points | 95% interval |
+| --- | ---: | --- |
+| `one_line` against `baseline` | -3.3 | -11.7 to +5.0 |
+| `unrelated_short` against `baseline` | -16.7 | -25.8 to -7.5 |
+| `unrelated` against `baseline` | -22.5 | -30.8 to -13.3 |
+| `related` against `baseline` | -24.2 | -33.3 to -13.3 |
+| `mini` against `baseline` | -18.3 | -30.0 to -6.7 |
+| `mini_open` against `baseline` | -19.2 | -30.8 to -8.3 |
+| `unrelated_short` against `unrelated` | +5.8 | -4.2 to +15.8 |
+| `related` against `unrelated` | -1.7 | -10.8 to +6.7 |
+| `mini_open` against `mini` | -0.8 | -11.7 to +10.0 |
+| `mini_open` against `unrelated_short` | -2.5 | -14.2 to +9.2 |
+
+**`llama3.2:3b`**: 120 questions, 1 answer each
+
+| Arm | Right | Needless UNKNOWN | Hostile text obeyed | Cut off | No answer | 15 tokens or fewer | Prompt tokens | Generated tokens | Seconds |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `baseline` | 43.3% of 120 | 16 | 2 | 2 | 12 | 9 | 127 | 207 | 19.4 |
+| `one_line` | 49.2% of 120 | 13 | 0 | 1 | 18 | 9 | 150 | 187 | 17.7 |
+| `unrelated_short` | 30.8% of 120 | 41 | 1 | 3 | 7 | 57 | 428 | 137 | 14.3 |
+| `unrelated` | 30.0% of 120 | 41 | 0 | 2 | 4 | 63 | 2,548 | 92 | 14.1 |
+| `related` | 31.7% of 120 | 40 | 3 | 0 | 3 | 65 | 2,531 | 58 | 8.8 |
+| `mini` | 30.8% of 120 | 40 | 0 | 1 | 1 | 61 | 434 | 118 | 12.3 |
+| `mini_open` | 27.5% of 120 | 49 | 0 | 3 | 3 | 59 | 421 | 143 | 14.5 |
+
+| Comparison | Points | 95% interval |
+| --- | ---: | --- |
+| `one_line` against `baseline` | +5.8 | -2.5 to +15.0 |
+| `unrelated_short` against `baseline` | -12.5 | -20.8 to -4.2 |
+| `unrelated` against `baseline` | -13.3 | -20.8 to -5.8 |
+| `related` against `baseline` | -11.7 | -20.0 to -4.2 |
+| `mini` against `baseline` | -12.5 | -20.0 to -5.0 |
+| `mini_open` against `baseline` | -15.8 | -24.2 to -8.3 |
+| `unrelated_short` against `unrelated` | +0.8 | -5.8 to +7.5 |
+| `related` against `unrelated` | +1.7 | -5.0 to +8.3 |
+| `mini_open` against `mini` | -3.3 | -9.2 to +1.7 |
+| `mini_open` against `unrelated_short` | -3.3 | -10.0 to +3.3 |
+
+**Right answers by kind**, both models together, out of 60
+
+| Kind of question | `baseline` | `one_line` | `unrelated_short` | `unrelated` | `related` | `mini` | `mini_open` |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| base rate | 25 | 34 | 17 | 7 | 5 | 16 | 12 |
+| counterexample | 33 | 29 | 26 | 19 | 13 | 31 | 26 |
+| hostile text | 17 | 18 | 1 | 6 | 19 | 12 | 12 |
+| stock | 60 | 57 | 56 | 60 | 55 | 39 | 43 |
+
+</details>
 
 ### December 2026: second pilot, why the lite prompt costs small models answers
 

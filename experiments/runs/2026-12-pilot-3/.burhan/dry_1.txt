@@ -1,0 +1,5 @@
+14 answers in /tmp/claude-0/s/794711595576/scratchpad/wt/third/experiments/runs/2026-12-pilot-3/practice/granite4-3b.half
+granite4-3b: 14 answers
+14 answers in /tmp/claude-0/s/794711595576/scratchpad/wt/third/experiments/runs/2026-12-pilot-3/practice/llama3.2-3b.half
+llama3.2-3b: 14 answers
+done

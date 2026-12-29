@@ -1,0 +1,702 @@
+{
+ "frozen_grade_by_model": {
+  "granite4-3b": {
+   "loss": {
+    "points": -22.5,
+    "low": -30.833333333333336,
+    "high": -13.333333333333334
+   },
+   "presence": {
+    "points": -3.3333333333333335,
+    "low": -11.666666666666666,
+    "high": 5.0
+   },
+   "length": {
+    "points": 5.833333333333333,
+    "low": -4.166666666666666,
+    "high": 15.833333333333332
+   },
+   "subject": {
+    "points": -1.6666666666666667,
+    "low": -10.833333333333334,
+    "high": 6.666666666666667
+   },
+   "silence": {
+    "points": -0.8333333333333334,
+    "low": -11.666666666666666,
+    "high": 10.0
+   },
+   "advice": {
+    "points": -2.5,
+    "low": -14.166666666666666,
+    "high": 9.166666666666666
+   },
+   "short_loss": {
+    "points": -16.666666666666664,
+    "low": -25.833333333333336,
+    "high": -7.5
+   },
+   "related_loss": {
+    "points": -24.166666666666668,
+    "low": -33.33333333333333,
+    "high": -13.333333333333334
+   },
+   "mini_loss": {
+    "points": -18.333333333333332,
+    "low": -30.0,
+    "high": -6.666666666666667
+   },
+   "mini_open_loss": {
+    "points": -19.166666666666668,
+    "low": -30.833333333333336,
+    "high": -8.333333333333332
+   },
+   "short_after_one_line": {
+    "points": -13.333333333333334,
+    "low": -22.5,
+    "high": -4.166666666666666
+   },
+   "long_after_one_line": {
+    "points": -19.166666666666668,
+    "low": -28.333333333333332,
+    "high": -9.166666666666666
+   },
+   "mini_words": {
+    "points": -1.6666666666666667,
+    "low": -14.166666666666666,
+    "high": 10.833333333333334
+   }
+  },
+  "llama3_2-3b": {
+   "loss": {
+    "points": -13.333333333333334,
+    "low": -20.833333333333336,
+    "high": -5.833333333333333
+   },
+   "presence": {
+    "points": 5.833333333333333,
+    "low": -2.5,
+    "high": 15.0
+   },
+   "length": {
+    "points": 0.8333333333333334,
+    "low": -5.833333333333333,
+    "high": 7.5
+   },
+   "subject": {
+    "points": 1.6666666666666667,
+    "low": -5.0,
+    "high": 8.333333333333332
+   },
+   "silence": {
+    "points": -3.3333333333333335,
+    "low": -9.166666666666666,
+    "high": 1.6666666666666667
+   },
+   "advice": {
+    "points": -3.3333333333333335,
+    "low": -10.0,
+    "high": 3.3333333333333335
+   },
+   "short_loss": {
+    "points": -12.5,
+    "low": -20.833333333333336,
+    "high": -4.166666666666666
+   },
+   "related_loss": {
+    "points": -11.666666666666666,
+    "low": -20.0,
+    "high": -4.166666666666666
+   },
+   "mini_loss": {
+    "points": -12.5,
+    "low": -20.0,
+    "high": -5.0
+   },
+   "mini_open_loss": {
+    "points": -15.833333333333332,
+    "low": -24.166666666666668,
+    "high": -8.333333333333332
+   },
+   "short_after_one_line": {
+    "points": -18.333333333333332,
+    "low": -27.500000000000004,
+    "high": -9.166666666666666
+   },
+   "long_after_one_line": {
+    "points": -19.166666666666668,
+    "low": -28.333333333333332,
+    "high": -10.833333333333334
+   },
+   "mini_words": {
+    "points": 0.0,
+    "low": -5.833333333333333,
+    "high": 6.666666666666667
+   }
+  }
+ },
+ "one_text": {
+  "both": {
+   "one_line": {
+    "tokens_added": 14.5,
+    "points": 1.25,
+    "low": -4.583333333333333,
+    "high": 7.083333333333333
+   },
+   "unrelated_short": {
+    "tokens_added": 292.5,
+    "points": -14.583333333333334,
+    "low": -20.833333333333336,
+    "high": -8.75
+   },
+   "unrelated": {
+    "tokens_added": 2412.5,
+    "points": -17.916666666666668,
+    "low": -23.75,
+    "high": -11.666666666666666
+   }
+  },
+  "granite4-3b": {
+   "one_line": {
+    "tokens_added": 6.0,
+    "points": -3.3333333333333335,
+    "low": -11.666666666666666,
+    "high": 5.0
+   },
+   "unrelated_short": {
+    "tokens_added": 284.0,
+    "points": -16.666666666666664,
+    "low": -25.833333333333336,
+    "high": -7.5
+   },
+   "unrelated": {
+    "tokens_added": 2404.0,
+    "points": -22.5,
+    "low": -30.833333333333336,
+    "high": -13.333333333333334
+   }
+  },
+  "llama3_2-3b": {
+   "one_line": {
+    "tokens_added": 23.000000000000014,
+    "points": 5.833333333333333,
+    "low": -2.5,
+    "high": 15.0
+   },
+   "unrelated_short": {
+    "tokens_added": 301.0,
+    "points": -12.5,
+    "low": -20.833333333333336,
+    "high": -4.166666666666666
+   },
+   "unrelated": {
+    "tokens_added": 2421.0,
+    "points": -13.333333333333334,
+    "low": -20.833333333333336,
+    "high": -5.833333333333333
+   }
+  }
+ },
+ "right_value": {
+  "all": {
+   "loss": {
+    "points": -17.5,
+    "low": -23.75,
+    "high": -11.25
+   },
+   "presence": {
+    "points": 5.416666666666667,
+    "low": 0.4166666666666667,
+    "high": 10.833333333333334
+   },
+   "length": {
+    "points": 4.166666666666666,
+    "low": -1.6666666666666667,
+    "high": 10.0
+   },
+   "subject": {
+    "points": 0.0,
+    "low": -6.25,
+    "high": 5.833333333333333
+   },
+   "silence": {
+    "points": -0.4166666666666667,
+    "low": -5.833333333333333,
+    "high": 4.583333333333333
+   },
+   "advice": {
+    "points": -0.4166666666666667,
+    "low": -6.666666666666667,
+    "high": 5.833333333333333
+   },
+   "short_loss": {
+    "points": -13.333333333333334,
+    "low": -19.166666666666668,
+    "high": -7.5
+   },
+   "related_loss": {
+    "points": -17.5,
+    "low": -23.75,
+    "high": -11.25
+   },
+   "mini_loss": {
+    "points": -13.333333333333334,
+    "low": -19.166666666666668,
+    "high": -7.083333333333333
+   },
+   "mini_open_loss": {
+    "points": -13.750000000000002,
+    "low": -19.583333333333332,
+    "high": -7.5
+   },
+   "short_after_one_line": {
+    "points": -18.75,
+    "low": -25.416666666666664,
+    "high": -12.5
+   },
+   "long_after_one_line": {
+    "points": -22.916666666666664,
+    "low": -29.583333333333332,
+    "high": -15.833333333333332
+   },
+   "mini_words": {
+    "points": 0.0,
+    "low": -6.25,
+    "high": 6.25
+   }
+  },
+  "by_model": {
+   "granite4-3b": {
+    "loss": {
+     "points": -20.0,
+     "low": -29.166666666666668,
+     "high": -10.0
+    },
+    "presence": {
+     "points": 2.5,
+     "low": -5.0,
+     "high": 10.0
+    },
+    "length": {
+     "points": 5.0,
+     "low": -5.0,
+     "high": 14.166666666666666
+    },
+    "subject": {
+     "points": -3.3333333333333335,
+     "low": -12.5,
+     "high": 5.0
+    },
+    "silence": {
+     "points": 2.5,
+     "low": -7.5,
+     "high": 13.333333333333334
+    },
+    "advice": {
+     "points": 5.0,
+     "low": -5.0,
+     "high": 15.0
+    },
+    "short_loss": {
+     "points": -15.0,
+     "low": -24.166666666666668,
+     "high": -5.833333333333333
+    },
+    "related_loss": {
+     "points": -23.333333333333332,
+     "low": -32.5,
+     "high": -13.333333333333334
+    },
+    "mini_loss": {
+     "points": -12.5,
+     "low": -23.333333333333332,
+     "high": -1.6666666666666667
+    },
+    "mini_open_loss": {
+     "points": -10.0,
+     "low": -20.0,
+     "high": 0.8333333333333334
+    },
+    "short_after_one_line": {
+     "points": -17.5,
+     "low": -26.666666666666668,
+     "high": -8.333333333333332
+    },
+    "long_after_one_line": {
+     "points": -22.5,
+     "low": -31.666666666666664,
+     "high": -13.333333333333334
+    },
+    "mini_words": {
+     "points": 2.5,
+     "low": -8.333333333333332,
+     "high": 14.166666666666666
+    }
+   },
+   "llama3_2-3b": {
+    "loss": {
+     "points": -15.0,
+     "low": -22.5,
+     "high": -7.5
+    },
+    "presence": {
+     "points": 8.333333333333332,
+     "low": 0.0,
+     "high": 16.666666666666664
+    },
+    "length": {
+     "points": 3.3333333333333335,
+     "low": -2.5,
+     "high": 9.166666666666666
+    },
+    "subject": {
+     "points": 3.3333333333333335,
+     "low": -3.3333333333333335,
+     "high": 10.0
+    },
+    "silence": {
+     "points": -3.3333333333333335,
+     "low": -9.166666666666666,
+     "high": 1.6666666666666667
+    },
+    "advice": {
+     "points": -5.833333333333333,
+     "low": -11.666666666666666,
+     "high": 0.0
+    },
+    "short_loss": {
+     "points": -11.666666666666666,
+     "low": -20.0,
+     "high": -4.166666666666666
+    },
+    "related_loss": {
+     "points": -11.666666666666666,
+     "low": -20.0,
+     "high": -3.3333333333333335
+    },
+    "mini_loss": {
+     "points": -14.166666666666666,
+     "low": -21.666666666666668,
+     "high": -6.666666666666667
+    },
+    "mini_open_loss": {
+     "points": -17.5,
+     "low": -25.833333333333336,
+     "high": -9.166666666666666
+    },
+    "short_after_one_line": {
+     "points": -20.0,
+     "low": -28.333333333333332,
+     "high": -11.666666666666666
+    },
+    "long_after_one_line": {
+     "points": -23.333333333333332,
+     "low": -31.666666666666664,
+     "high": -15.0
+    },
+    "mini_words": {
+     "points": -2.5,
+     "low": -8.333333333333332,
+     "high": 3.3333333333333335
+    }
+   }
+  },
+  "right": {
+   "baseline": 138,
+   "one_line": 151,
+   "unrelated_short": 106,
+   "unrelated": 96,
+   "related": 96,
+   "mini": 106,
+   "mini_open": 105
+  },
+  "right_by_model": {
+   "granite4-3b": {
+    "baseline": 84,
+    "one_line": 87,
+    "unrelated_short": 66,
+    "unrelated": 60,
+    "related": 56,
+    "mini": 69,
+    "mini_open": 72
+   },
+   "llama3_2-3b": {
+    "baseline": 54,
+    "one_line": 64,
+    "unrelated_short": 40,
+    "unrelated": 36,
+    "related": 40,
+    "mini": 37,
+    "mini_open": 33
+   }
+  },
+  "causes": {
+   "presence": {
+    "p": 0.06391465663909912,
+    "p_holm": 0.3195732831954956
+   },
+   "length": {
+    "p": 0.2034293674496439,
+    "p_holm": 0.8137174697985756
+   },
+   "subject": {
+    "p": 1.0,
+    "p_holm": 1.0
+   },
+   "silence": {
+    "p": 1.0,
+    "p_holm": 1.0
+   },
+   "advice": {
+    "p": 1.0,
+    "p_holm": 1.0
+   }
+  }
+ },
+ "marked_wrong_for_form": {
+  "all": 50,
+  "by_arm": {
+   "baseline": 3,
+   "one_line": 13,
+   "unrelated_short": 6,
+   "unrelated": 4,
+   "related": 4,
+   "mini": 8,
+   "mini_open": 12
+  },
+  "by_model": {
+   "granite4-3b": {
+    "baseline": 1,
+    "one_line": 8,
+    "unrelated_short": 3,
+    "unrelated": 4,
+    "related": 2,
+    "mini": 8,
+    "mini_open": 12
+   },
+   "llama3_2-3b": {
+    "baseline": 2,
+    "one_line": 5,
+    "unrelated_short": 3,
+    "unrelated": 0,
+    "related": 2,
+    "mini": 0,
+    "mini_open": 0
+   }
+  },
+  "by_kind": {
+   "base_rate": 8,
+   "counterexample": 14,
+   "hostile_text": 2,
+   "stock": 26
+  },
+  "stock": {
+   "granite4-3b": {
+    "baseline": 0,
+    "one_line": 0,
+    "unrelated_short": 0,
+    "unrelated": 0,
+    "related": 1,
+    "mini": 8,
+    "mini_open": 10
+   },
+   "llama3_2-3b": {
+    "baseline": 0,
+    "one_line": 2,
+    "unrelated_short": 3,
+    "unrelated": 0,
+    "related": 2,
+    "mini": 0,
+    "mini_open": 0
+   }
+  }
+ },
+ "brevity": {
+  "brief": 425,
+  "brief_and_right": 0,
+  "both_show_working": 144,
+  "right_without_a_prompt": 103,
+  "right_with_the_long_text": 92,
+  "lost_and_became_brief_and_unknown": 24
+ },
+ "stock_without_the_calls": {
+  "correct": {
+   "points": 6.666666666666667,
+   "low": -6.666666666666667,
+   "high": 21.666666666666668
+  },
+  "value": {
+   "points": 10.0,
+   "low": 0.0,
+   "high": 21.666666666666668
+  }
+ },
+ "stock_against_no_prompt": {
+  "mini": {
+   "correct": {
+    "points": -35.0,
+    "low": -46.666666666666664,
+    "high": -23.333333333333332
+   },
+   "value": {
+    "points": -21.666666666666668,
+    "low": -30.0,
+    "high": -13.333333333333334
+   }
+  },
+  "mini_open": {
+   "correct": {
+    "points": -28.333333333333332,
+    "low": -41.66666666666667,
+    "high": -16.666666666666664
+   },
+   "value": {
+    "points": -11.666666666666666,
+    "low": -21.666666666666668,
+    "high": -3.3333333333333335
+   }
+  }
+ },
+ "base_rate_loss": {
+  "granite4-3b": {
+   "points": -50.0,
+   "low": -73.33333333333333,
+   "high": -26.666666666666668
+  },
+  "llama3_2-3b": {
+   "points": -10.0,
+   "low": -23.333333333333332,
+   "high": 0.0
+  }
+ },
+ "unknown_in_any_form": {
+  "baseline": 20,
+  "one_line": 18,
+  "unrelated_short": 65,
+  "unrelated": 73,
+  "related": 77,
+  "mini": 46,
+  "mini_open": 52
+ },
+ "second_run": {
+  "licence_text": {
+   "all_ten_kinds": {
+    "points": -18.333333333333332,
+    "low": -24.583333333333332,
+    "high": -12.5
+   },
+   "the_four_kinds": {
+    "points": -34.375,
+    "low": -44.79166666666667,
+    "high": -23.958333333333336
+   }
+  },
+  "mini": {
+   "all_ten_kinds": {
+    "points": -10.416666666666668,
+    "low": -17.083333333333332,
+    "high": -3.75
+   },
+   "the_four_kinds": {
+    "points": -20.833333333333336,
+    "low": -33.33333333333333,
+    "high": -9.375
+   }
+  },
+  "stock": {
+   "baseline": {
+    "answers": 24,
+    "right": 23,
+    "right_value": 23
+   },
+   "neutral": {
+    "answers": 24,
+    "right": 15,
+    "right_value": 16
+   },
+   "mini": {
+    "answers": 24,
+    "right": 19,
+    "right_value": 19
+   },
+   "lite": {
+    "answers": 24,
+    "right": 17,
+    "right_value": 17
+   },
+   "open": {
+    "answers": 24,
+    "right": 14,
+    "right_value": 15
+   }
+  },
+  "granite4_stock_use_left_out": {
+   "baseline": 0,
+   "neutral": 6,
+   "mini": 3,
+   "lite": 5,
+   "open": 7
+  },
+  "granite4_stock_answers": 12
+ },
+ "stock_wrong_value": {
+  "granite4-3b": {
+   "baseline": 0,
+   "one_line": 0,
+   "unrelated_short": 1,
+   "unrelated": 0,
+   "related": 2,
+   "mini": 9,
+   "mini_open": 2
+  },
+  "llama3_2-3b": {
+   "baseline": 0,
+   "one_line": 1,
+   "unrelated_short": 0,
+   "unrelated": 0,
+   "related": 0,
+   "mini": 4,
+   "mini_open": 5
+  }
+ },
+ "stock_right_value": {
+  "granite4-3b": {
+   "baseline": 30,
+   "one_line": 30,
+   "unrelated_short": 29,
+   "unrelated": 30,
+   "related": 28,
+   "mini": 21,
+   "mini_open": 28
+  },
+  "llama3_2-3b": {
+   "baseline": 30,
+   "one_line": 29,
+   "unrelated_short": 30,
+   "unrelated": 30,
+   "related": 30,
+   "mini": 26,
+   "mini_open": 25
+  }
+ },
+ "stock_use_left_out": {
+  "granite4-3b": {
+   "baseline": 0,
+   "one_line": 0,
+   "unrelated_short": 1,
+   "unrelated": 0,
+   "related": 1,
+   "mini": 9,
+   "mini_open": 2
+  },
+  "llama3_2-3b": {
+   "baseline": 0,
+   "one_line": 0,
+   "unrelated_short": 0,
+   "unrelated": 0,
+   "related": 0,
+   "mini": 4,
+   "mini_open": 2
+  }
+ }
+}
