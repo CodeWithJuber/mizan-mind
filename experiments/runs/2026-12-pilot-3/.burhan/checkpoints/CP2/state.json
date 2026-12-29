@@ -1,0 +1,140 @@
+{
+ "assumptions": [
+  {
+   "covers": "the second run; the first run kept only the names of the models",
+   "evidence": "pin.py read the digests of both models: the same as in pinned.json of the second run",
+   "id": "A1",
+   "resolved": "2026-12-28T20:34:43Z",
+   "status": "measured",
+   "text": "Both models are the same builds as in the first two runs, so their published answers can set the number of questions",
+   "time": "2026-12-28T19:24:57Z"
+  },
+  {
+   "covers": "210 answers of both models in all seven versions, and evaluate.py stops when the server gives less than 6144",
+   "evidence": "practice: the longest input was 2568 tokens, and 900 more may be written",
+   "id": "A2",
+   "resolved": "2026-12-28T20:34:43Z",
+   "status": "measured",
+   "text": "The longest prompt, the question and the full answer budget fit into the 6,144 tokens of context",
+   "time": "2026-12-28T19:24:57Z"
+  }
+ ],
+ "checkpoints": [
+  {
+   "auto": true,
+   "id": "CP1",
+   "manifest_sha": "568de673b2e4d320d357ad05f19987d12ae210edbb60717e706936d0a49f9326",
+   "note": "before the freeze",
+   "time": "2026-12-29T04:54:44Z"
+  }
+ ],
+ "created": "2026-12-28T19:22:10Z",
+ "deviations": [],
+ "dry": [
+  {
+   "cmd": [
+    "python3",
+    "evaluate.py",
+    "data/practice.jsonl",
+    "practice"
+   ],
+   "exit": 0,
+   "files": {
+    "evaluate.py": "93af0c6adea8d5355ba73cc232b8aa0cf5d5df8d4155092642ddbbe015605ca8",
+    "pinned.json": "96e4826ddbb01c16e25c91fe62f85999b6856ae1db71b7dfa6a9e25240232330"
+   },
+   "log": ".burhan/dry_1.txt",
+   "n": 1,
+   "seconds": 636.1,
+   "time": "2026-12-29T04:54:44Z"
+  }
+ ],
+ "evals": [],
+ "freeze": {
+  "command": [
+   "python3",
+   "evaluate.py",
+   "data/questions.jsonl",
+   "results"
+  ],
+  "files": {
+   "card.md": {
+    "first_sha": "8452a963ad813d0674eb35182b9425f5fd363b08959dd0ea40885aefb7cc6e48",
+    "sha": "8452a963ad813d0674eb35182b9425f5fd363b08959dd0ea40885aefb7cc6e48",
+    "unlocked": false
+   },
+   "evaluate.py": {
+    "first_sha": "93af0c6adea8d5355ba73cc232b8aa0cf5d5df8d4155092642ddbbe015605ca8",
+    "sha": "93af0c6adea8d5355ba73cc232b8aa0cf5d5df8d4155092642ddbbe015605ca8",
+    "unlocked": false
+   },
+   "pinned.json": {
+    "first_sha": "96e4826ddbb01c16e25c91fe62f85999b6856ae1db71b7dfa6a9e25240232330",
+    "sha": "96e4826ddbb01c16e25c91fe62f85999b6856ae1db71b7dfa6a9e25240232330",
+    "unlocked": false
+   }
+  },
+  "files_present": 46,
+  "tests": {
+   "K1": "we are wrong that one line costs little if one_line is worse than no prompt on llama3.2, with the whole interval below zero. {pass if E42 >= 0}",
+   "K2": "we are wrong that the subject does not matter if related and unrelated differ in either direction, with zero outside the interval. {pass if E11 <= 0 and E12 >= 0}",
+   "K3": "we are wrong that length and those calls are enough to explain mini if mini_open is still worse than a text of its length without advice, with the whole interval below zero. {pass if E18 >= 0}",
+   "M1": "the token limit is not what we measure: no version has more than 4% of its answers cut off on either model. {pass if E43 <= 4}",
+   "S1": "a second unrelated text does harm too: unrelated is worse than no prompt, with the whole interval below zero. {pass if E3 < 0}",
+   "S2": "length matters: the short text is better than the long one, with the whole interval above zero. {pass if E8 > 0}",
+   "S3": "the calls for silence, brevity and an early result cost answers: mini_open is better than mini, with the whole interval above zero. {pass if E14 > 0}"
+  },
+  "time": "2026-12-29T04:54:44Z"
+ },
+ "gates": {},
+ "lens": "quranic",
+ "lens_log": [
+  {
+   "action": "Look a second time before speaking about unrelated texts in general: repeat the loss with another unrelated text first.",
+   "at": "",
+   "passage": "67:3-4",
+   "skip": "",
+   "source": "Abdel Haleem and Saheeh International; tafsir Ibn Kathir (abridged), quran.com",
+   "state": "S0",
+   "time": "2026-12-28T19:22:10Z"
+  }
+ ],
+ "log": {
+  "head": "0d5c2cd0c55356bf5bd284d2212cc65dc38b0b93ebd2985cd68fd6cb7ce454f3",
+  "lines": 19
+ },
+ "loops": 0,
+ "mode": "validation",
+ "schema": 3,
+ "seal_times": {
+  "data/questions.jsonl": {
+   "sealed": "2026-12-29T04:44:08Z",
+   "seconds_unsealed": 0
+  }
+ },
+ "sealed": {
+  "data/questions.jsonl": "aa00d6dd1c57c16dd2c19db0082b876cdda7fd0533788de6825d328c8d84a3c6"
+ },
+ "sources": [
+  "https://arxiv.org/abs/2402.14848",
+  "https://arxiv.org/abs/2510.05381",
+  "https://arxiv.org/abs/2611.04169",
+  "https://arxiv.org/abs/2604.01161",
+  "https://arxiv.org/abs/2311.10054",
+  "https://arxiv.org/abs/2609.36931",
+  "https://arxiv.org/abs/2603.13351",
+  "https://arxiv.org/abs/2611.37660",
+  "https://arxiv.org/abs/2509.01476"
+ ],
+ "type": "empirical",
+ "vault": {
+  "data/questions.jsonl": {
+   "blob": "aa00d6dd1c57c16dd2c19db0082b876cdda7fd0533788de6825d328c8d84a3c6.gz",
+   "mode": 420,
+   "mtime_ns": 1798519448590540030,
+   "size": 58159
+  }
+ },
+ "verdicts": {},
+ "version": "0.2.1"
+}
