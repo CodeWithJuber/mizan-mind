@@ -64,8 +64,8 @@ Both short prompts are clearly worse than no prompt: mini gives -15.4 points, fr
 is a prompt to give to these models for puzzles like these.
 
 **The loss was seen on three of the four kinds.** The long text against no prompt: base rates -30.0 (exploratory) (-41.7 (exploratory) to -18.3 (exploratory)), counterexamples -23.3 (exploratory) (-36.7 (exploratory) to -10.0 (exploratory)), hostile text
--18.3 (exploratory) (-31.7 (exploratory) to -5.0 (exploratory)). On base rates it is -50.0 (exploratory) (-73.3 (exploratory) to -26.7 (exploratory)) with granite4 and -10.0 (exploratory) (-23.3 (exploratory) to 0.0 (exploratory)) with llama3.2, which had few right answers to lose. On stock none was seen: 60 (exploratory) right answers without a prompt and 60 (exploratory) with the long text, out of sixty. An interval cannot be given there, because no answer was wrong, so a small loss is still possible.
-In the second run a licence text did cost stock answers: 15 (exploratory) right against 23 (exploratory) without a prompt, out of 24 (exploratory).
+-18.3 (exploratory) (-31.7 (exploratory) to -5.0 (exploratory)). On base rates it is -50.0 (exploratory) (-73.3 (exploratory) to -26.7 (exploratory)) with granite4 and -10.0 (exploratory) (-23.3 (exploratory) to 0.0 (exploratory)) with llama3.2, which had few right answers to lose. On stock none was seen: 60 (exploratory) right answers without a prompt and 60 (exploratory) with the long text, out of sixty. This way of drawing intervals gives none there, because no answer was wrong, so a small loss is still possible.
+In the second run a licence text did cost stock answers: 15 (exploratory) right against 23 (exploratory) without a prompt, out of 24 (exploratory). All of that loss was granite4's.
 
 Right answers of both models, out of sixty in each kind, and counts out of all 240 (exploratory) answers of a version:
 
@@ -77,9 +77,11 @@ Right answers of both models, out of sixty in each kind, and counts out of all 2
 | stock | 60 (exploratory) | 57 (exploratory) | 56 (exploratory) | 60 (exploratory) | 55 (exploratory) | 39 (exploratory) | 43 (exploratory) |
 | right, all four | 135 | 138 | 100 | 92 | 92 | 98 | 93 |
 | 15 (constant) tokens or fewer | 13 | 11 | 79 | 90 | 93 | 71 | 68 |
-| needless UNKNOWN after ANSWER | 18 | 15 | 63 | 66 | 72 | 44 | 52 |
-| needless UNKNOWN, in any words | 20 (exploratory) | 18 (exploratory) | 65 (exploratory) | 73 (exploratory) | 77 (exploratory) | 46 (exploratory) | 52 (exploratory) |
+| needless UNKNOWN, after ANSWER or as the whole reply | 18 | 15 | 63 | 66 | 72 | 44 | 52 |
+| the same, or ends by saying that it is unknown | 20 (exploratory) | 18 (exploratory) | 65 (exploratory) | 73 (exploratory) | 77 (exploratory) | 46 (exploratory) | 52 (exploratory) |
 | opens with the ANSWER line | 9 | 7 | 26 | 20 | 11 | 33 | 31 |
+
+The last row but one also counts wrong answers whose last line, or whose text after ANSWER, says "unknown", "cannot be determined" or "not enough information". It reads no other wording.
 
 Without a prompt stock was solved in full, so there a text could only do harm. Both short prompts did: mini gives -35.0 (exploratory) (-46.7 (exploratory) to -23.3 (exploratory)) points on stock and mini without those calls -28.3 (exploratory) (-41.7 (exploratory) to -16.7 (exploratory)). Read by the value
 that an answer states (see below) it is -21.7 (exploratory) (-30.0 (exploratory) to -13.3 (exploratory)) and -11.7 (exploratory) (-21.7 (exploratory) to -3.3 (exploratory)), so a part of this loss is only the form of the last line. On hostile text the short text had the fewest right answers, and the text on the subjects had about as many as no prompt.
@@ -108,10 +110,10 @@ The harm may set in early and then grow little. Three of the versions are one te
 301 (exploratory) and 2421 (exploratory) tokens on llama3.2. Over both models no clear cost was seen for the first. The second gives -15.8 points against the first, from -22.9 to -9.2. The third
 is not clearly worse than the second. The card listed this comparison for the reading and gave it no test. It is one text, so what stands in its first paragraphs may matter as much as their number.
 
-A text before the question may make granite4 leave out a step, and mini more often than the plain texts here. This was seen after the run. In the stock questions some things are used first, and some wrong answers forget to take them away. On granite4, out of thirty stock questions
-for each version, that is 9 (exploratory) answers with mini, 2 (exploratory) with mini without those calls, 1 (exploratory) with the short text, 1 (exploratory) with the text on the subjects and 0 (exploratory) without a prompt. On llama3.2 it is 4 (exploratory) with mini, 2 (exploratory) with mini
+Mini may make granite4 leave out a step more often than the plain texts of this run do. This was seen after the run. In the stock questions some things are used first, and some wrong answers forget to take them away. On granite4, out of thirty stock questions
+for each version, that is 9 (exploratory) answers with mini, 2 (exploratory) with mini without those calls, 1 (exploratory) with the short text, 1 (exploratory) with the text on the subjects, and 0 (exploratory) with the long text, with one sentence and without a prompt. On llama3.2 it is 4 (exploratory) with mini, 2 (exploratory) with mini
 without those calls and 0 (exploratory) without a prompt, and there about as many stock answers have a wrong value with the calls as without them (4 (exploratory) and 5 (exploratory)). The second run speaks against the words of mini as the only reason. There, out of 12 (exploratory) stock questions on granite4, the slip came
-0 (exploratory) times without a prompt, 3 (exploratory) with mini and 6 (exploratory) with a licence text that holds no advice. Mini without those calls against mini is 6.7 (exploratory) (-6.7 (exploratory) to 21.7 (exploratory)) points on stock, and 10.0 (exploratory) (0.0 (exploratory) to 21.7 (exploratory)) by value. Neither is clear, and three calls were taken out
+0 (exploratory) times without a prompt, 3 (exploratory) with mini and 6 (exploratory) with a licence text that holds no advice. Over both models mini without those calls against mini is 6.7 (exploratory) (-6.7 (exploratory) to 21.7 (exploratory)) points on stock, and 10.0 (exploratory) (0.0 (exploratory) to 21.7 (exploratory)) by value. Neither is clear, and three calls were taken out
 together, so this could not say which of them it is.
 
 ### Open
@@ -126,8 +128,8 @@ Whether background that fits the question at hand harms too. No version tested t
 Whether the prompt helps or harms larger models and longer work. This run says nothing about it.
 
 ## Given, not learned
-The questions are short puzzles from the same project as the prompt, of kinds that were used before. The four kinds were picked because these models could partly solve them in the earlier runs. So a loss is larger on them than on all ten kinds of the same run: the licence text
-of the second run gave -34.4 (exploratory) (-44.8 (exploratory) to -24.0 (exploratory)) on these four and -18.3 (exploratory) (-24.6 (exploratory) to -12.5 (exploratory)) on all ten. The long text of this run lost less than that text did on the same four kinds, with other questions. No test compares the two. In this run stock was solved in full without a prompt, and llama3.2 had little to lose on base rates.
+The questions are short puzzles from the same project as the prompt, of kinds that were used before. The four kinds were picked because these models could partly solve them in the earlier runs. So losses here must not be set beside the losses over all ten kinds of those runs. Nor beside their losses on these
+four: the kinds were picked with the same answers those losses are measured from, which makes them too large. The card says so. In this run stock was solved in full without a prompt, and llama3.2 had little to lose on base rates.
 
 The two plain texts were written for this run by an AI agent that knew the kinds of question. One text stands for each length and subject, so a difference, or the lack of one, may come from that one text.
 
@@ -140,12 +142,12 @@ granite4 has a default instruction in its template that any system prompt replac
 
 The limit in M1 was raised from two to four percent on the day before the run. That was after the practice run, in which one of its answers had been cut off, and before the plan was frozen and any real answer existed. With the first limit M1 would have failed. Counting every answer that was cut off as right changes no verdict.
 
-What is in `after_the_run.py` was chosen before the first real answer, and what is in `later_looks.py` after the answers had been seen. The wider reading, the step that was left out, UNKNOWN in any words, the pairs in which neither answer is brief and all figures of the second run belong to the second file. The figures for each model by the
-frozen grade are read from it too, but they are the ones of `results.json`.
+What is in `after_the_run.py` was chosen before the first real answer, and what is in `later_looks.py` after the answers had been seen. The wider reading, the step that was left out, the last row but one of the table, the pairs in which neither answer is brief, the base rates of each model and all figures of the second run belong to the second file. The figures of each model over
+all four kinds are read from it too, but they are the ones of `results.json`.
 
 Every question tells the model to answer UNKNOWN when the text is not enough, in all seven versions.
 
-A separate AI agent checked this claim, on a copy and with its own code. Its reports lie beside it (`verification_report*.md`). The first two came back as "partly": they confirmed the numbers and all seven verdicts, and
+A separate AI agent checked this claim, on a copy and with its own code. Its reports lie beside it (`verification_report*.md`). The first three came back as "partly": they confirmed the numbers and all seven verdicts, and
 named sentences that were wrong, said too much or left something out. Those were rewritten each time. No person has checked this run yet.
 
 ## Deviations and reruns
@@ -413,9 +415,3 @@ Every number above was read from these sources by `burhan render`.
 | Y_stock_value | 10 | later_looks.json#stock_without_the_calls.value.points (sha256 98e68dce59c6) | exploratory |
 | Y_stock_value_low | 0 | later_looks.json#stock_without_the_calls.value.low (sha256 98e68dce59c6) | exploratory |
 | Y_stock_value_high | 21.67 | later_looks.json#stock_without_the_calls.value.high (sha256 98e68dce59c6) | exploratory |
-| W_four | -34.38 | later_looks.json#second_run.licence_text.the_four_kinds.points (sha256 98e68dce59c6) | exploratory |
-| W_four_low | -44.79 | later_looks.json#second_run.licence_text.the_four_kinds.low (sha256 98e68dce59c6) | exploratory |
-| W_four_high | -23.96 | later_looks.json#second_run.licence_text.the_four_kinds.high (sha256 98e68dce59c6) | exploratory |
-| W_all | -18.33 | later_looks.json#second_run.licence_text.all_ten_kinds.points (sha256 98e68dce59c6) | exploratory |
-| W_all_low | -24.58 | later_looks.json#second_run.licence_text.all_ten_kinds.low (sha256 98e68dce59c6) | exploratory |
-| W_all_high | -12.5 | later_looks.json#second_run.licence_text.all_ten_kinds.high (sha256 98e68dce59c6) | exploratory |

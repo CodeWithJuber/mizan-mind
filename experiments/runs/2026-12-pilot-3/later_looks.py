@@ -1,4 +1,4 @@
-"""Five looks that were chosen after the answers had been seen. No test of the card rests on them, and no verdict changes with them.
+"""Six looks that were chosen after the answers had been seen. No test of the card rests on them, and no verdict changes with them.
 
     python3 later_looks.py
 
@@ -9,8 +9,10 @@
 3. Three versions are one text at three sizes: its first sentence, its first part and all of it. Here each is set beside no prompt.
 4. How many brief answers are right, and what is left of the loss where both answers show some working.
 5. The second run on the same four kinds of question, and its stock questions, with the same rules.
+6. UNKNOWN where it was not needed. The frozen grader counts it after ANSWER or as the whole reply. Here a wrong answer counts too when its
+   last line, or its text after ANSWER, has one of the wordings of OPEN_END. No other wording is read.
 
-The separate check of the run asked for the last two looks and found one right answer that the first look had missed. The figures for
+The separate check of the run asked for the last three looks and found one right answer that the first look had missed. The figures for
 each model by the frozen grade are the ones of results.json, under names that the ledger can read.
 
 It reads the published questions and answers and writes later_looks.json. The intervals are the ones of analyse.py.
