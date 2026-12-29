@@ -1,0 +1,8 @@
+# secret questions before the run, practice answers and raw logs; the answers themselves are kept as .jsonl.gz
+data/questions.jsonl
+practice/
+results_practice.json
+results/logs_*/
+results/*.log
+results/*.jsonl
+# After the evaluation the questions are published: git add -f data/questions.jsonl

@@ -26,8 +26,16 @@ ARMS = {
     "refine": "no text of the method, draft, critique, final answer",
     "neutral": "neutral.txt, a licence text as long as lite that says nothing about thinking or answering",
     "open": "lite, with every call for silence, brevity or the answer first replaced by a request to write out the working",
+    "one_line": "the first sentence of unrelated.txt, the least that a system prompt can be",
+    "unrelated": "unrelated.txt, plain prose as long as lite, without advice, on subjects that no question speaks of",
+    "unrelated_short": "the first part of unrelated.txt, as long as mini",
+    "related": "related.txt, the twin of unrelated.txt: the same shape and length, on the subjects of the questions",
+    "mini_open": "mini, without its calls for silence, brevity and the result first",
 }
-NEUTRAL = Path(__file__).resolve().parent / "neutral.txt"      # the start of the CC BY 4.0 legal code, which is in the public domain
+HERE = Path(__file__).resolve().parent
+TEXTS = {"neutral": HERE / "neutral.txt",                      # the start of the CC BY 4.0 legal code, which is in the public domain
+         "unrelated": HERE / "unrelated.txt", "related": HERE / "related.txt"}      # written for this experiment
+SHORT_PARTS = 4         # unrelated_short keeps the title and the first three paragraphs
 # What `open` changes in lite. "Lead with the artifact" stays: it speaks of texts, code and designs, not of questions.
 OPEN_CHANGES = {
     "Apply the method silently; do not narrate internal stages or expose private chain-of-thought. "
@@ -40,7 +48,24 @@ OPEN_CHANGES = {
     "give the decisive reasons, not hidden deliberation.": "give the decisive reasons.",
     " Is it as short as the stakes allow?": "",
 }
+# What `mini_open` changes in mini. It only takes calls away and asks for nothing new, unlike `open`.
+MINI_OPEN_CHANGES = {
+    "Otherwise apply this silently; give reasons, evidence, or artifacts, not private chain-of-thought.":
+        "Otherwise apply this; give reasons, evidence, or artifacts.",
+    "lead with the result and any deciding failure, then other limits.": "give the result, any deciding failure, and other limits.",
+    " despite brevity": "",
+}
 RULES_HEADER = "Apply the rules below silently where they fit the request. Reply with useful reasons and the answer.\n\n"
+
+
+def changed(name, changes):
+    """A published prompt with some phrases replaced. Each of them must be there exactly once."""
+    text = published()[name]
+    for old, new in changes.items():
+        if text.count(old) != 1:
+            raise ValueError(f"{name} no longer holds this once, so the changed version has to be written anew: {old}")
+        text = text.replace(old, new)
+    return text
 
 
 def system(arm):
@@ -50,15 +75,16 @@ def system(arm):
         return RULES_HEADER + "\n".join(kept) if kept else ""
     if arm in ("consistency", "refine"):
         return ""
-    if arm == "neutral":
-        return NEUTRAL.read_text(encoding="utf-8")
+    if arm in TEXTS:
+        return TEXTS[arm].read_text(encoding="utf-8")
+    if arm == "unrelated_short":
+        return "\n\n".join(system("unrelated").split("\n\n")[:SHORT_PARTS]) + "\n"
+    if arm == "one_line":
+        return system("unrelated").split("\n\n")[1].split(". ")[0] + "."
     if arm == "open":
-        text = published()["lite"]
-        for old, new in OPEN_CHANGES.items():
-            if text.count(old) != 1:
-                raise ValueError(f"lite no longer holds this once, so `open` has to be written anew: {old}")
-            text = text.replace(old, new)
-        return text
+        return changed("lite", OPEN_CHANGES)
+    if arm == "mini_open":
+        return changed("mini", MINI_OPEN_CHANGES)
     if arm == "progressive":
         return (SKILL / "SKILL.md").read_text(encoding="utf-8")
     return published()[arm]

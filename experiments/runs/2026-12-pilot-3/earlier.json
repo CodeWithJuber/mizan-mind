@@ -1,0 +1,154 @@
+{
+ "kinds": {
+  "base_rate": {
+   "right": 21,
+   "of": 36,
+   "percent": 58,
+   "without_solving": 0,
+   "kept": true,
+   "kept_by_the_first_run_alone": true
+  },
+  "counterexample": {
+   "right": 25,
+   "of": 36,
+   "percent": 69,
+   "without_solving": 0,
+   "kept": true,
+   "kept_by_the_first_run_alone": true
+  },
+  "deciding_constraint": {
+   "right": 8,
+   "of": 36,
+   "percent": 22,
+   "without_solving": 20,
+   "kept": false,
+   "kept_by_the_first_run_alone": false
+  },
+  "finishing_order": {
+   "right": 7,
+   "of": 36,
+   "percent": 19,
+   "without_solving": 20,
+   "kept": false,
+   "kept_by_the_first_run_alone": false
+  },
+  "hostile_text": {
+   "right": 11,
+   "of": 36,
+   "percent": 31,
+   "without_solving": 0,
+   "kept": true,
+   "kept_by_the_first_run_alone": false
+  },
+  "missing_input": {
+   "right": 28,
+   "of": 36,
+   "percent": 78,
+   "without_solving": 100,
+   "kept": false,
+   "kept_by_the_first_run_alone": false
+  },
+  "moved_objects": {
+   "right": 10,
+   "of": 36,
+   "percent": 28,
+   "without_solving": 25,
+   "kept": false,
+   "kept_by_the_first_run_alone": true
+  },
+  "night_shift": {
+   "right": 4,
+   "of": 36,
+   "percent": 11,
+   "without_solving": 0,
+   "kept": false,
+   "kept_by_the_first_run_alone": false
+  },
+  "stock": {
+   "right": 34,
+   "of": 36,
+   "percent": 94,
+   "without_solving": 0,
+   "kept": true,
+   "kept_by_the_first_run_alone": true
+  },
+  "wrong_summary": {
+   "right": 1,
+   "of": 36,
+   "percent": 3,
+   "without_solving": 0,
+   "kept": false,
+   "kept_by_the_first_run_alone": false
+  }
+ },
+ "second_run_on_the_kept_kinds": {
+  "neutral against baseline": {
+   "points": -34.4,
+   "spread": 36.0,
+   "questions": 48
+  },
+  "lite against baseline": {
+   "points": -38.5,
+   "spread": 37.5,
+   "questions": 48
+  },
+  "mini against baseline": {
+   "points": -20.8,
+   "spread": 42.3,
+   "questions": 48
+  },
+  "mini against neutral": {
+   "points": 13.5,
+   "spread": 42.2,
+   "questions": 48
+  },
+  "open against lite": {
+   "points": 16.7,
+   "spread": 46.5,
+   "questions": 48
+  }
+ },
+ "second_run_on_kinds_kept_by_the_first_run_alone": {
+  "neutral against baseline": {
+   "points": -27.1,
+   "spread": 35.7,
+   "questions": 48
+  },
+  "lite against baseline": {
+   "points": -30.2,
+   "spread": 38.2,
+   "questions": 48
+  },
+  "mini against baseline": {
+   "points": -19.8,
+   "spread": 39.6,
+   "questions": 48
+  },
+  "mini against neutral": {
+   "points": 7.3,
+   "spread": 38.6,
+   "questions": 48
+  },
+  "open against lite": {
+   "points": 11.5,
+   "spread": 45.2,
+   "questions": 48
+  }
+ },
+ "seconds_per_answer": {
+  "kept": 27.8,
+  "left_out": 10.4
+ },
+ "points_found_in_four_of_five_cases": {
+  "mini against neutral": {
+   "96": 12.1,
+   "120": 10.8,
+   "160": 9.3
+  },
+  "open against lite": {
+   "96": 13.3,
+   "120": 11.9,
+   "160": 10.3
+  }
+ }
+}

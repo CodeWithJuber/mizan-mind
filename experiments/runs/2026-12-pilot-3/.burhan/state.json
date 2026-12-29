@@ -1,0 +1,60 @@
+{
+ "assumptions": [
+  {
+   "covers": "the second run; the first run kept only the names of the models",
+   "evidence": "pin.py read the digests of both models: the same as in pinned.json of the second run",
+   "id": "A1",
+   "resolved": "2026-12-28T20:34:43Z",
+   "status": "measured",
+   "text": "Both models are the same builds as in the first two runs, so their published answers can set the number of questions",
+   "time": "2026-12-28T19:24:57Z"
+  },
+  {
+   "covers": "210 answers of both models in all seven versions, and evaluate.py stops when the server gives less than 6144",
+   "evidence": "practice: the longest input was 2568 tokens, and 900 more may be written",
+   "id": "A2",
+   "resolved": "2026-12-28T20:34:43Z",
+   "status": "measured",
+   "text": "The longest prompt, the question and the full answer budget fit into the 6,144 tokens of context",
+   "time": "2026-12-28T19:24:57Z"
+  }
+ ],
+ "created": "2026-12-28T19:22:10Z",
+ "deviations": [],
+ "evals": [],
+ "gates": {},
+ "lens": "quranic",
+ "lens_log": [
+  {
+   "action": "Look a second time before speaking about unrelated texts in general: repeat the loss with another unrelated text first.",
+   "at": "",
+   "passage": "67:3-4",
+   "skip": "",
+   "source": "Abdel Haleem and Saheeh International; tafsir Ibn Kathir (abridged), quran.com",
+   "state": "S0",
+   "time": "2026-12-28T19:22:10Z"
+  }
+ ],
+ "log": {
+  "head": "0a2a7f75dad5f1b4009cc828ebb7418e42f7095a32e19919e3614f137bc2386f",
+  "lines": 15
+ },
+ "loops": 0,
+ "mode": "validation",
+ "schema": 3,
+ "sealed": {},
+ "sources": [
+  "https://arxiv.org/abs/2402.14848",
+  "https://arxiv.org/abs/2510.05381",
+  "https://arxiv.org/abs/2611.04169",
+  "https://arxiv.org/abs/2604.01161",
+  "https://arxiv.org/abs/2311.10054",
+  "https://arxiv.org/abs/2609.36931",
+  "https://arxiv.org/abs/2603.13351",
+  "https://arxiv.org/abs/2611.37660",
+  "https://arxiv.org/abs/2509.01476"
+ ],
+ "type": "empirical",
+ "verdicts": {},
+ "version": "0.2.1"
+}

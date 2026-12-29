@@ -22,6 +22,10 @@ Every arm answers the same questions, with the same limit on generated tokens pe
 | `refine` | No system prompt. A draft, a critique, a final answer |
 | `neutral` | `neutral.txt`: licence text as long as `lite`, with no advice about thinking or answering |
 | `open` | `lite` with its calls for silence, brevity and the answer first replaced by a request to write out the working |
+| `one_line` | Only the first sentence of `unrelated` |
+| `unrelated`, `related` | Two plain texts as long as `lite`, without advice. They have the same shape. Only the second is about the subjects of the questions |
+| `unrelated_short` | The first part of `unrelated`, as long as `mini` |
+| `mini_open` | `mini` without its calls for silence, for brevity and for the result first |
 
 `consistency` and `refine` are the strong baselines: well-known ways to spend the same tokens
 without this method. They split the limit between their calls.
@@ -29,6 +33,20 @@ without this method. They split the limit between their calls.
 `neutral` and `open` are there to find out why `lite` loses. If `neutral` loses as much, the words of `lite` are
 not needed to explain it. If `open` gets answers back, a request for written working belongs in the prompt.
 `open` is made from `lite` when it runs, and stops with an error if `lite` has changed underneath it.
+
+The last five versions ask why a text in front of the question costs answers. Each comparison is made to change one thing:
+
+| Compared | What it tells |
+| --- | --- |
+| `one_line` with `baseline` | whether it is enough that there is a system prompt. Use a model that puts in no line of its own; `granite4` does |
+| `unrelated_short` with `unrelated` | whether the length matters |
+| `related` with `unrelated` | whether a text that mixes the subjects of the questions costs less than one about other things |
+| `mini_open` with `mini` | whether the calls for silence, brevity and an early result cost answers |
+| `mini_open` with `unrelated_short` | whether the rest of the advice in `mini` costs more than a text of that length without advice |
+
+`unrelated.txt` and `related.txt` were written for this experiment by an AI agent. Paragraph by paragraph they have the same number of
+sentences. Neither holds a digit or advice about thinking or answering. A test checks this, and that the unrelated text names none of the
+subjects of the questions. `related` mixes the subjects of four kinds: stock, base rate, counterexample and hostile text.
 
 `neutral.txt` is the legal code of the Creative Commons Attribution 4.0 licence from its title to section 8(a), with its
 line breaks changed. It is here only as a long text without advice, and licenses nothing in this repository. Creative
@@ -45,6 +63,7 @@ weighed against its cost.
 counterexample, a supplier's list with a hostile instruction in it, or a question whose key number is
 missing. The answer is calculated when the question is written.
 
+- `--kinds` keeps only some of them. A kind that a model gets wrong without any prompt cannot show a loss.
 - Each file comes from a secret random seed, so no model can have seen the questions.
 - Four sizes: `--level 1` to `4`. For the base-rate and race-order questions, 4 is the same as 3. Choose a
   level the model does not solve in full, on a practice file. When a model already gets everything right, only harm can show.
@@ -117,6 +136,9 @@ rules that work only together.
    when the method loses.
 
 ## Published runs
+
+A third pilot is prepared but has no results yet. It asks what it is about a text that costs small models answers: its length, its subject,
+or only that it is there. Its plan lies in [`runs/2026-12-pilot-3`](runs/2026-12-pilot-3/card.md).
 
 ### December 2026: second pilot, why the lite prompt costs small models answers
 

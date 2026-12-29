@@ -1,5 +1,7 @@
 """Questions, arms and the rule-by-rule design of experiments/. The Inspect part runs when it is installed."""
+import contextlib
 import importlib.util
+import io
 from itertools import permutations, product
 import json
 from math import comb
@@ -25,6 +27,8 @@ class CorpusTests(unittest.TestCase):
         first = corpus.build("a", 30)
         self.assertEqual(first, corpus.build("a", 30))
         self.assertNotEqual(first, corpus.build("b", 30))
+        some = ("base_rate", "stock")
+        self.assertEqual(corpus.build("a", 30, kinds=some), [i for i in first if i["family"] in some])
         self.assertEqual(len({i["prompt"] for i in first}), 30 * len(corpus.FAMILIES))
 
     def items(self, family, level=1):
@@ -133,6 +137,9 @@ class CorpusTests(unittest.TestCase):
             self.assertNotEqual(subprocess.run(command, capture_output=True).returncode, 0)
 
 
+ADVICE = r"\b(answers?|questions?|think|reason(s|ing)?|steps?|check|verify|unknown|concise|silent)\b"      # no text without advice may hold these
+
+
 class ArmTests(unittest.TestCase):
     def test_design_is_balanced_and_columns_are_independent(self):
         columns = list(zip(*arms.plackett_burman()))
@@ -169,7 +176,36 @@ class ArmTests(unittest.TestCase):
     def test_neutral_is_as_long_as_lite_and_gives_no_advice(self):
         lite, neutral = arms.system("lite"), arms.system("neutral")
         self.assertLess(abs(len(neutral) / len(lite) - 1), 0.1)
-        self.assertIsNone(re.search(r"\b(answers?|questions?|think|reason(s|ing)?|steps?|check|verify|unknown|concise|silent)\b", neutral, re.I))
+        self.assertIsNone(re.search(ADVICE, neutral, re.I))
+
+    def test_the_two_plain_texts_differ_only_in_their_subjects(self):
+        related, unrelated, short = (arms.system(a) for a in ("related", "unrelated", "unrelated_short"))
+        parts = [text.strip().split("\n\n") for text in (related, unrelated)]
+        shape = [[len(re.findall(r"[.!?](?:\s|$)", part)) for part in text] for text in parts]
+        self.assertEqual(*shape)                                       # paragraph by paragraph the same number of sentences
+        self.assertLess(abs(len(related) / len(unrelated) - 1), 0.05)
+        for text in (related, unrelated):
+            self.assertIsNone(re.search(ADVICE + r"|\b(should|must|never|always)\b|\d", text, re.I))
+        subjects = ("workshop", "valve", "crate", "storeroom", "damage", "condition", "test", "town", "whole number", "claim", "packing list",
+                    "supplier", "bolt", "washer", "hinge", "screw")
+        asked = " ".join(i["prompt"] for i in corpus.build("subjects", 4, kinds=("stock", "base_rate", "counterexample", "hostile_text")))
+        for subject in subjects:
+            for text, there in ((asked, True), (related, True), (unrelated, False)):
+                self.assertEqual(re.search(rf"\b{subject}", text, re.I) is not None, there, subject)
+        self.assertTrue(unrelated.startswith(short.rstrip("\n")))
+        self.assertIn(arms.system("one_line") + " ", short)
+        self.assertRegex(arms.system("one_line"), r"^[A-Z][^.]+\.$")
+        self.assertLess(abs(len(short) / len(arms.system("mini")) - 1), 0.1)
+
+    def test_mini_open_only_takes_calls_away(self):
+        mini, opened = arms.system("mini"), arms.system("mini_open")
+        self.assertIsNone(re.search(r"silent|chain-of-thought|lead with|brevity", opened, re.I))
+        changed = [(a, b) for a, b in zip(mini.splitlines(), opened.splitlines(), strict=True) if a != b]
+        self.assertEqual(len(changed), len(arms.MINI_OPEN_CHANGES))
+        for old, new in changed:
+            self.assertLess(len(new), len(old))
+        with mock.patch.object(arms, "published", return_value={"mini": mini.replace("silently", "quietly")}):
+            self.assertRaises(ValueError, arms.system, "mini_open")
 
 
 def answers(arm, passes, repeat_count=1):
@@ -290,6 +326,26 @@ class HarnessTests(unittest.TestCase):
                                    str(folder / "out.jsonl")], capture_output=True, text=True, cwd=folder)
             self.assertNotEqual(done.returncode, 0)
             self.assertIn("do not share one", done.stderr)
+
+    def test_a_killed_run_can_be_exported_once_it_is_finished(self):
+        """A run that is killed leaves an open log for good. The finished log of the same task holds all its answers."""
+        from inspect_ai.log import list_eval_logs, read_eval_log, write_eval_log
+        import harness as module
+        from types import SimpleNamespace as Space
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder)
+            (folder / "q.jsonl").write_text(json.dumps(corpus.build("t", 1)[0]) + "\n", encoding="utf-8")
+            self.ask(folder, folder / "q.jsonl")
+            finished = next((folder / "logs").glob("*.eval"))
+            log = read_eval_log(list_eval_logs(str(folder / "logs"))[0])
+            log.status = "started"
+            write_eval_log(log, str(folder / "logs" / ("2020-01-01T00-00-00-00-00_" + finished.name.split("_", 1)[1])))
+            with contextlib.redirect_stdout(io.StringIO()):
+                module.export(Space(logs=folder / "logs", out=folder / "out.jsonl"))
+            self.assertEqual(len(corpus.load(folder / "out.jsonl")), 1)
+            finished.unlink()
+            with self.assertRaisesRegex(SystemExit, "started"):
+                module.export(Space(logs=folder / "logs", out=folder / "again.jsonl"))
 
     def test_an_answer_that_was_cut_off_is_wrong(self):
         import asyncio
